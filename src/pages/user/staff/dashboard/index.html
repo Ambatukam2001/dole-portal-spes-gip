@@ -109,192 +109,362 @@
         </nav>
       </div>
 
-      <!-- Network Performance & Portal Stats Cards Grid (Desktop View) -->
-      <div class="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Card 1: Office Hours / Status -->
-        <div
-          class="group bg-blue-600 dark:bg-blue-700 p-4 rounded-none border border-blue-700/40 dark:border-blue-600/60 shadow-sm flex items-center justify-between text-white hover:scale-[1.02] transition-all duration-300 ease-out cursor-default select-none">
-          <div>
-            <h3 class="text-xs font-bold text-blue-100 uppercase tracking-wider">OFFICE STATUS</h3>
-            <p id="staff-office-status-value" data-staff-office-status-value
-              class="text-2xl font-extrabold mt-1 tracking-tight text-white transition-all duration-300 ease-out group-hover:scale-115 origin-left inline-block">
-              OPEN</p>
-            <span id="staff-office-status-subtext" data-staff-office-status-subtext
-              class="block text-[9px] font-bold text-green-300 mt-1 uppercase tracking-wider">â— Mon - Fri (8:00 AM -
-              5:00 PM)</span>
-          </div>
-          <div
-            class="bg-white/15 p-2 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
-            <svg class="w-5 h-5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
-              viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-            </svg>
-          </div>
-        </div>
+      <!-- Network Performance & Portal Stats Folder Cards Grid (Desktop View) -->
+      <div
+        class="hidden sm:block bg-white/95 dark:bg-gray-900/90 border border-gray-200/80 dark:border-gray-800 rounded-2xl p-5 shadow-xs transition-colors duration-300">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
-        <!-- Card 2: Active Assistants -->
-        <div
-          class="group bg-emerald-600 dark:bg-emerald-700 p-4 rounded-none border border-emerald-700/40 dark:border-emerald-600/60 shadow-sm flex items-center justify-between text-white hover:scale-[1.02] transition-all duration-300 ease-out cursor-default select-none">
-          <div>
-            <h3 class="text-xs font-bold text-emerald-100 uppercase tracking-wider">ACTIVE ASSISTANTS</h3>
-            <p id="staff-active-assistants-value" data-staff-active-assistants-value
-              class="text-2xl font-extrabold mt-1 tracking-tight text-white transition-all duration-300 ease-out group-hover:scale-115 origin-left inline-block"
-              role="status" aria-live="polite">
-              <span class="inline-block h-7 w-12 rounded-full bg-white/20 animate-pulse align-middle"><span
-                  class="sr-only">Loading...</span></span>
-            </p>
-            <span class="block text-[9px] font-bold text-emerald-200 mt-1 uppercase tracking-wider">â— GIP
-              Assistants</span>
+          <!-- Folder Card 1: Office Status -->
+          <div class="group relative flex flex-col cursor-pointer select-none">
+            <div
+              class="relative h-28 pt-3 transition-transform duration-300 ease-out group-hover:-translate-y-1.5 [perspective:900px]">
+              <div
+                class="absolute top-0 left-0 w-[44%] h-5 rounded-t-xl bg-blue-700 dark:bg-blue-800 transition-colors duration-300">
+              </div>
+              <div
+                class="absolute inset-x-0 top-3 bottom-0 rounded-2xl rounded-tl-none bg-blue-700 dark:bg-blue-800 shadow-inner">
+              </div>
+              <div
+                class="absolute left-3 right-6 top-1.5 h-16 rounded-xl bg-white/90 dark:bg-slate-200 shadow-xs border border-black/5 -rotate-3 origin-bottom transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-2.5 group-hover:-rotate-6">
+              </div>
+              <div
+                class="absolute left-5 right-3 top-2.5 h-16 rounded-xl bg-white dark:bg-slate-50 shadow-sm border border-black/5 rotate-2 px-3 pt-1.5 origin-bottom transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-3.5 group-hover:rotate-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="inline-block w-2 h-2 rounded-xs bg-blue-600 shrink-0"></span>
+                  <span class="text-[8px] font-bold text-slate-600 truncate tracking-tight">office_hours.pdf</span>
+                </div>
+                <div class="mt-1 h-1 w-3/4 rounded-full bg-slate-200"></div>
+              </div>
+              <div
+                class="relative z-10 h-full w-full rounded-2xl bg-gradient-to-br from-blue-500 via-blue-600 to-indigo-700 dark:from-blue-600 dark:via-blue-700 dark:to-indigo-800 border-t border-white/35 p-3.5 flex flex-col justify-between text-white overflow-hidden origin-bottom shadow-md shadow-blue-600/20 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:[transform:rotateX(-16deg)_translateY(2px)] group-hover:shadow-xl group-hover:shadow-blue-600/35">
+                <span aria-hidden="true"
+                  class="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[340%]"></span>
+                <div class="flex justify-end relative z-10">
+                  <span
+                    class="bg-white/15 p-1.5 rounded-lg inline-flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                    <svg class="w-4 h-4 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="relative z-10 flex items-baseline justify-between gap-2 mt-auto">
+                  <p id="staff-office-status-value" data-staff-office-status-value
+                    class="text-lg sm:text-xl font-black tracking-tight text-white drop-shadow-xs truncate origin-left transition-transform duration-300 group-hover:scale-105">
+                    OPEN</p>
+                  <span class="text-[11px] font-semibold text-white/90 shrink-0">8AM–5PM</span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 px-0.5">
+              <h3
+                class="text-sm font-extrabold text-gray-900 dark:text-white tracking-tight truncate transition-colors duration-200 group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                Office Status</h3>
+              <span id="staff-office-status-subtext" data-staff-office-status-subtext
+                class="block text-[9px] font-bold text-emerald-500 dark:text-emerald-400 mt-1 uppercase tracking-wider truncate">●
+                Mon - Fri (8:00 AM - 5:00 PM)</span>
+            </div>
           </div>
-          <div
-            class="bg-white/15 p-2 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
-            <svg class="w-5 h-5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
-              viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
-            </svg>
-          </div>
-        </div>
 
-        <!-- Card 3: Active Staffs -->
-        <div
-          class="group bg-orange-500 dark:bg-orange-600 p-4 rounded-none border border-orange-600/40 dark:border-orange-500/60 shadow-sm flex items-center justify-between text-white hover:scale-[1.02] transition-all duration-300 ease-out cursor-default select-none">
-          <div>
-            <h3 class="text-xs font-bold text-orange-100 uppercase tracking-wider">ACTIVE STAFFS</h3>
-            <p id="staff-active-staffs-value" data-staff-active-staffs-value
-              class="text-2xl font-extrabold mt-1 tracking-tight text-white transition-all duration-300 ease-out group-hover:scale-115 origin-left inline-block"
-              role="status" aria-live="polite">
-              <span class="inline-block h-7 w-12 rounded-full bg-white/20 animate-pulse align-middle"><span
-                  class="sr-only">Loading...</span></span>
-            </p>
-            <span class="block text-[9px] font-bold text-orange-200 mt-1 uppercase tracking-wider">â— Online Count</span>
+          <!-- Folder Card 2: Active Assistants -->
+          <div class="group relative flex flex-col cursor-pointer select-none">
+            <div
+              class="relative h-28 pt-3 transition-transform duration-300 ease-out group-hover:-translate-y-1.5 [perspective:900px]">
+              <div
+                class="absolute top-0 left-0 w-[44%] h-5 rounded-t-xl bg-emerald-700 dark:bg-emerald-800 transition-colors duration-300">
+              </div>
+              <div
+                class="absolute inset-x-0 top-3 bottom-0 rounded-2xl rounded-tl-none bg-emerald-700 dark:bg-emerald-800 shadow-inner">
+              </div>
+              <div
+                class="absolute left-3 right-6 top-1.5 h-16 rounded-xl bg-white/90 dark:bg-slate-200 shadow-xs border border-black/5 -rotate-3 origin-bottom transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-2.5 group-hover:-rotate-6">
+              </div>
+              <div
+                class="absolute left-5 right-3 top-2.5 h-16 rounded-xl bg-white dark:bg-slate-50 shadow-sm border border-black/5 rotate-2 px-3 pt-1.5 origin-bottom transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-3.5 group-hover:rotate-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="inline-block w-2 h-2 rounded-xs bg-emerald-600 shrink-0"></span>
+                  <span class="text-[8px] font-bold text-slate-600 truncate tracking-tight">gip_roster.csv</span>
+                </div>
+                <div class="mt-1 h-1 w-3/4 rounded-full bg-slate-200"></div>
+              </div>
+              <div
+                class="relative z-10 h-full w-full rounded-2xl bg-gradient-to-br from-emerald-400 via-emerald-600 to-teal-700 dark:from-emerald-500 dark:via-emerald-700 dark:to-teal-800 border-t border-white/35 p-3.5 flex flex-col justify-between text-white overflow-hidden origin-bottom shadow-md shadow-emerald-600/20 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:[transform:rotateX(-16deg)_translateY(2px)] group-hover:shadow-xl group-hover:shadow-emerald-600/35">
+                <span aria-hidden="true"
+                  class="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[340%]"></span>
+                <div class="flex justify-end relative z-10">
+                  <span
+                    class="bg-white/15 p-1.5 rounded-lg inline-flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                    <svg class="w-4 h-4 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="relative z-10 flex items-baseline justify-between gap-2 mt-auto">
+                  <p id="staff-active-assistants-value" data-staff-active-assistants-value
+                    class="text-lg sm:text-xl font-black tracking-tight text-white drop-shadow-xs origin-left transition-transform duration-300 group-hover:scale-105"
+                    role="status" aria-live="polite">
+                    <span class="inline-block h-6 w-10 rounded-full bg-white/20 animate-pulse align-middle"><span
+                        class="sr-only">Loading...</span></span>
+                  </p>
+                  <span class="text-[11px] font-semibold text-white/90 shrink-0">GIP</span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 px-0.5">
+              <h3
+                class="text-sm font-extrabold text-gray-900 dark:text-white tracking-tight truncate transition-colors duration-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
+                Active Assistants</h3>
+              <span
+                class="block text-[9px] font-bold text-gray-500 dark:text-gray-400 mt-1 uppercase tracking-wider truncate">●
+                GIP Assistants</span>
+            </div>
           </div>
-          <div
-            class="bg-white/15 p-2 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
-            <svg class="w-5 h-5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
-              viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-            </svg>
-          </div>
-        </div>
 
-        <!-- Card 4: System Status -->
-        <div
-          class="group bg-red-600 dark:bg-red-700 p-4 rounded-none border border-red-700/40 dark:border-red-600/60 shadow-sm flex items-center justify-between text-white hover:scale-[1.02] transition-all duration-300 ease-out cursor-default select-none">
-          <div>
-            <h3 class="text-xs font-bold text-red-100 uppercase tracking-wider">SYSTEM STATUS</h3>
-            <p id="staff-vercel-status-percentage" data-vercel-status-percentage
-              class="text-2xl font-extrabold mt-1 tracking-tight text-white transition-all duration-300 ease-out group-hover:scale-115 origin-left inline-block"
-              role="status" aria-live="polite">
-              <span class="inline-block h-7 w-20 rounded-full bg-white/20 animate-pulse align-middle"><span
-                  class="sr-only">Loading System status...</span></span>
-            </p>
-            <span id="staff-vercel-status-description" data-vercel-status-description
-              class="block text-[9px] font-bold text-emerald-200 mt-1 uppercase tracking-wider">â— All Systems
-              Normal</span>
+          <!-- Folder Card 3: Active Staffs -->
+          <div class="group relative flex flex-col cursor-pointer select-none">
+            <div
+              class="relative h-28 pt-3 transition-transform duration-300 ease-out group-hover:-translate-y-1.5 [perspective:900px]">
+              <div
+                class="absolute top-0 left-0 w-[44%] h-5 rounded-t-xl bg-orange-600 dark:bg-orange-700 transition-colors duration-300">
+              </div>
+              <div
+                class="absolute inset-x-0 top-3 bottom-0 rounded-2xl rounded-tl-none bg-orange-600 dark:bg-orange-700 shadow-inner">
+              </div>
+              <div
+                class="absolute left-3 right-6 top-1.5 h-16 rounded-xl bg-white/90 dark:bg-slate-200 shadow-xs border border-black/5 -rotate-3 origin-bottom transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-2.5 group-hover:-rotate-6">
+              </div>
+              <div
+                class="absolute left-5 right-3 top-2.5 h-16 rounded-xl bg-white dark:bg-slate-50 shadow-sm border border-black/5 rotate-2 px-3 pt-1.5 origin-bottom transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-3.5 group-hover:rotate-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="inline-block w-2 h-2 rounded-xs bg-orange-500 shrink-0"></span>
+                  <span class="text-[8px] font-bold text-slate-600 truncate tracking-tight">staff_live.log</span>
+                </div>
+                <div class="mt-1 h-1 w-3/4 rounded-full bg-slate-200"></div>
+              </div>
+              <div
+                class="relative z-10 h-full w-full rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-orange-600 dark:from-amber-500 dark:via-orange-600 dark:to-orange-700 border-t border-white/35 p-3.5 flex flex-col justify-between text-white overflow-hidden origin-bottom shadow-md shadow-orange-500/20 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:[transform:rotateX(-16deg)_translateY(2px)] group-hover:shadow-xl group-hover:shadow-orange-500/35">
+                <span aria-hidden="true"
+                  class="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[340%]"></span>
+                <div class="flex justify-end relative z-10">
+                  <span
+                    class="bg-white/15 p-1.5 rounded-lg inline-flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                    <svg class="w-4 h-4 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="relative z-10 flex items-baseline justify-between gap-2 mt-auto">
+                  <p id="staff-active-staffs-value" data-staff-active-staffs-value
+                    class="text-lg sm:text-xl font-black tracking-tight text-white drop-shadow-xs origin-left transition-transform duration-300 group-hover:scale-105"
+                    role="status" aria-live="polite">
+                    <span class="inline-block h-6 w-10 rounded-full bg-white/20 animate-pulse align-middle"><span
+                        class="sr-only">Loading...</span></span>
+                  </p>
+                  <span class="text-[11px] font-semibold text-white/90 shrink-0">Online</span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 px-0.5">
+              <h3
+                class="text-sm font-extrabold text-gray-900 dark:text-white tracking-tight truncate transition-colors duration-200 group-hover:text-orange-600 dark:group-hover:text-orange-400">
+                Active Staffs</h3>
+              <span
+                class="block text-[9px] font-bold text-gray-500 dark:text-gray-400 mt-1 uppercase tracking-wider truncate">●
+                Online Count</span>
+            </div>
           </div>
-          <div
-            class="bg-white/15 p-2 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
-            <svg class="w-5 h-5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-              viewBox="0 0 116 100">
-              <path d="M57.5 0L115 100H0L57.5 0z" />
-            </svg>
+
+          <!-- Folder Card 4: System Status -->
+          <div class="group relative flex flex-col cursor-pointer select-none">
+            <div
+              class="relative h-28 pt-3 transition-transform duration-300 ease-out group-hover:-translate-y-1.5 [perspective:900px]">
+              <div
+                class="absolute top-0 left-0 w-[44%] h-5 rounded-t-xl bg-rose-700 dark:bg-rose-800 transition-colors duration-300">
+              </div>
+              <div
+                class="absolute inset-x-0 top-3 bottom-0 rounded-2xl rounded-tl-none bg-rose-700 dark:bg-rose-800 shadow-inner">
+              </div>
+              <div
+                class="absolute left-3 right-6 top-1.5 h-16 rounded-xl bg-white/90 dark:bg-slate-200 shadow-xs border border-black/5 -rotate-3 origin-bottom transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-2.5 group-hover:-rotate-6">
+              </div>
+              <div
+                class="absolute left-5 right-3 top-2.5 h-16 rounded-xl bg-white dark:bg-slate-50 shadow-sm border border-black/5 rotate-2 px-3 pt-1.5 origin-bottom transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-3.5 group-hover:rotate-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="inline-block w-2 h-2 rounded-xs bg-rose-600 shrink-0"></span>
+                  <span class="text-[8px] font-bold text-slate-600 truncate tracking-tight">edge_health.json</span>
+                </div>
+                <div class="mt-1 h-1 w-3/4 rounded-full bg-slate-200"></div>
+              </div>
+              <div
+                class="relative z-10 h-full w-full rounded-2xl bg-gradient-to-br from-rose-400 via-rose-500 to-red-600 dark:from-rose-500 dark:via-red-600 dark:to-red-700 border-t border-white/35 p-3.5 flex flex-col justify-between text-white overflow-hidden origin-bottom shadow-md shadow-rose-600/20 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:[transform:rotateX(-16deg)_translateY(2px)] group-hover:shadow-xl group-hover:shadow-rose-600/35">
+                <span aria-hidden="true"
+                  class="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[340%]"></span>
+                <div class="flex justify-end relative z-10">
+                  <span
+                    class="bg-white/15 p-1.5 rounded-lg inline-flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                    <svg class="w-4 h-4 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                      fill="currentColor" viewBox="0 0 116 100">
+                      <path d="M57.5 0L115 100H0L57.5 0z" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="relative z-10 flex items-baseline justify-between gap-2 mt-auto">
+                  <p id="staff-vercel-status-percentage" data-vercel-status-percentage
+                    class="text-lg sm:text-xl font-black tracking-tight text-white drop-shadow-xs origin-left transition-transform duration-300 group-hover:scale-105 shrink-0"
+                    role="status" aria-live="polite">
+                    <span class="inline-block h-6 w-14 rounded-full bg-white/20 animate-pulse align-middle"><span
+                        class="sr-only">Loading System status...</span></span>
+                  </p>
+                  <span id="staff-vercel-status-description" data-vercel-status-description
+                    class="block text-[9px] font-bold text-emerald-200 uppercase tracking-wider truncate text-right">●
+                    All Systems Normal</span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 px-0.5">
+              <h3
+                class="text-sm font-extrabold text-gray-900 dark:text-white tracking-tight truncate transition-colors duration-200 group-hover:text-rose-600 dark:group-hover:text-rose-400">
+                System Status</h3>
+              <span
+                class="block text-[9px] font-bold text-gray-500 dark:text-gray-400 mt-1 uppercase tracking-wider truncate">●
+                Cloud & Edge Health</span>
+            </div>
           </div>
+
         </div>
       </div>
 
       <div id="stats-mobile-carousel" class="relative w-full sm:hidden mb-6">
         <!-- Carousel wrapper -->
-        <div class="relative h-28 overflow-hidden">
+        <div class="relative h-48 overflow-hidden bg-white/95 dark:bg-gray-900/90 border border-gray-200/80 dark:border-gray-800 rounded-2xl p-4 shadow-xs">
           <!-- Item 1 -->
           <div class="hidden duration-700 ease-in-out" data-carousel-item="active">
-            <div
-              class="group bg-blue-600 dark:bg-blue-700 p-4 rounded-none border border-blue-700/40 dark:border-blue-600/60 shadow-sm flex items-center justify-between text-white select-none h-24 mx-2">
-              <div>
-                <h3 class="text-xs font-bold text-blue-100 uppercase tracking-wider">OFFICE STATUS</h3>
-                <p id="mobile-office-status-value" data-staff-office-status-value
-                  class="text-2xl font-extrabold mt-1 tracking-tight text-white">OPEN</p>
-                <span id="mobile-office-status-subtext" data-staff-office-status-subtext
-                  class="block text-[9px] font-bold text-green-300 mt-1 uppercase tracking-wider">â— Mon - Fri (8:00 AM -
-                  5:00 PM)</span>
+            <div class="group relative flex flex-col select-none mx-1">
+              <div class="relative h-24 pt-2.5 [perspective:900px]">
+                <div class="absolute top-0 left-0 w-[44%] h-4 rounded-t-xl bg-blue-700 dark:bg-blue-800"></div>
+                <div class="absolute inset-x-0 top-2.5 bottom-0 rounded-2xl rounded-tl-none bg-blue-700 dark:bg-blue-800"></div>
+                <div class="absolute left-3 right-6 top-1 h-12 rounded-xl bg-white/90 dark:bg-slate-200 shadow-xs -rotate-3"></div>
+                <div class="absolute left-5 right-3 top-2 h-12 rounded-xl bg-white dark:bg-slate-50 shadow-sm rotate-2 px-3 pt-1">
+                  <span class="text-[8px] font-bold text-slate-600 truncate block">office_hours.pdf</span>
+                </div>
+                <div class="relative z-10 h-full w-full rounded-2xl bg-gradient-to-br from-blue-500 via-blue-600 to-indigo-700 border-t border-white/35 p-3 flex flex-col justify-between text-white shadow-md">
+                  <div class="flex justify-end">
+                    <span class="bg-white/15 p-1 rounded-lg">
+                      <svg class="w-4 h-4 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                      </svg>
+                    </span>
+                  </div>
+                  <div class="flex items-baseline justify-between gap-2 mt-auto">
+                    <p id="mobile-office-status-value" data-staff-office-status-value class="text-lg font-black tracking-tight text-white">OPEN</p>
+                    <span class="text-[11px] font-semibold text-white/90">8AM–5PM</span>
+                  </div>
+                </div>
               </div>
-              <div class="bg-white/15 p-2 rounded-lg flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
-                  viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                </svg>
+              <div class="mt-2.5 px-0.5">
+                <h3 class="text-sm font-extrabold text-gray-900 dark:text-white truncate">Office Status</h3>
+                <span id="mobile-office-status-subtext" data-staff-office-status-subtext class="block text-[9px] font-bold text-emerald-500 dark:text-emerald-400 mt-1 uppercase tracking-wider truncate">● Mon - Fri (8:00 AM - 5:00 PM)</span>
               </div>
             </div>
           </div>
           <!-- Item 2 -->
           <div class="hidden duration-700 ease-in-out" data-carousel-item>
-            <div
-              class="group bg-emerald-600 dark:bg-emerald-700 p-4 rounded-none border border-emerald-700/40 dark:border-emerald-600/60 shadow-sm flex items-center justify-between text-white select-none h-24 mx-2">
-              <div>
-                <h3 class="text-xs font-bold text-emerald-100 uppercase tracking-wider">ACTIVE ASSISTANTS</h3>
-                <p id="mobile-active-assistants-value" data-staff-active-assistants-value
-                  class="text-2xl font-extrabold mt-1 tracking-tight text-white" role="status" aria-live="polite">
-                  <span class="inline-block h-7 w-12 rounded-full bg-white/20 animate-pulse align-middle"><span
-                      class="sr-only">Loading...</span></span>
-                </p>
-                <span class="block text-[9px] font-bold text-emerald-200 mt-1 uppercase tracking-wider">â— GIP
-                  Assistants</span>
+            <div class="group relative flex flex-col select-none mx-1">
+              <div class="relative h-24 pt-2.5 [perspective:900px]">
+                <div class="absolute top-0 left-0 w-[44%] h-4 rounded-t-xl bg-emerald-700 dark:bg-emerald-800"></div>
+                <div class="absolute inset-x-0 top-2.5 bottom-0 rounded-2xl rounded-tl-none bg-emerald-700 dark:bg-emerald-800"></div>
+                <div class="absolute left-3 right-6 top-1 h-12 rounded-xl bg-white/90 dark:bg-slate-200 shadow-xs -rotate-3"></div>
+                <div class="absolute left-5 right-3 top-2 h-12 rounded-xl bg-white dark:bg-slate-50 shadow-sm rotate-2 px-3 pt-1">
+                  <span class="text-[8px] font-bold text-slate-600 truncate block">gip_roster.csv</span>
+                </div>
+                <div class="relative z-10 h-full w-full rounded-2xl bg-gradient-to-br from-emerald-400 via-emerald-600 to-teal-700 border-t border-white/35 p-3 flex flex-col justify-between text-white shadow-md">
+                  <div class="flex justify-end">
+                    <span class="bg-white/15 p-1 rounded-lg">
+                      <svg class="w-4 h-4 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+                      </svg>
+                    </span>
+                  </div>
+                  <div class="flex items-baseline justify-between gap-2 mt-auto">
+                    <p id="mobile-active-assistants-value" data-staff-active-assistants-value class="text-lg font-black tracking-tight text-white" role="status" aria-live="polite">
+                      <span class="inline-block h-6 w-10 rounded-full bg-white/20 animate-pulse align-middle"><span class="sr-only">Loading...</span></span>
+                    </p>
+                    <span class="text-[11px] font-semibold text-white/90">GIP</span>
+                  </div>
+                </div>
               </div>
-              <div class="bg-white/15 p-2 rounded-lg flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
-                  viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
-                </svg>
+              <div class="mt-2.5 px-0.5">
+                <h3 class="text-sm font-extrabold text-gray-900 dark:text-white truncate">Active Assistants</h3>
+                <span class="block text-[9px] font-bold text-gray-500 dark:text-gray-400 mt-1 uppercase tracking-wider truncate">● GIP Assistants</span>
               </div>
             </div>
           </div>
           <!-- Item 3 -->
           <div class="hidden duration-700 ease-in-out" data-carousel-item>
-            <div
-              class="group bg-orange-500 dark:bg-orange-600 p-4 rounded-none border border-orange-600/40 dark:border-orange-500/60 shadow-sm flex items-center justify-between text-white select-none h-24 mx-2">
-              <div>
-                <h3 class="text-xs font-bold text-orange-100 uppercase tracking-wider">ACTIVE STAFFS</h3>
-                <p id="mobile-active-staffs-value" data-staff-active-staffs-value
-                  class="text-2xl font-extrabold mt-1 tracking-tight text-white" role="status" aria-live="polite">
-                  <span class="inline-block h-7 w-12 rounded-full bg-white/20 animate-pulse align-middle"><span
-                      class="sr-only">Loading...</span></span>
-                </p>
-                <span class="block text-[9px] font-bold text-orange-200 mt-1 uppercase tracking-wider">â— Online
-                  Count</span>
+            <div class="group relative flex flex-col select-none mx-1">
+              <div class="relative h-24 pt-2.5 [perspective:900px]">
+                <div class="absolute top-0 left-0 w-[44%] h-4 rounded-t-xl bg-orange-600 dark:bg-orange-700"></div>
+                <div class="absolute inset-x-0 top-2.5 bottom-0 rounded-2xl rounded-tl-none bg-orange-600 dark:bg-orange-700"></div>
+                <div class="absolute left-3 right-6 top-1 h-12 rounded-xl bg-white/90 dark:bg-slate-200 shadow-xs -rotate-3"></div>
+                <div class="absolute left-5 right-3 top-2 h-12 rounded-xl bg-white dark:bg-slate-50 shadow-sm rotate-2 px-3 pt-1">
+                  <span class="text-[8px] font-bold text-slate-600 truncate block">staff_live.log</span>
+                </div>
+                <div class="relative z-10 h-full w-full rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-orange-600 border-t border-white/35 p-3 flex flex-col justify-between text-white shadow-md">
+                  <div class="flex justify-end">
+                    <span class="bg-white/15 p-1 rounded-lg">
+                      <svg class="w-4 h-4 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                      </svg>
+                    </span>
+                  </div>
+                  <div class="flex items-baseline justify-between gap-2 mt-auto">
+                    <p id="mobile-active-staffs-value" data-staff-active-staffs-value class="text-lg font-black tracking-tight text-white" role="status" aria-live="polite">
+                      <span class="inline-block h-6 w-10 rounded-full bg-white/20 animate-pulse align-middle"><span class="sr-only">Loading...</span></span>
+                    </p>
+                    <span class="text-[11px] font-semibold text-white/90">Online</span>
+                  </div>
+                </div>
               </div>
-              <div class="bg-white/15 p-2 rounded-lg flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
-                  viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-                </svg>
+              <div class="mt-2.5 px-0.5">
+                <h3 class="text-sm font-extrabold text-gray-900 dark:text-white truncate">Active Staffs</h3>
+                <span class="block text-[9px] font-bold text-gray-500 dark:text-gray-400 mt-1 uppercase tracking-wider truncate">● Online Count</span>
               </div>
             </div>
           </div>
           <!-- Item 4 -->
           <div class="hidden duration-700 ease-in-out" data-carousel-item>
-            <div
-              class="group bg-red-600 dark:bg-red-700 p-4 rounded-none border border-red-700/40 dark:border-red-600/60 shadow-sm flex items-center justify-between text-white select-none h-24 mx-2">
-              <div>
-                <h3 class="text-xs font-bold text-red-100 uppercase tracking-wider">SYSTEM STATUS</h3>
-                <p id="mobile-vercel-status-percentage" data-vercel-status-percentage
-                  class="text-2xl font-extrabold mt-1 tracking-tight text-white" role="status" aria-live="polite">
-                  <span class="inline-block h-7 w-20 rounded-full bg-white/20 animate-pulse align-middle"><span
-                      class="sr-only">Loading System status...</span></span>
-                </p>
-                <span id="mobile-vercel-status-description" data-vercel-status-description
-                  class="block text-[9px] font-bold text-emerald-200 mt-1 uppercase tracking-wider">â— All Systems
-                  Normal</span>
+            <div class="group relative flex flex-col select-none mx-1">
+              <div class="relative h-24 pt-2.5 [perspective:900px]">
+                <div class="absolute top-0 left-0 w-[44%] h-4 rounded-t-xl bg-rose-700 dark:bg-rose-800"></div>
+                <div class="absolute inset-x-0 top-2.5 bottom-0 rounded-2xl rounded-tl-none bg-rose-700 dark:bg-rose-800"></div>
+                <div class="absolute left-3 right-6 top-1 h-12 rounded-xl bg-white/90 dark:bg-slate-200 shadow-xs -rotate-3"></div>
+                <div class="absolute left-5 right-3 top-2 h-12 rounded-xl bg-white dark:bg-slate-50 shadow-sm rotate-2 px-3 pt-1">
+                  <span class="text-[8px] font-bold text-slate-600 truncate block">edge_health.json</span>
+                </div>
+                <div class="relative z-10 h-full w-full rounded-2xl bg-gradient-to-br from-rose-400 via-rose-500 to-red-600 border-t border-white/35 p-3 flex flex-col justify-between text-white shadow-md">
+                  <div class="flex justify-end">
+                    <span class="bg-white/15 p-1 rounded-lg">
+                      <svg class="w-4 h-4 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 116 100">
+                        <path d="M57.5 0L115 100H0L57.5 0z" />
+                      </svg>
+                    </span>
+                  </div>
+                  <div class="flex items-baseline justify-between gap-2 mt-auto">
+                    <p id="mobile-vercel-status-percentage" data-vercel-status-percentage class="text-lg font-black tracking-tight text-white shrink-0" role="status" aria-live="polite">
+                      <span class="inline-block h-6 w-14 rounded-full bg-white/20 animate-pulse align-middle"><span class="sr-only">Loading System status...</span></span>
+                    </p>
+                    <span id="mobile-vercel-status-description" data-vercel-status-description class="block text-[9px] font-bold text-emerald-200 uppercase tracking-wider truncate text-right">● All Systems Normal</span>
+                  </div>
+                </div>
               </div>
-              <div class="bg-white/15 p-2 rounded-lg flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                  fill="currentColor" viewBox="0 0 116 100">
-                  <path d="M57.5 0L115 100H0L57.5 0z" />
-                </svg>
+              <div class="mt-2.5 px-0.5">
+                <h3 class="text-sm font-extrabold text-gray-900 dark:text-white truncate">System Status</h3>
+                <span class="block text-[9px] font-bold text-gray-500 dark:text-gray-400 mt-1 uppercase tracking-wider truncate">● Cloud & Edge Health</span>
               </div>
             </div>
           </div>

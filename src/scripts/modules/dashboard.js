@@ -82,6 +82,8 @@ const initQuickActionsSwitcher = () => {
             // Trigger resize so ApexCharts properly re-renders its dimensions 
             // if it was initialized while the container was hidden
             window.dispatchEvent(new Event('resize'));
+            requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+            setTimeout(() => window.dispatchEvent(new Event('resize')), 150);
         }
     };
 
@@ -750,37 +752,50 @@ class StaffDashboardController {
     }
 
     getFilteredCount() {
-        return this.systems.filter(sys => 
-            sys.title.toLowerCase().includes(this.searchFilter.toLowerCase()) ||
-            sys.description.toLowerCase().includes(this.searchFilter.toLowerCase())
-        ).length;
+        const q = String(this.searchFilter || '').toLowerCase().trim();
+        return this.systems.filter(sys => {
+            const title = String(sys?.title || '').toLowerCase();
+            const desc = String(sys?.description || '').toLowerCase();
+            const url = String(sys?.systemUrl || '').toLowerCase();
+            return !q || title.includes(q) || desc.includes(q) || url.includes(q);
+        }).length;
     }
 
     /* START createSystemCardHtml METHOD - Builds an interactive system card DOM element with spinner overlay */
     createSystemCardHtml(sys) {
-        const card = document.createElement('div');
         const sysColor = sys.color || '#3b82f6';
         const currentUser = getCachedCurrentUser();
         const roleId = Number(currentUser?.role_id);
         const title = String(sys?.title || '').toLowerCase();
         const systemKey = title.includes('spes') ? 'SPES' : (title.includes('gip') || Number(sys?.id) === 1) ? 'GIP' : null;
-
-        // System id = 1 (GIP) is restricted for role_id = 3 (Staff) unless an external account has been assigned
         const isAssigned = Boolean(systemKey && this.assignedSystemKeys?.has(systemKey));
         const isRestricted = Number(sys?.id) === 1 && roleId === 3 && !isAssigned;
+        const rawUrl = String(sys?.systemUrl || '').trim();
+        const spesDashboardUrl = `${window.location.origin}/src/frontend/pages/dashboard/`;
+        const url = (systemKey === 'SPES') ? spesDashboardUrl : rawUrl;
+        const card = document.createElement((url && !isRestricted) ? 'a' : 'div');
+
+        if (card.tagName === 'A') {
+            card.href = url;
+            card.target = '_blank';
+            card.rel = 'noopener noreferrer';
+        }
 
         if (isRestricted) {
-            card.className = 'system-card disabled-state cursor-not-allowed opacity-75 hover:opacity-85 grayscale-[20%] border border-rose-500/40 hover:border-rose-500/60 flex flex-col justify-between transition-all duration-300 relative group min-h-[320px] rounded-none overflow-hidden text-white sm:w-[calc(50%-12px)] lg:w-[calc(33.3333%-16px)] select-none';
+            card.className = 'system-card disabled-state cursor-not-allowed opacity-75 hover:opacity-85 grayscale-[20%] border border-rose-500/40 hover:border-rose-500/60 flex flex-col justify-between transition-all duration-300 relative group min-h-[320px] rounded-none overflow-hidden text-white sm:w-[calc(50%-12px)] lg:w-[calc(33.3333%-16px)] select-none no-underline';
             card.setAttribute('data-disabled', 'true');
             card.setAttribute('title', 'Exclusive only for LDNPFO (Iligan) personnel or assigned staff');
         } else {
-            card.className = 'system-card cursor-pointer border border-transparent flex flex-col justify-between hover:scale-[1.01] hover:shadow-[0_0_15px_var(--glow-color)] transition-all duration-300 relative group min-h-[320px] rounded-none overflow-hidden text-white sm:w-[calc(50%-12px)] lg:w-[calc(33.3333%-16px)]';
+            card.className = 'system-card cursor-pointer border border-transparent flex flex-col justify-between hover:scale-[1.01] hover:shadow-[0_0_15px_var(--glow-color)] transition-all duration-300 relative group min-h-[320px] rounded-none overflow-hidden text-white sm:w-[calc(50%-12px)] lg:w-[calc(33.3333%-16px)] no-underline';
         }
         card.style.setProperty('--sys-color', sysColor);
-        card.setAttribute('data-url', sys.systemUrl);
-        card.setAttribute('data-has-link', sys.systemUrl ? 'true' : 'false');
+        card.setAttribute('data-url', url);
+        card.setAttribute('data-has-link', url ? 'true' : 'false');
         card.setAttribute('data-system-id', sys.id);
         card.setAttribute('data-id', sys.id);
+        card.setAttribute('data-system-key', systemKey || '');
+        card.setAttribute('role', 'link');
+        card.setAttribute('tabindex', '0');
         card.innerHTML = `
             <!-- Click Loading Spinner Overlay (hidden by default) -->
             <div class="card-loading-overlay absolute inset-0 z-30 hidden items-center justify-center bg-black/60 backdrop-blur-[2px] flex-col gap-3 pointer-events-none select-none">
@@ -809,7 +824,7 @@ class StaffDashboardController {
                             <span class="shrink-0 whitespace-nowrap text-[10px] bg-white/20 px-2 py-0.5 font-extrabold uppercase" id="click-counter-${sys.id}">CLICKS ${parseInt(localStorage.getItem(`system_clicks_${sys.id}`) || '0', 10)}</span>
                         </div>
                         <p class="text-xs font-semibold text-white/70">${this.escapeHtml(sys.description)}</p>
-                        <p class="mt-4 break-words text-[10px] font-semibold text-white/50">${this.escapeHtml(sys.systemUrl || 'No link')}</p>
+                        <p class="mt-4 break-words text-[10px] font-semibold text-white/50">${this.escapeHtml(url || 'No link')}</p>
                     </div>
                 </div>
             </div>
@@ -821,76 +836,58 @@ class StaffDashboardController {
     /* START bindCardClick METHOD - Handles system card click with loading spinner feedback and redirect */
     bindCardClick(card, sysId) {
         card.addEventListener('click', (e) => {
-            if (card.getAttribute('data-disabled') === 'true') {
-                e.preventDefault();
-                return;
-            }
-            const url = card.getAttribute('data-url');
-            const system = this.systems.find((item) => String(item.id) === String(sysId));
-            const title = String(system?.title || '').toLowerCase();
-            const systemKey = title.includes('spes') ? 'SPES' : (title.includes('gip') || Number(sysId) === 1) ? 'GIP' : null;
-            const currentUser = getCachedCurrentUser();
-            const roleId = Number(currentUser?.role_id);
-            const isAssigned = Boolean(systemKey && this.assignedSystemKeys?.has(systemKey));
-            const isRestricted = Number(sysId) === 1 && roleId === 3 && !isAssigned;
-            
-            if (isRestricted) {
-                return;
-            }
-            const openInNewTab = Boolean(e.ctrlKey || e.metaKey || e.button === 1);
-
-            // Increment click counter
+            if (card.getAttribute('data-disabled') === 'true') { e.preventDefault(); return; }
+            const url = String(card.getAttribute('data-url') || '').trim();
+            const systemKey = String(card.getAttribute('data-system-key') || '').trim().toUpperCase();
+            if (!url && !systemKey) { e.preventDefault(); window.DEBUG?.warn('SYSTEMS', 'System card has no configured URL.', { sysId }); return; }
             if (sysId) {
-                let clicks = parseInt(localStorage.getItem(`system_clicks_${sysId}`) || '0', 10);
+                let clicks = parseInt(localStorage.getItem('system_clicks_' + sysId) || '0', 10);
                 clicks++;
-                localStorage.setItem(`system_clicks_${sysId}`, clicks);
-                const counterEl = document.getElementById(`click-counter-${sysId}`);
-                if (counterEl) {
-                    counterEl.textContent = `CLICKS ${clicks}`;
-                }
+                localStorage.setItem('system_clicks_' + sysId, clicks);
+                const counterEl = document.getElementById('click-counter-' + sysId);
+                if (counterEl) counterEl.textContent = 'CLICKS ' + clicks;
             }
-
-            // Show loading spinner overlay on card before redirecting
-            if (url && url.trim() !== '') {
-                const overlay = card.querySelector('.card-loading-overlay');
-                if (overlay) {
-                    overlay.classList.remove('hidden');
-                    overlay.classList.add('flex');
-                    card.classList.add('pointer-events-none', 'scale-[0.99]');
-                }
-
-                // Auto-clear spinner safety fallback (e.g. if navigation is blocked)
-                const clearSpinner = () => {
-                    if (overlay) {
-                        overlay.classList.add('hidden');
-                        overlay.classList.remove('flex');
-                        card.classList.remove('pointer-events-none', 'scale-[0.99]');
+            const overlay = card.querySelector('.card-loading-overlay');
+            if (overlay) {
+                overlay.classList.remove('hidden');
+                overlay.classList.add('flex');
+                card.classList.add('pointer-events-none', 'scale-[0.99]');
+                window.setTimeout(() => {
+                    overlay.classList.add('hidden');
+                    overlay.classList.remove('flex');
+                    card.classList.remove('pointer-events-none', 'scale-[0.99]');
+                }, 1200);
+            }
+            if (systemKey) {
+                e.preventDefault();
+                const systemObj = this.systems.find((s) => String(s.id) === String(sysId)) || null;
+                window.dispatchEvent(new CustomEvent('portal:system-launch', {
+                    detail: {
+                        systemKey,
+                        url,
+                        system: systemObj,
+                        openInNewTab: true
                     }
-                };
-                const spinnerTimeout = window.setTimeout(clearSpinner, 8000);
-
-                if (systemKey) {
-                    window.dispatchEvent(new CustomEvent('portal:system-launch', {
-                        detail: { systemKey, url, system, openInNewTab }
-                    }));
-                    // Clear spinner on system-launch complete (SSO check) if not navigating
-                    window.addEventListener('portal:system-launch-done', () => {
-                        clearTimeout(spinnerTimeout);
-                        clearSpinner();
-                    }, { once: true });
-                } else if (openInNewTab) {
-                    window.clearTimeout(spinnerTimeout);
-                    window.open(url, '_blank', 'noopener,noreferrer');
-                    clearSpinner();
+                }));
+                return;
+            }
+            if (!(card instanceof HTMLAnchorElement)) {
+                e.preventDefault();
+                const opened = window.open(url, '_blank');
+                if (opened) {
+                    try { opened.opener = null; } catch {}
                 } else {
-                    window.location.href = url;
+                    window.location.assign(url);
                 }
             }
         });
     }
-    /* END bindCardClick METHOD */
+        /* END bindCardClick METHOD */
 
     bindDragAndDrop(card, sysId) {
+        // Drag reorder disabled on clickable cards to keep external link clicks reliable.
+        card.setAttribute('draggable','false');
+        return;
         if (this.searchFilter.length > 0 || card.getAttribute('data-disabled') === 'true') {
             card.setAttribute('draggable', 'false');
             return;
@@ -964,10 +961,13 @@ class StaffDashboardController {
     render() {
         // 1. Render Desktop Grid
         this.gridEl.innerHTML = '';
-        const filteredSystems = this.systems.filter(sys => 
-            sys.title.toLowerCase().includes(this.searchFilter.toLowerCase()) ||
-            sys.description.toLowerCase().includes(this.searchFilter.toLowerCase())
-        );
+        const q = String(this.searchFilter || '').toLowerCase().trim();
+        const filteredSystems = this.systems.filter(sys => {
+            const title = String(sys?.title || '').toLowerCase();
+            const desc = String(sys?.description || '').toLowerCase();
+            const url = String(sys?.systemUrl || '').toLowerCase();
+            return !q || title.includes(q) || desc.includes(q) || url.includes(q);
+        });
 
         const visibleSystems = (this.searchFilter.length > 0) ? filteredSystems : filteredSystems.slice(0, this.limit);
 
@@ -1131,6 +1131,10 @@ class StaffDashboardController {
                 fontFamily: "Inter, sans-serif",
                 dropShadow: { enabled: false },
                 toolbar: { show: false },
+                redrawOnParentResize: true,
+                redrawOnWindowResize: true,
+                parentHeightOffset: 0,
+                animations: { enabled: true, speed: 250, dynamicAnimation: { enabled: true, speed: 250 } }
             },
             tooltip: {
                 enabled: true,

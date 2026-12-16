@@ -96,6 +96,17 @@ export default async function handler(req, res) {
     };
 
     const encodedCookie = encodeURIComponent(JSON.stringify(spesSession));
+    const configuredTarget = String(process.env.SPES_APP_URL || process.env.VITE_SPES_APP_URL || '').trim();
+    const useExternalTarget = String(process.env.SPES_USE_EXTERNAL_SSO || '').trim() === 'true' && /^https?:\/\//i.test(configuredTarget);
+    const sameOrigin = (() => {
+        try {
+            const forwardedHost = String(req.headers['x-forwarded-host'] || req.headers.host || '').trim();
+            const proto = String(req.headers['x-forwarded-proto'] || (forwardedHost.includes('localhost') || forwardedHost.includes('127.0.0.1') ? 'http' : 'https')).split(',')[0].trim();
+            return forwardedHost ? `${proto}://${forwardedHost}` : new URL(req.url || '/api/sso/spes-bridge', 'http://localhost:5173').origin;
+        } catch { return ''; }
+    })();
+    const localDashboardPath = '/src/frontend/pages/dashboard/';
+    const targetUrl = useExternalTarget ? configuredTarget : `${sameOrigin}${localDashboardPath}`;
     res.setHeader('Set-Cookie', `spes_user=${encodedCookie}; Path=/; Max-Age=28800; SameSite=Lax`);
     res.statusCode = 200;
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
@@ -106,16 +117,17 @@ export default async function handler(req, res) {
   <title>Launching SPES Monitoring System...</title>
   <script>
     const session = ${JSON.stringify(spesSession)};
+    const targetUrl = ${JSON.stringify(targetUrl)};
     try {
       localStorage.setItem('spes_session', JSON.stringify(session));
       sessionStorage.setItem('spes_session', JSON.stringify(session));
       document.cookie = 'spes_user=' + encodeURIComponent(JSON.stringify(session)) + '; Path=/; Max-Age=28800; SameSite=Lax';
     } catch (e) {}
-    window.location.replace('/src/frontend/pages/dashboard/');
+    window.location.replace(targetUrl);
   </script>
 </head>
 <body style="background:#0f172a;color:#fff;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;">
-  <p>Authenticating with SPES Monitoring System (Firebase)... Redirecting to dashboard...</p>
+  <p>Authenticating with SPES Monitoring System (Firebase)... Redirecting...</p>
 </body>
 </html>`);
 }

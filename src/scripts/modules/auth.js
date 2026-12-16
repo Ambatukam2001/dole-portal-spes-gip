@@ -1264,7 +1264,7 @@ const renderRegistrationShell = () => {
     [['desktop', document.getElementById('desktop-auth-content')], ['mobile', document.getElementById('mobile-auth-content')]].forEach(([prefix, root]) => {
         if (!root || root.dataset.registerShellReady) return;
         const loginMarkup = root.innerHTML;
-        root.innerHTML = `<div class="overflow-hidden"><div id="${prefix}-auth-track" class="flex w-[200%] items-start transition-transform duration-500 ease-in-out"><section class="w-1/2 shrink-0">${loginMarkup}</section>${buildRegisterPanel(prefix)}</div></div>`;
+        root.innerHTML = `<div class="overflow-hidden"><div id="${prefix}-auth-track" class="flex w-[200%] items-start" style="transition:none;transform:translateX(0);"><section class="w-1/2 shrink-0">${loginMarkup}</section>${buildRegisterPanel(prefix)}</div></div>`;
         root.dataset.registerShellReady = 'true';
     });
 };
@@ -1279,7 +1279,8 @@ const getDesktopMotionPanels = () => {
 
 const setupDesktopPanelMotion = () => {
     const { sliderPanel, desktopPanel } = getDesktopMotionPanels();
-    [sliderPanel, desktopPanel].forEach((panel) => panel?.classList.add('transition-transform', 'duration-500', 'ease-in-out'));
+    [sliderPanel, desktopPanel].forEach((panel) => { panel?.classList.remove('transition-transform','duration-500','ease-in-out'); panel?.classList.add('transition-none','duration-0'); if(panel) panel.style.transition='none'; });
+    
 };
 
 const syncDesktopPanelMotion = () => {

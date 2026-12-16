@@ -617,11 +617,16 @@ const initSystemsManager = () => {
             const isArchived = Boolean(sys.archivedAt);
             const isConfirming = activeConfirm && String(activeConfirm.id) === String(sys.id);
 
+            const titleLower = String(sys.title || '').toLowerCase();
+            const systemKey = titleLower.includes('spes') ? 'SPES' : (titleLower.includes('gip') || Number(sys.id) === 1) ? 'GIP' : '';
+            const targetUrl = systemKey === 'SPES' ? `${window.location.origin}/src/frontend/pages/dashboard/` : sys.systemUrl;
+
             card.className = 'system-card cursor-pointer border border-transparent flex flex-col justify-between hover:scale-[1.01] hover:shadow-[0_0_15px_var(--glow-color)] transition-all duration-300 relative group min-h-[320px] rounded-base text-white hover:z-30';
             card.style.setProperty('--sys-color', sysColor);
-            card.setAttribute('data-url', sys.systemUrl);
-            card.setAttribute('data-has-link', sys.systemUrl ? 'true' : 'false');
+            card.setAttribute('data-url', targetUrl);
+            card.setAttribute('data-has-link', targetUrl ? 'true' : 'false');
             card.setAttribute('data-system-id', sys.id);
+            card.setAttribute('data-system-key', systemKey);
 
             // Widened Yin-Yang Confirmation Control with full edge-to-edge orange pending coverage and bold icons
             const inlineConfirmBoxHtml = `
@@ -967,44 +972,33 @@ const initSystemsManager = () => {
                 return;
             }
 
-            const url = card.getAttribute('data-url');
-            const system = systems.find((item) => String(item.id) === String(card.dataset.systemId));
-            const title = String(system?.title || '').toLowerCase();
-            const systemKey = title.includes('spes') ? 'SPES' : title.includes('gip') ? 'GIP' : null;
-            const openInNewTab = Boolean(event.ctrlKey || event.metaKey || event.button === 1);
-
-            if (url && url.trim() !== '') {
-                // Show loading spinner overlay on the card to confirm click
-                const overlay = card.querySelector('.card-loading-overlay');
-                if (overlay) {
-                    overlay.classList.remove('hidden');
-                    overlay.classList.add('flex');
-                    card.classList.add('pointer-events-none', 'scale-[0.99]');
-                }
-                const clearSpinner = () => {
-                    if (overlay) {
-                        overlay.classList.add('hidden');
-                        overlay.classList.remove('flex');
-                        card.classList.remove('pointer-events-none', 'scale-[0.99]');
+            const url = String(card.getAttribute('data-url') || '').trim();
+            const systemKey = String(card.getAttribute('data-system-key') || '').trim().toUpperCase();
+            if (!url && !systemKey) return;
+            const overlay = card.querySelector('.card-loading-overlay');
+            if (overlay) { overlay.classList.remove('hidden'); overlay.classList.add('flex'); card.classList.add('pointer-events-none', 'scale-[0.99]'); }
+            const clearSpinner = () => { if (overlay) { overlay.classList.add('hidden'); overlay.classList.remove('flex'); card.classList.remove('pointer-events-none', 'scale-[0.99]'); } };
+            window.setTimeout(clearSpinner, 4000);
+            if (systemKey) {
+                const sysId = card.getAttribute('data-system-id');
+                const systemObj = systems.find((s) => String(s.id) === String(sysId)) || null;
+                window.dispatchEvent(new CustomEvent('portal:system-launch', {
+                    detail: {
+                        systemKey,
+                        url,
+                        system: systemObj,
+                        openInNewTab: true
                     }
-                };
-                const spinnerTimeout = window.setTimeout(clearSpinner, 8000);
-
-                if (systemKey) {
-                    window.dispatchEvent(new CustomEvent('portal:system-launch', {
-                        detail: { systemKey, url, system, openInNewTab }
-                    }));
-                    window.addEventListener('portal:system-launch-done', () => {
-                        window.clearTimeout(spinnerTimeout);
-                        clearSpinner();
-                    }, { once: true });
-                } else if (openInNewTab) {
-                    window.clearTimeout(spinnerTimeout);
-                    window.open(url, '_blank', 'noopener,noreferrer');
-                    clearSpinner();
-                } else {
-                    window.location.href = url;
-                }
+                }));
+                clearSpinner();
+                return;
+            }
+            const opened = window.open(url, '_blank');
+            if (opened) {
+                try { opened.opener = null; } catch {}
+                clearSpinner();
+            } else {
+                window.location.href = url;
             }
         }
     });

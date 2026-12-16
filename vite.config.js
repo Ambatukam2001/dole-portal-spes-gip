@@ -197,6 +197,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{html,js,css,ico,png,jpg,svg,woff2,webp,avif}'],
+        globIgnores: ['**/c_spes*', '**/*c_spes*'],
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
         skipWaiting: true,
         clientsClaim: true,

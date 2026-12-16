@@ -126,56 +126,66 @@ const setupSidebarRealtime = (role, userId) => {
 };
 /* END SETUP SIDEBAR REALTIME */
 
-/* START SIDEBAR LOGOUT SYSTEM - Handles sidebar logout modal and user session clearance */
+/* START SIDEBAR LOGOUT SYSTEM - Handles sidebar logout popover and user session clearance */
 const setupSidebarLogout = () => {
     const logoutBtn = document.getElementById('sidebar-profile-logout-btn');
-    const modalEl = document.getElementById('sidebar-logout-confirmation');
+    const popover = document.getElementById('sidebar-logout-popover');
     const confirmBtn = document.getElementById('sidebar-logout-confirm-btn');
     const cancelBtn = document.getElementById('sidebar-logout-cancel-btn');
-    const closeTriggers = document.querySelectorAll('[data-logout-close="true"]');
-    const sidebarEl = document.getElementById('default-sidebar');
-    if (!logoutBtn || !modalEl || !confirmBtn || !cancelBtn || logoutBtn.dataset.logoutBound) return;
-    let lastFocusedElement = null;
+    const wrap = document.getElementById('sidebar-logout-popover-wrap');
+    if (!logoutBtn || !popover || !confirmBtn || !cancelBtn || logoutBtn.dataset.logoutBound) return;
     let isLoggingOut = false;
-    const setModalState = (isOpen) => {
-        modalEl.classList.toggle('hidden', !isOpen);
-        modalEl.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
-        document.documentElement.classList.toggle('overflow-hidden', isOpen);
-        document.body.classList.toggle('overflow-hidden', isOpen);
-        if (sidebarEl) {
-            sidebarEl.inert = isOpen;
+
+    const setOpen = (isOpen) => {
+        if (isOpen) {
+            const r = logoutBtn.getBoundingClientRect();
+            const margin = 8;
+            const width = Math.min(260, window.innerWidth - 24);
+            const left = Math.min(Math.max(12, r.left), window.innerWidth - width - 12);
+            const bottom = Math.max(12, window.innerHeight - r.top + margin);
+            popover.style.position = 'fixed';
+            popover.style.left = left + 'px';
+            popover.style.bottom = bottom + 'px';
+            popover.style.top = 'auto';
+            popover.style.right = 'auto';
+            popover.style.width = width + 'px';
+            popover.style.zIndex = '9999';
         }
+        popover.classList.toggle('hidden', !isOpen);
+        logoutBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     };
-    const closeSidebarBeforeModal = () => {
-        const isMobileViewport = window.matchMedia('(max-width: 639px)').matches;
-        if (!isMobileViewport || !sidebarEl) return;
-        const isSidebarOpen = !sidebarEl.classList.contains('translate-x-full') && !sidebarEl.classList.contains('-translate-x-full');
-        if (isSidebarOpen && sidebarDrawerInstance) {
-            sidebarDrawerInstance.hide();
-        }
-    };
-    const openModal = () => {
-        lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-        lastFocusedElement?.blur();
-        closeSidebarBeforeModal();
-        setModalState(true);
-        window.setTimeout(() => confirmBtn.focus(), 0);
-    };
-    const closeModal = () => {
-        if (isLoggingOut) return;
-        setModalState(false);
-        lastFocusedElement?.focus?.();
-    };
+
     logoutBtn.dataset.logoutBound = 'true';
     logoutBtn.addEventListener('click', (event) => {
         event.preventDefault();
-        openModal();
+        event.stopPropagation();
+        if (isLoggingOut) return;
+        setOpen(popover.classList.contains('hidden'));
     });
-    closeTriggers.forEach((trigger) => {
-        if (trigger.dataset.logoutCloseBound) return;
-        trigger.dataset.logoutCloseBound = 'true';
-        trigger.addEventListener('click', closeModal);
+
+    window.addEventListener('resize', () => {
+        if (!popover.classList.contains('hidden')) setOpen(true);
     });
+
+    cancelBtn.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (isLoggingOut) return;
+        setOpen(false);
+    });
+
+    document.addEventListener('click', (event) => {
+        if (isLoggingOut) return;
+        if (wrap && !wrap.contains(event.target)) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !popover.classList.contains('hidden')) {
+            if (isLoggingOut) return;
+            setOpen(false);
+        }
+    });
+
     confirmBtn.addEventListener('click', async () => {
         if (isLoggingOut) return;
         isLoggingOut = true;
@@ -183,15 +193,12 @@ const setupSidebarLogout = () => {
         cancelBtn.disabled = true;
         confirmBtn.classList.add('opacity-70', 'pointer-events-none');
         cancelBtn.classList.add('opacity-70', 'pointer-events-none');
-        /* START LOGOUT DOTS LOADING ANIMATION */
         confirmBtn.setAttribute('aria-label', 'Logging out');
         confirmBtn.innerHTML = `Logging out<span aria-hidden="true" class="ms-0.5 inline-flex items-end gap-0.5 leading-none"><span class="animate-bounce [animation-delay:-300ms]">.</span><span class="animate-bounce [animation-delay:-150ms]">.</span><span class="animate-bounce">.</span></span>`;
-        /* END LOGOUT DOTS LOADING ANIMATION */
         try {
             await logout();
         } catch (error) {
             if (window.DEBUG) window.DEBUG.error('SIDEBAR', 'Logout failed', error);
-            // The HttpOnly session is cleared by the backend logout endpoint.
         } finally {
             if (sessionStorage.getItem('dole_forgot_pwd_tour') === 'active') {
                 window.location.replace('/?tour=forgot-pwd');
@@ -200,14 +207,6 @@ const setupSidebarLogout = () => {
             }
         }
     });
-    if (!modalEl.dataset.logoutEscapeBound) {
-        modalEl.dataset.logoutEscapeBound = 'true';
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && modalEl.getAttribute('aria-hidden') === 'false') {
-                closeModal();
-            }
-        });
-    }
 };
 /* END SIDEBAR LOGOUT SYSTEM */
 

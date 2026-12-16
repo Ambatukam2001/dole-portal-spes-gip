@@ -253,14 +253,14 @@ const expandJoinsForRow = (row, schemaName, tableName, selectStr, db) => {
     const publicObj = db.public || {};
 
     // 1. roles (...)
-    if (/\broles\s*\(/i.test(s)) {
+    if (/\broles(?:![A-Za-z0-9_]+)?\s*\(/i.test(s)) {
         const rolesList = schemaObj.roles || publicObj.roles || [];
         const matchedRole = rolesList.find((r) => Number(r.id) === Number(row.role_id)) || null;
         result.roles = matchedRole ? { id: matchedRole.id, name: matchedRole.name } : null;
     }
 
     // 2. offices (...)
-    if (/\boffices\s*\(/i.test(s)) {
+    if (/\boffices(?:![A-Za-z0-9_]+)?\s*\(/i.test(s)) {
         const officesList = schemaObj.offices || publicObj.offices || [];
         const matchedOffice = officesList.find((o) => Number(o.id) === Number(row.office_id)) || null;
         result.offices = matchedOffice
@@ -318,15 +318,15 @@ const expandJoinsForRow = (row, schemaName, tableName, selectStr, db) => {
             const b = batches.find((x) => Number(x.id) === Number(row.batch_id)) || null;
             result.batch = b ? { id: b.id, batch_name: b.batch_name } : null;
         }
-        if (/\beducation(?::education![A-Za-z0-9_]+)?\s*\(/i.test(s)) {
+        if (/\beducation(?::[A-Za-z0-9_!]+)?\s*\(/i.test(s)) {
             const educs = schemaObj.education || [];
             const ed = educs.find((x) => Number(x.id) === Number(row.educ_id)) || null;
             result.education = ed ? { id: ed.id, name: ed.name } : null;
         }
-        if (/\beducation_level(?::education_levels![A-Za-z0-9_]+)?\s*\(/i.test(s)) {
+        if (/\beducation_level(?::[A-Za-z0-9_!]+)?\s*\(/i.test(s)) {
             const levels = schemaObj.education_levels || [];
             const lv = levels.find((x) => Number(x.id) === Number(row.education_level_id)) || null;
-            result.education_level = lv ? { id: lv.id, name: lv.name } : null;
+            result.education_level = lv ? { id: lv.id, name: lv.name, education_id: lv.education_id } : null;
         }
         if (/\bgender(?::gender_id)?\s*\(/i.test(s)) {
             const genders = schemaObj.genders || [];
@@ -671,9 +671,16 @@ export class FirebaseQueryBuilder {
 
             if (this.operation === 'update') {
                 const updated = [];
+                const nowIso = new Date().toISOString();
                 for (let i = 0; i < collection.length; i++) {
                     if (this.matchesFilters(collection[i])) {
                         const nextRow = { ...collection[i], ...this.payload };
+                        if ((this.schemaName === 'spes' && this.tableName === 'staffs') || (this.schemaName === 'public' && this.tableName === 'users')) {
+                            if (this.payload?.status !== undefined) {
+                                if (!this.payload.last_seen) nextRow.last_seen = nowIso;
+                                if (!this.payload.updated_at) nextRow.updated_at = nowIso;
+                            }
+                        }
                         if (this.schemaName === 'spes' && this.tableName === 'staffs' && this.payload?.password) {
                             nextRow.password = emulateSpesBcryptHash(this.payload.password);
                         }

@@ -139,7 +139,30 @@ class TicketReasonsChartController {
                 width: '100%',
                 height: 280,
                 fontFamily: 'Inter, sans-serif',
-                toolbar: { show: false }
+                toolbar: { show: false },
+                redrawOnParentResize: true,
+                redrawOnWindowResize: true,
+                parentHeightOffset: 0,
+                animations: { enabled: true, speed: 250, dynamicAnimation: { enabled: true, speed: 250 } },
+                events: {
+                    mounted: (chartContext) => {
+                        setTimeout(() => {
+                            try { chartContext?.windowResizeHandler?.(); } catch {}
+                            window.dispatchEvent(new Event('resize'));
+                        }, 60);
+                    },
+                    legendClick: (chartContext) => {
+                        setTimeout(() => {
+                            try { chartContext?.windowResizeHandler?.(); } catch {}
+                            window.dispatchEvent(new Event('resize'));
+                        }, 0);
+                    },
+                    updated: (chartContext) => {
+                        setTimeout(() => {
+                            try { chartContext?.windowResizeHandler?.(); } catch {}
+                        }, 0);
+                    }
+                }
             },
             fill: {
                 type: 'solid',
@@ -210,6 +233,24 @@ class TicketReasonsChartController {
         };
     }
 
+    bindResizeObserver() {
+        if (this._resizeBound || !this.chartEl || typeof ResizeObserver === 'undefined') return;
+        this._resizeBound = true;
+        let raf = 0;
+        this._resizeObserver = new ResizeObserver(() => {
+            cancelAnimationFrame(raf);
+            raf = requestAnimationFrame(() => {
+                if (!this.chart) return;
+                try {
+                    this.chart.resize();
+                } catch {
+                    window.dispatchEvent(new Event('resize'));
+                }
+            });
+        });
+        this._resizeObserver.observe(this.chartEl);
+    }
+
     async renderChart() {
         if (this.chart) {
             await this.chart.updateOptions(this.getOptions(), true, true);
@@ -219,6 +260,7 @@ class TicketReasonsChartController {
         this.chartEl.innerHTML = '';
         this.chart = new ApexCharts(this.chartEl, this.getOptions());
         await this.chart.render();
+        this.bindResizeObserver();
     }
 
     bindThemeUpdates() {
@@ -691,6 +733,30 @@ class TicketsAreaChartController {
                 fontFamily: "Inter, sans-serif",
                 dropShadow: { enabled: false },
                 toolbar: { show: false },
+                redrawOnParentResize: true,
+                redrawOnWindowResize: true,
+                parentHeightOffset: 0,
+                animations: { enabled: true, speed: 250, dynamicAnimation: { enabled: true, speed: 250 } },
+                events: {
+                    mounted: (chartContext) => {
+                        setTimeout(() => {
+                            try { chartContext?.windowResizeHandler?.(); } catch {}
+                            window.dispatchEvent(new Event('resize'));
+                        }, 60);
+                    },
+                    legendClick: (chartContext) => {
+                        setTimeout(() => {
+                            try { chartContext?.windowResizeHandler?.(); } catch {}
+                            window.dispatchEvent(new Event('resize'));
+                        }, 0);
+                        return undefined;
+                    },
+                    updated: (chartContext) => {
+                        setTimeout(() => {
+                            try { chartContext?.windowResizeHandler?.(); } catch {}
+                        }, 0);
+                    }
+                }
             },
             tooltip: {
                 enabled: true,
@@ -729,6 +795,7 @@ class TicketsAreaChartController {
             this.chart = new ApexCharts(this.chartEl, areaOptions);
             await this.chart.render();
         }
+        this.bindResizeObserver();
     }
 
     bindThemeUpdates() {
