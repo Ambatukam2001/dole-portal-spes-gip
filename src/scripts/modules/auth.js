@@ -1207,7 +1207,7 @@ const buildRegisterPanel = (prefix) => {
     const isMobile = prefix === 'mobile';
 
     return `
-        <section id="${prefix}-register-panel" class="w-1/2 shrink-0 ${isMobile ? '' : 'pl-8'}">
+        <section id="${prefix}-register-panel" class="w-1/2 shrink-0">
             <div class="mb-5 ${isMobile ? 'space-y-3 text-center' : 'flex items-start justify-between gap-3'}">
                 <div>
                     <p class="text-[10px] font-bold uppercase tracking-widest text-blue-700 dark:text-blue-500">Registration Request</p>
@@ -1244,7 +1244,7 @@ const buildRegisterPanel = (prefix) => {
                 <div id="${prefix}-register-nav-container" class="grid grid-cols-1 gap-3 pt-1">
                     <button id="${prefix}-register-back-btn" type="button" class="${registerButtonClass(prefix, 'rose')} w-full py-3 text-center hidden" hidden>Back</button>
                     <div id="${prefix}-register-forward-container" class="w-full">
-                        <button id="${prefix}-register-next-btn" type="button" class="${registerButtonClass(prefix, 'emerald')} w-full py-3 text-center">Next</button>
+                        <button id="${prefix}-register-next-btn" type="button" class="${registerButtonClass(prefix)} w-full py-3 text-center">Next</button>
                         <button id="${prefix}-register-submit-btn" type="submit" class="${registerButtonClass(prefix)} w-full py-3 text-center hidden" hidden>Submit Registration</button>
                     </div>
                 </div>
@@ -1264,7 +1264,7 @@ const renderRegistrationShell = () => {
     [['desktop', document.getElementById('desktop-auth-content')], ['mobile', document.getElementById('mobile-auth-content')]].forEach(([prefix, root]) => {
         if (!root || root.dataset.registerShellReady) return;
         const loginMarkup = root.innerHTML;
-        root.innerHTML = `<div class="overflow-hidden"><div id="${prefix}-auth-track" class="flex w-[200%] items-start" style="transition:none;transform:translateX(0);"><section class="w-1/2 shrink-0">${loginMarkup}</section>${buildRegisterPanel(prefix)}</div></div>`;
+        root.innerHTML = `<div class="overflow-hidden"><div id="${prefix}-auth-track" class="flex w-[200%] items-start" style="transition:transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);transform:translateX(0);"><section class="w-1/2 shrink-0">${loginMarkup}</section>${buildRegisterPanel(prefix)}</div></div>`;
         root.dataset.registerShellReady = 'true';
     });
 };
@@ -1279,16 +1279,20 @@ const getDesktopMotionPanels = () => {
 
 const setupDesktopPanelMotion = () => {
     const { sliderPanel, desktopPanel } = getDesktopMotionPanels();
-    [sliderPanel, desktopPanel].forEach((panel) => { panel?.classList.remove('transition-transform','duration-500','ease-in-out'); panel?.classList.add('transition-none','duration-0'); if(panel) panel.style.transition='none'; });
-    
+    [sliderPanel, desktopPanel].forEach((panel) => {
+        if (panel) {
+            panel.style.transform = 'translateX(0)';
+            panel.style.transition = 'none';
+        }
+    });
 };
 
 const syncDesktopPanelMotion = () => {
     const { sliderPanel, desktopPanel } = getDesktopMotionPanels();
     if (!sliderPanel || !desktopPanel) return;
-    const shouldSwap = authViewMode === 'register' && window.innerWidth >= 1024;
-    sliderPanel.style.transform = shouldSwap ? 'translateX(66.666667%)' : 'translateX(0)';
-    desktopPanel.style.transform = shouldSwap ? 'translateX(-150%)' : 'translateX(0)';
+    // Keep Login and Register cards in the exact same right-side position.
+    sliderPanel.style.transform = 'translateX(0)';
+    desktopPanel.style.transform = 'translateX(0)';
 };
 
 const setAuthViewMode = (mode) => {
@@ -1884,16 +1888,23 @@ const setupLoginForms = () => {
 
                 saveSession(result.data);
                 const targetRoute = getDashboardRoute(result.data);
+                const dissolveAndNavigate = () => {
+                    const app = document.getElementById('app');
+                    if (app) {
+                        app.classList.add('auth-dissolving');
+                        window.setTimeout(() => { window.location.href = targetRoute; }, 380);
+                    } else {
+                        window.location.href = targetRoute;
+                    }
+                };
                 if (hasAcceptedPrivacyTerms(result.data?.id)) {
-                    window.location.href = targetRoute;
+                    dissolveAndNavigate();
                 } else {
                     showPrivacyTermsModal({
                         userId: result.data?.id,
                         isGate: true,
                         initialTab: 'privacy',
-                        onAccept: () => {
-                            window.location.href = targetRoute;
-                        }
+                        onAccept: dissolveAndNavigate
                     });
                 }
             } catch (error) {

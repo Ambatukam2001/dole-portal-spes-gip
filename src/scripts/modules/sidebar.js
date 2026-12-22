@@ -137,20 +137,13 @@ const setupSidebarLogout = () => {
     let isLoggingOut = false;
 
     const setOpen = (isOpen) => {
-        if (isOpen) {
-            const r = logoutBtn.getBoundingClientRect();
-            const margin = 8;
-            const width = Math.min(260, window.innerWidth - 24);
-            const left = Math.min(Math.max(12, r.left), window.innerWidth - width - 12);
-            const bottom = Math.max(12, window.innerHeight - r.top + margin);
-            popover.style.position = 'fixed';
-            popover.style.left = left + 'px';
-            popover.style.bottom = bottom + 'px';
-            popover.style.top = 'auto';
-            popover.style.right = 'auto';
-            popover.style.width = width + 'px';
-            popover.style.zIndex = '9999';
-        }
+        popover.style.position = '';
+        popover.style.left = '';
+        popover.style.bottom = '';
+        popover.style.top = '';
+        popover.style.right = '';
+        popover.style.width = '';
+        popover.style.zIndex = '';
         popover.classList.toggle('hidden', !isOpen);
         logoutBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     };
@@ -176,7 +169,7 @@ const setupSidebarLogout = () => {
 
     document.addEventListener('click', (event) => {
         if (isLoggingOut) return;
-        if (wrap && !wrap.contains(event.target)) setOpen(false);
+        if (wrap && !wrap.contains(event.target) && !popover.contains(event.target)) setOpen(false);
     });
 
     document.addEventListener('keydown', (event) => {

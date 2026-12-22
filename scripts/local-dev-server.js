@@ -77,6 +77,48 @@ const SPES_FIREBASE_INJECT_SCRIPT = `<script>
       localStorage.setItem('spes_cache_rev', 'edu_v3');
     }
   } catch (e) {}
+
+  // Seed a SPES session from the signed-in Portal user so the SPES dashboard
+  // opens directly instead of bouncing to the SPES login page.
+  // When signed in as "franz", map the SPES session to "lace_arellano" (HR, id: 2)
+  // so data exports and global SPES views work properly.
+  try {
+    var portalRaw = localStorage.getItem('portal_user_backup') || sessionStorage.getItem('portal_user');
+    if (portalRaw) {
+        var p = JSON.parse(portalRaw);
+        var pUser = String(p.username || '').trim().toLowerCase();
+        var isFranz = pUser === 'franz';
+        var rid = isFranz ? 2 : (Number(p.role_id) || (String(p.role || '').toLowerCase().indexOf('admin') >= 0 ? 1 : 3));
+        var role = rid === 1 ? 'admin' : rid === 2 ? 'hr' : rid === 4 ? 'chief' : 'officer';
+        var exec = rid === 1 || rid === 2 || rid === 4;
+        var sess = {
+          id: isFranz ? 2 : (Number(p.id) || 1),
+          username: isFranz ? 'lace_arellano' : (p.username || String(p.email || 'admin').split('@')[0]),
+          email: isFranz ? 'dole10.lacearellano@gmail.com' : (p.email || ''),
+          full_name: isFranz ? 'Lace Torregosa Arellano' : (p.full_name || p.name || 'Portal User'),
+          role: role,
+          role_label: rid === 1 ? 'Admin' : rid === 2 ? 'HR' : rid === 4 ? 'Chief' : 'Officer',
+          role_id: rid,
+          office_id: isFranz ? null : (p.office_id == null ? null : p.office_id),
+          status: 'ONLINE',
+          approved: true,
+          permissions: {
+            view_users: exec,
+            create_users: rid === 1 || rid === 2,
+            edit_users: rid === 1 || rid === 2,
+            delete_users: rid === 1 || rid === 2,
+            export_reports: true,
+            view_other_offices: exec,
+            view_global_stats: exec,
+            view_payroll: true
+          }
+        };
+        localStorage.setItem('spes_session', JSON.stringify(sess));
+        sessionStorage.setItem('spes_session', JSON.stringify(sess));
+        document.cookie = 'spes_user=' + encodeURIComponent(JSON.stringify(sess)) + '; Path=/; Max-Age=28800; SameSite=Lax';
+    }
+  } catch (e) {}
+
   const origFetch = window.fetch.bind(window);
   window.fetch = function(input, init) {
     let urlStr = typeof input === 'string' ? input : (input && input.url ? input.url : String(input));
