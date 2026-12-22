@@ -1,5 +1,5 @@
-/* Inter Font Import */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+/* Casual Font Import */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
 
 @import "tailwindcss";
 
@@ -11,14 +11,14 @@
 
 /* Configure Theme */
 @theme {
-  --font-sans: "Inter", sans-serif;
+  --font-sans: "Nunito", "Segoe UI", system-ui, sans-serif;
 }
 
 /* Enable class-based Dark Mode */
 @custom-variant dark (&:where(.dark, .dark *));
 
 body {
-  font-family: "Inter", sans-serif;
+  font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
 }
 
 /* Fix Flowbite backdrop overlay to sit behind sidebar (z-40) but above page content */
