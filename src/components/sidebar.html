@@ -38,27 +38,29 @@
 
 <!-- Flowbite Right Drawer Sidebar Component -->
 <aside id="default-sidebar"
-   class="fixed top-0 right-0 sm:right-auto sm:left-0 z-40 w-64 h-screen transition-transform translate-x-full sm:translate-x-0 bg-white dark:bg-gray-900 border-l border-gray-200 dark:border-gray-800 sm:border-l-0 sm:border-r shadow-2xl sm:shadow-none"
+   class="fixed top-0 right-0 sm:right-auto sm:left-0 z-40 w-64 h-screen transition-transform translate-x-full sm:translate-x-0 bg-gradient-to-b from-blue-700 via-blue-800 to-blue-900 dark:from-blue-950 dark:via-slate-900 dark:to-blue-950 text-white border-l border-blue-900/50 dark:border-blue-900/70 sm:border-l-0 sm:border-r shadow-2xl sm:shadow-none"
    tabindex="-1" aria-labelledby="sidebar-brand-title" aria-label="Sidebar">
    <div class="h-full px-3 py-4 overflow-y-auto transition-colors flex flex-col justify-between">
       <!-- Top Section -->
       <div>
          <!-- Brand Header with Flowbite Close Button -->
-         <div class="border-b border-gray-200 dark:border-gray-800 pb-3 mb-3 flex items-center justify-between">
+         <div class="border-b border-blue-500/40 dark:border-blue-800/60 pb-3 mb-3 flex items-center justify-between">
             <div class="flex items-center gap-2.5 min-w-0 flex-1">
-               <img src="/src/assets/logos/dole_logo.png" class="h-8 w-8 drop-shadow-sm shrink-0" alt="DOLE Logo" />
+               <div class="shrink-0 rounded-lg bg-white/95 p-0.5 shadow-sm">
+                  <img src="/src/assets/logos/dole_logo.png" class="h-7 w-7" alt="DOLE Logo" />
+               </div>
                <div class="flex flex-col min-w-0">
                   <span id="sidebar-brand-title"
-                     class="text-xs font-extrabold text-blue-700 dark:text-blue-500 tracking-tight uppercase leading-tight truncate">LOCAL
+                     class="text-xs font-extrabold text-white tracking-tight uppercase leading-tight truncate">LOCAL
                      EMPLOYMENT PORTAL</span>
                   <span id="sidebar-role-badge"
-                     class="text-[9px] font-bold text-gray-400 mt-0.5 uppercase tracking-widest leading-none">System
+                     class="text-[9px] font-bold text-blue-200/90 dark:text-blue-300/80 mt-0.5 uppercase tracking-widest leading-none">System
                      User</span>
                </div>
             </div>
             <button type="button" data-drawer-hide="default-sidebar" data-drawer-toggle="default-sidebar"
                aria-controls="default-sidebar"
-               class="sm:hidden cursor-pointer inline-flex items-center justify-center p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-900 dark:hover:bg-gray-800 dark:hover:text-white transition-colors focus:outline-none ml-1 shrink-0"
+               class="sm:hidden cursor-pointer inline-flex items-center justify-center p-1.5 rounded-lg text-blue-100 hover:bg-white/10 hover:text-white transition-colors focus:outline-none ml-1 shrink-0"
                title="Close sidebar">
                <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
                   viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -72,58 +74,58 @@
          <!-- The shell renders immediately; sidebar.js replaces these rows with role-specific links. -->
          <li class="animate-pulse" aria-hidden="true">
             <div class="flex items-center gap-3 rounded-lg px-2 py-1.5">
-               <span class="h-5 w-5 shrink-0 rounded bg-gray-200 dark:bg-gray-800"></span>
-               <span class="h-3.5 w-28 rounded bg-gray-200 dark:bg-gray-800"></span>
+               <span class="h-5 w-5 shrink-0 rounded bg-white/20 dark:bg-blue-800/50"></span>
+               <span class="h-3.5 w-28 rounded bg-white/20 dark:bg-blue-800/50"></span>
             </div>
          </li>
          <li class="animate-pulse" aria-hidden="true">
             <div class="flex items-center gap-3 rounded-lg px-2 py-1.5">
-               <span class="h-5 w-5 shrink-0 rounded bg-gray-200 dark:bg-gray-800"></span>
-               <span class="h-3.5 w-36 rounded bg-gray-200 dark:bg-gray-800"></span>
+               <span class="h-5 w-5 shrink-0 rounded bg-white/20 dark:bg-blue-800/50"></span>
+               <span class="h-3.5 w-36 rounded bg-white/20 dark:bg-blue-800/50"></span>
             </div>
          </li>
          <li class="animate-pulse" aria-hidden="true">
             <div class="flex items-center gap-3 rounded-lg px-2 py-1.5">
-               <span class="h-5 w-5 shrink-0 rounded bg-gray-200 dark:bg-gray-800"></span>
-               <span class="h-3.5 w-32 rounded bg-gray-200 dark:bg-gray-800"></span>
+               <span class="h-5 w-5 shrink-0 rounded bg-white/20 dark:bg-blue-800/50"></span>
+               <span class="h-3.5 w-32 rounded bg-white/20 dark:bg-blue-800/50"></span>
             </div>
          </li>
          <li class="animate-pulse" aria-hidden="true">
             <div class="flex items-center gap-3 rounded-lg px-2 py-1.5">
-               <span class="h-5 w-5 shrink-0 rounded bg-gray-200 dark:bg-gray-800"></span>
-               <span class="h-3.5 w-24 rounded bg-gray-200 dark:bg-gray-800"></span>
+               <span class="h-5 w-5 shrink-0 rounded bg-white/20 dark:bg-blue-800/50"></span>
+               <span class="h-3.5 w-24 rounded bg-white/20 dark:bg-blue-800/50"></span>
             </div>
          </li>
-         <li class="pt-2 mt-2 border-t border-gray-200 dark:border-gray-800 animate-pulse" aria-hidden="true">
+         <li class="pt-2 mt-2 border-t border-blue-500/40 dark:border-blue-800/60 animate-pulse" aria-hidden="true">
             <div class="flex items-center gap-3 rounded-lg px-2 py-1.5">
-               <span class="h-5 w-5 shrink-0 rounded bg-gray-200 dark:bg-gray-800"></span>
-               <span class="h-3.5 w-28 rounded bg-gray-200 dark:bg-gray-800"></span>
+               <span class="h-5 w-5 shrink-0 rounded bg-white/20 dark:bg-blue-800/50"></span>
+               <span class="h-3.5 w-28 rounded bg-white/20 dark:bg-blue-800/50"></span>
             </div>
          </li>
       </ul>
 
       <div class="mt-auto pt-4">
          <div id="sidebar-user-card"
-            class="rounded-[22px] border border-gray-200 bg-gray-100/95 p-2.5 dark:border-gray-800 dark:bg-gray-950/85 shadow-sm transition-all duration-300">
+            class="rounded-[22px] border border-white/15 bg-blue-950/35 p-2.5 backdrop-blur-sm dark:border-blue-800/50 dark:bg-slate-950/55 shadow-sm transition-all duration-300">
             <!-- Authenticated User Profile Info (Interactive Header with Hover Delay / Click Toggle) -->
             <button id="sidebar-user-profile-info" type="button" aria-expanded="false"
                aria-controls="sidebar-user-actions"
-               class="flex items-center gap-2 w-full text-left cursor-pointer rounded-xl p-1 -m-1 hover:bg-gray-200/50 dark:hover:bg-gray-900/50 transition-colors select-none focus:outline-none">
+               class="flex items-center gap-2 w-full text-left cursor-pointer rounded-xl p-1 -m-1 hover:bg-white/10 dark:hover:bg-white/5 transition-colors select-none focus:outline-none">
                <div class="relative shrink-0">
                   <div id="sidebar-user-avatar"
-                     class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-sky-400 text-[11px] font-black uppercase text-white shadow-sm">
+                     class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-blue-500 text-[11px] font-black uppercase text-white shadow-sm ring-1 ring-white/25">
                      SU</div>
                   <span
-                     class="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-400 dark:border-gray-950"></span>
+                     class="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-blue-900 bg-emerald-400 dark:border-slate-950"></span>
                </div>
                <div class="min-w-0 flex-1">
                   <div class="flex items-center justify-between gap-1.5">
                      <div class="min-w-0 flex-1">
                         <p id="sidebar-user-name" title=""
-                           class="truncate text-[12px] font-extrabold leading-4 text-gray-900 dark:text-white">System
+                           class="truncate text-[12px] font-extrabold leading-4 text-white">System
                            User</p>
                         <p id="sidebar-user-subtitle" title=""
-                           class="mt-0.5 truncate text-[10px] leading-3.5 text-gray-500 dark:text-gray-400">
+                           class="mt-0.5 truncate text-[10px] leading-3.5 text-blue-200/85 dark:text-blue-300/80">
                            portal@dole.local</p>
                      </div>
                      <div class="flex items-center gap-1 shrink-0">
@@ -131,7 +133,7 @@
                            class="shrink-0 rounded-full bg-emerald-400 px-2 py-0.5 text-[8px] font-extrabold uppercase tracking-wide text-emerald-950 shadow-sm">Staff</span>
                         <!-- Dropdown Caret Chevron Icon -->
                         <svg id="sidebar-user-chevron"
-                           class="w-3.5 h-3.5 text-gray-400 dark:text-gray-500 transition-transform duration-300"
+                           class="w-3.5 h-3.5 text-blue-200 dark:text-blue-300 transition-transform duration-300"
                            aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                               d="m19 9-7 7-7-7" />
@@ -143,12 +145,12 @@
 
             <!-- Authenticated User Actions (Expandable accordion with smooth height & opacity animation) -->
             <div id="sidebar-user-actions-container"
-               class="grid grid-rows-[0fr] opacity-0 transition-all duration-300 ease-out mt-0 border-t-0 border-gray-200 dark:border-gray-800">
+               class="grid grid-rows-[0fr] opacity-0 transition-all duration-300 ease-out mt-0 border-t-0 border-white/15 dark:border-blue-800/50">
                <div id="sidebar-user-actions"
                   class="overflow-hidden min-h-0 space-y-1.5 pt-0 transition-all duration-300">
                   <div class="pt-2.5 space-y-1.5">
                      <button id="sidebar-profile-settings-btn" data-settings-modal-open type="button"
-                        class="w-full rounded-xl border border-gray-200 bg-white/80 px-3 py-2 text-xs font-bold text-gray-700 transition-colors hover:border-blue-300 hover:text-blue-700 dark:border-gray-700 dark:bg-gray-900/70 dark:text-gray-200 dark:hover:border-blue-800 dark:hover:text-blue-400 cursor-pointer">Profile
+                        class="w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-xs font-bold text-white transition-colors hover:border-white/35 hover:bg-white/20 dark:border-blue-700/60 dark:bg-blue-900/40 dark:text-blue-100 dark:hover:bg-blue-800/60 cursor-pointer">Profile
                         Settings</button>
                      <div class="relative" id="sidebar-logout-popover-wrap">
                <button id="sidebar-profile-logout-btn" type="button" aria-expanded="false" aria-controls="sidebar-logout-popover" class="w-full rounded-xl bg-red-600 px-3 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-red-700 focus:outline-none focus:ring-4 focus:ring-red-200 dark:hover:bg-red-500 dark:focus:ring-red-950/60 cursor-pointer">Logout</button>
@@ -167,7 +169,7 @@
             <!-- Public / Guest Navigation Action -->
             <div id="sidebar-guest-actions" class="hidden">
                <a id="sidebar-guest-login-btn" href="/"
-                  class="flex items-center justify-center gap-2 w-full rounded-xl bg-blue-600 px-3 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-200 dark:bg-blue-600 dark:hover:bg-blue-500 dark:focus:ring-blue-950/60 cursor-pointer">
+                  class="flex items-center justify-center gap-2 w-full rounded-xl bg-white px-3 py-2.5 text-xs font-bold text-blue-800 shadow-sm transition-all hover:bg-blue-50 focus:outline-none focus:ring-4 focus:ring-white/30 dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500 dark:focus:ring-blue-950/60 cursor-pointer">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
                      aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
                      <path stroke-linecap="round" stroke-linejoin="round"
@@ -180,10 +182,10 @@
       </div>
 
       <div
-         class="mt-3 rounded-2xl border border-gray-200 bg-gray-100/95 p-1 dark:border-gray-800 dark:bg-gray-950/85 shadow-inner">
+         class="mt-3 rounded-2xl border border-white/15 bg-blue-950/35 p-1 dark:border-blue-800/50 dark:bg-slate-950/55 shadow-inner">
          <div class="grid grid-cols-2 gap-1">
             <button type="button"
-               class="theme-toggle-btn theme-toggle-segment flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold text-gray-500 transition-all duration-200 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white cursor-pointer"
+               class="theme-toggle-btn theme-toggle-segment flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold text-blue-100/80 transition-all duration-200 hover:text-white dark:text-blue-200/80 dark:hover:text-white cursor-pointer"
                data-theme-target="light">
                <svg class="theme-toggle-light-icon h-4 w-4" data-theme-target="light" fill="currentColor"
                   viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
@@ -194,7 +196,7 @@
                <span>Light</span>
             </button>
             <button type="button"
-               class="theme-toggle-btn theme-toggle-segment flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold text-gray-500 transition-all duration-200 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white cursor-pointer"
+               class="theme-toggle-btn theme-toggle-segment flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold text-blue-100/80 transition-all duration-200 hover:text-white dark:text-blue-200/80 dark:hover:text-white cursor-pointer"
                data-theme-target="dark">
                <svg class="theme-toggle-dark-icon h-4 w-4" data-theme-target="dark" fill="currentColor"
                   viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
@@ -206,7 +208,7 @@
       </div>
 
       <div
-         class="pt-4 px-1 text-[10px] text-gray-400 dark:text-gray-500 font-bold tracking-widest uppercase select-none flex items-center justify-between">
+         class="pt-4 px-1 text-[10px] text-blue-200/80 dark:text-blue-300/70 font-bold tracking-widest uppercase select-none flex items-center justify-between">
          <span>Portal Version</span>
          <span id="app-version-display">v0.0.0</span>
       </div>

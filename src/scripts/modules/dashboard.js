@@ -23,12 +23,12 @@ const initThemeToggler = () => {
         themeToggleBtns.forEach((btn) => {
             const isActive = btn.dataset.themeTarget === activeTheme;
             btn.classList.toggle('bg-white', isActive);
-            btn.classList.toggle('dark:bg-gray-900', isActive);
-            btn.classList.toggle('text-gray-900', isActive);
+            btn.classList.toggle('dark:bg-blue-700', isActive);
+            btn.classList.toggle('text-blue-800', isActive);
             btn.classList.toggle('dark:text-white', isActive);
             btn.classList.toggle('shadow-sm', isActive);
-            btn.classList.toggle('text-gray-500', !isActive);
-            btn.classList.toggle('dark:text-gray-400', !isActive);
+            btn.classList.toggle('text-blue-100/80', !isActive);
+            btn.classList.toggle('dark:text-blue-200/80', !isActive);
         });
     };
 
@@ -516,8 +516,8 @@ class StaffDashboardController {
         }
         this.systems = [];
         this.assignedSystemKeys = new Set();
-        // Pagination limit
-        this.limit = 3;
+        // Pagination limit — show SPES, GIP, and up to 6 active sub-systems by default
+        this.limit = 6;
         this.searchFilter = '';
 
         // Initialize Flowbite Modal for Intruder Detection
@@ -564,7 +564,7 @@ class StaffDashboardController {
             }
         }
 
-        const { data, error } = await fetchSystems({ activeOnly: false });
+        const { data, error } = await fetchSystems({ activeOnly: true });
         if (error) {
             this.systems = [];
             this.renderError('Unable to load systems from the database.');
@@ -659,8 +659,8 @@ class StaffDashboardController {
         if (btnShowMore) {
             btnShowMore.addEventListener('click', () => {
                 if (this.limit >= this.getFilteredCount()) {
-                    // Reset to 3 if all systems are currently shown
-                    this.limit = 3;
+                    // Reset to default page size if all systems are currently shown
+                    this.limit = 6;
                 } else {
                     // Expand by showing 3 more cards
                     this.limit += 3;
@@ -1035,7 +1035,7 @@ class StaffDashboardController {
         
         if (btnShowMoreContainer && btnShowMoreText) {
             const totalFiltered = filteredSystems.length;
-            if (totalFiltered <= 3 || this.searchFilter.length > 0) {
+            if (totalFiltered <= 6 || this.searchFilter.length > 0) {
                 btnShowMoreContainer.style.display = 'none';
             } else {
                 btnShowMoreContainer.style.display = ''; // Let Tailwind sm:flex apply

@@ -13,12 +13,12 @@ const syncThemeButtons = (isCurrentlyDark = getPreferredTheme() === 'dark') => {
     const isActive = btn.dataset.themeTarget === (isCurrentlyDark ? 'dark' : 'light');
 
     btn.classList.toggle('bg-white', isActive);
-    btn.classList.toggle('dark:bg-gray-900', isActive);
-    btn.classList.toggle('text-gray-900', isActive);
+    btn.classList.toggle('dark:bg-blue-700', isActive);
+    btn.classList.toggle('text-blue-800', isActive);
     btn.classList.toggle('dark:text-white', isActive);
     btn.classList.toggle('shadow-sm', isActive);
-    btn.classList.toggle('text-gray-500', !isActive);
-    btn.classList.toggle('dark:text-gray-400', !isActive);
+    btn.classList.toggle('text-blue-100/80', !isActive);
+    btn.classList.toggle('dark:text-blue-200/80', !isActive);
   });
 };
 

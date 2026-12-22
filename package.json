@@ -1,6 +1,6 @@
 {
   "name": "portal",
-  "version": "8.8.5",
+  "version": "8.8.7",
   "private": true,
   "type": "module",
   "scripts": {

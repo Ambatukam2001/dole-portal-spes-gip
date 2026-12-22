@@ -345,14 +345,14 @@ const setupDynamicSidebar = () => {
 </svg>
 `;
     const SVG_ALERTS = `
-<svg class="hidden w-6 h-6 text-gray-800 dark:text-white sm:block sm:group-hover:hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+<svg class="hidden w-6 h-6 text-blue-100 sm:block sm:group-hover:hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
   <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5.365V3m0 2.365a5.338 5.338 0 0 1 5.133 5.368v1.8c0 2.386 1.867 2.982 1.867 4.175 0 .593 0 1.292-.538 1.292H5.538C5 18 5 17.301 5 16.708c0-1.193 1.867-1.789 1.867-4.175v-1.8A5.338 5.338 0 0 1 12 5.365ZM8.733 18c.094.852.306 1.54.944 2.112a3.48 3.48 0 0 0 4.646 0c.638-.572 1.236-1.26 1.33-2.112h-6.92Z"/>
 </svg>
-<svg class="hidden w-6 h-6 text-gray-800 dark:text-white max-sm:block sm:group-hover:block sm:text-blue-600 sm:dark:text-blue-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+<svg class="hidden w-6 h-6 text-blue-100 max-sm:block sm:group-hover:block sm:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
   <path d="M17.133 12.632v-1.8a5.406 5.406 0 0 0-4.154-5.262.955.955 0 0 0 .021-.106V3.1a1 1 0 0 0-2 0v2.364a.955.955 0 0 0 .021.106 5.406 5.406 0 0 0-4.154 5.262v1.8C6.867 15.018 5 15.614 5 16.807 5 17.4 5 18 5.538 18h12.924C19 18 19 17.4 19 16.807c0-1.193-1.867-1.789-1.867-4.175ZM8.823 19a3.453 3.453 0 0 0 6.354 0H8.823Z"/>
 </svg>`;
     const SVG_ALERTS_ACTIVE = `
-<svg class="w-6 h-6 text-blue-700 dark:text-blue-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+<svg class="w-6 h-6 text-blue-700 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
   <path d="M17.133 12.632v-1.8a5.406 5.406 0 0 0-4.154-5.262.955.955 0 0 0 .021-.106V3.1a1 1 0 0 0-2 0v2.364a.955.955 0 0 0 .021.106 5.406 5.406 0 0 0-4.154 5.262v1.8C6.867 15.018 5 15.614 5 16.807 5 17.4 5 18 5.538 18h12.924C19 18 19 17.4 19 16.807c0-1.193-1.867-1.789-1.867-4.175ZM8.823 19a3.453 3.453 0 0 0 6.354 0H8.823Z"/>
 </svg>`;
     const SVG_STAFFS_ADMIN = `
@@ -553,20 +553,23 @@ const setupDynamicSidebar = () => {
             const isChildActive = item.dropdown ? item.dropdown.some(child => child.id === activeItem) : false;
             const isActive = item.id === activeItem;
 
-            // Style matching Flowbite defaults with rich support
+            // High-contrast styling for blue sidebar theme (light + dark modes)
             const linkClass = isActive
-                ? 'cursor-pointer flex items-center px-2 py-1.5 text-blue-700 dark:text-blue-500 font-bold bg-blue-50 dark:bg-blue-950/30 rounded-lg group transition-colors'
-                : 'cursor-pointer flex items-center px-2 py-1.5 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg transition-colors group';
+                ? 'cursor-pointer flex items-center px-2 py-1.5 text-blue-800 dark:text-white font-bold bg-white dark:bg-blue-600/90 rounded-lg shadow-sm group transition-colors'
+                : 'cursor-pointer flex items-center px-2 py-1.5 text-blue-100/90 hover:text-white hover:bg-white/10 dark:text-blue-100/85 dark:hover:bg-blue-800/40 rounded-lg transition-colors group';
 
             let svgContent = isActive && item.id === 'alerts' ? SVG_ALERTS_ACTIVE : item.svg;
             if (isActive && item.id !== 'alerts') {
                 svgContent = svgContent.replace('group-hover:hidden', 'hidden').replace('hidden group-hover:block', 'block');
-                // For single SVG items
-                svgContent = svgContent.replace('group-hover:text-blue-600 dark:group-hover:text-blue-500', 'text-blue-700 dark:text-blue-500');
-                svgContent = svgContent.replace(/text-gray-800 dark:text-white/g, 'text-blue-700 dark:text-blue-500');
+                svgContent = svgContent.replaceAll('text-blue-600 dark:text-blue-500', 'text-blue-700 dark:text-white');
+                svgContent = svgContent.replace('group-hover:text-blue-600 dark:group-hover:text-blue-500', 'text-blue-700 dark:text-white');
+                svgContent = svgContent.replace(/text-gray-800 dark:text-white/g, 'text-blue-700 dark:text-white');
+            } else if (!isActive) {
+                svgContent = svgContent.replaceAll('text-blue-600 dark:text-blue-500', 'text-white');
+                svgContent = svgContent.replace('group-hover:text-blue-600 dark:group-hover:text-blue-500', 'group-hover:text-white');
             }
 
-            const itemWrapperClass = item.hasSeparator ? 'pt-2 mt-2 border-t border-gray-200 dark:border-gray-800' : '';
+            const itemWrapperClass = item.hasSeparator ? 'pt-2 mt-2 border-t border-blue-500/40 dark:border-blue-800/60' : '';
 
             if (item.dropdown) {
                 const dynamicBadge = item.id === 'tickets' || item.id === 'alerts'
@@ -582,7 +585,7 @@ const setupDynamicSidebar = () => {
                             <div class="flex-1"></div>
                             ${dynamicBadge}
                         </a>
-                        <button type="button" class="cursor-pointer text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors p-1.5 z-10 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" onclick="event.preventDefault(); event.stopPropagation(); const el = document.getElementById('dropdown-${item.id}'); if (el) el.classList.toggle('hidden');" aria-controls="dropdown-${item.id}">
+                        <button type="button" class="cursor-pointer text-blue-200 hover:text-white transition-colors p-1.5 z-10 rounded-lg hover:bg-white/10 dark:hover:bg-blue-800/40" onclick="event.preventDefault(); event.stopPropagation(); const el = document.getElementById('dropdown-${item.id}'); if (el) el.classList.toggle('hidden');" aria-controls="dropdown-${item.id}">
                             <svg class="w-4 h-4 transition duration-200" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/></svg>
                         </button>
                     </div>
@@ -592,26 +595,30 @@ const setupDynamicSidebar = () => {
                     const isLast = index === item.dropdown.length - 1;
                     const isSubActive = child.id === activeItem;
                     const subLinkClass = isSubActive
-                        ? 'cursor-pointer flex items-center px-2 py-1.5 text-blue-700 dark:text-blue-500 font-bold bg-blue-50 dark:bg-blue-950/30 rounded-lg group transition-colors'
-                        : 'cursor-pointer flex items-center px-2 py-1.5 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg transition-colors group';
+                        ? 'cursor-pointer flex items-center px-2 py-1.5 text-blue-800 dark:text-white font-bold bg-white dark:bg-blue-600/90 rounded-lg shadow-sm group transition-colors'
+                        : 'cursor-pointer flex items-center px-2 py-1.5 text-blue-100/85 hover:text-white hover:bg-white/10 dark:hover:bg-blue-800/40 rounded-lg transition-colors group';
 
                     let childSvg = child.svg;
                     if (isSubActive) {
                         childSvg = childSvg.replace('group-hover:hidden', 'hidden').replace('hidden group-hover:block', 'block');
-                        childSvg = childSvg.replace('group-hover:text-blue-600 dark:group-hover:text-blue-500', 'text-blue-700 dark:text-blue-500');
-                        childSvg = childSvg.replace(/text-gray-800 dark:text-white/g, 'text-blue-700 dark:text-blue-500');
+                        childSvg = childSvg.replaceAll('text-blue-600 dark:text-blue-500', 'text-blue-700 dark:text-white');
+                        childSvg = childSvg.replace('group-hover:text-blue-600 dark:group-hover:text-blue-500', 'text-blue-700 dark:text-white');
+                        childSvg = childSvg.replace(/text-gray-800 dark:text-white/g, 'text-blue-700 dark:text-white');
+                    } else {
+                        childSvg = childSvg.replaceAll('text-blue-600 dark:text-blue-500', 'text-white');
+                        childSvg = childSvg.replace('group-hover:text-blue-600 dark:group-hover:text-blue-500', 'group-hover:text-white');
                     }
 
                     // Connected vertical stem line for non-last items, with smooth L-hooks
                     const stemLine = !isLast
-                        ? `<div class="absolute -left-3 top-0 bottom-[-6px] border-l-2 border-gray-200 dark:border-gray-700 pointer-events-none"></div>`
+                        ? `<div class="absolute -left-3 top-0 bottom-[-6px] border-l-2 border-blue-400/35 dark:border-blue-700/60 pointer-events-none"></div>`
                         : '';
 
                     listHTML += `
                         <li class="relative">
                             ${stemLine}
                             <!-- L-shaped tree branch bend -->
-                            <div class="absolute -left-3 top-0 w-3 h-1/2 border-l-2 border-b-2 border-gray-200 dark:border-gray-700 rounded-bl-lg pointer-events-none"></div>
+                            <div class="absolute -left-3 top-0 w-3 h-1/2 border-l-2 border-b-2 border-blue-400/35 dark:border-blue-700/60 rounded-bl-lg pointer-events-none"></div>
                             <a href="${child.url}" class="${subLinkClass}">
                                 ${childSvg}
                                 <span class="flex-1 ms-3 text-sm">${child.label}</span>
