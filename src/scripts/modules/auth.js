@@ -1226,57 +1226,57 @@ const buildRegisterGipBlock = (prefix, index) => {
 
 const buildRegisterPanel = (prefix) => {
     const rounded = prefix === 'mobile' ? 'rounded-xl' : 'rounded-lg';
-    const headingClass = prefix === 'mobile' ? 'text-3xl text-center' : 'text-4xl';
     const isMobile = prefix === 'mobile';
+    const inputClass = `bg-gray-50 border border-gray-300 text-gray-900 ${rounded} focus:ring-blue-500 focus:border-blue-500 block w-full px-3 py-2 dark:bg-gray-800 dark:border-gray-700 dark:text-white text-sm leading-snug`;
+    const labelClass = 'block mb-1 text-[11px] font-bold text-blue-700 dark:text-blue-400 uppercase tracking-wide';
 
     return `
         <section id="${prefix}-register-panel" class="w-1/2 shrink-0">
-            <div class="mb-5 ${isMobile ? 'space-y-3 text-center' : 'flex items-start justify-between gap-3'}">
-                <div>
-                    <p class="text-[10px] font-bold uppercase tracking-widest text-blue-700 dark:text-blue-500">Registration Request</p>
-                    <h2 class="${headingClass} font-extrabold text-gray-900 dark:text-white mt-1">Request Portal Access</h2>
-                    <p class="text-gray-500 dark:text-gray-400 mt-2 text-sm leading-relaxed">Approval is required before a registered account can log in.</p>
+            <div class="mb-3 ${isMobile ? 'space-y-2.5 text-center' : 'flex items-start justify-between gap-2'}">
+                <div class="min-w-0">
+                    <h2 class="${isMobile ? 'text-2xl' : 'text-[22px] xl:text-[24px]'} font-extrabold text-[#0b1f44] dark:text-white tracking-[-0.02em] leading-tight">Request Portal Access</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-1 text-xs leading-snug">Approval is required before a registered account can log in.</p>
                 </div>
                 ${isMobile ? `
-                    <button id="${prefix}-register-login-btn" type="button" class="cursor-pointer w-full text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-bold ${rounded} text-xs uppercase tracking-wider py-3 px-5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 transition-colors shadow-md">
+                    <button id="${prefix}-register-login-btn" type="button" class="cursor-pointer w-full text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-bold rounded-full text-xs uppercase tracking-wider py-2.5 px-5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 transition-colors shadow-md">
                         Login
                     </button>
                 ` : `
                     <button id="${prefix}-register-login-btn" type="button" class="hidden">Login</button>
                 `}
             </div>
-            <form id="${prefix}-register-form" class="space-y-5 text-left">
-                <div class="border border-gray-200 bg-gray-50 p-3 dark:border-gray-800 dark:bg-gray-800/40 ${rounded}">
-                    <p class="text-[10px] font-bold uppercase tracking-widest text-blue-700 dark:text-blue-500">Step <span id="${prefix}-register-step-number">1</span> of 3</p>
-                    <p id="${prefix}-register-step-title" class="mt-1 text-sm font-bold text-gray-900 dark:text-white">Account Details</p>
+            <form id="${prefix}-register-form" class="space-y-3 text-left">
+                <div class="flex items-center justify-between gap-2 border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800/50 ${rounded}">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">Step <span id="${prefix}-register-step-number">1</span> of 3</p>
+                    <p id="${prefix}-register-step-title" class="text-xs font-bold text-[#0b1f44] dark:text-white">Account Details</p>
                 </div>
-                <div id="${prefix}-register-step-0" data-register-step="0" class="space-y-4">
-                    <div id="${prefix}-register-name-wrapper"><label class="block mb-1.5 text-xs font-bold text-blue-700 dark:text-blue-500 uppercase tracking-wide">Full Name</label><input id="${prefix}-register-name" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 ${rounded} focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-800 dark:border-gray-700 dark:text-white text-sm" placeholder="Enter your full name" required></div>
-                    <div id="${prefix}-register-office-wrapper" class="relative z-30"><label class="block mb-1.5 text-xs font-bold text-blue-700 dark:text-blue-500 uppercase tracking-wide">Office</label><input type="hidden" id="${prefix}-register-office"><button type="button" id="${prefix}-register-office-dropdown-btn" class="cursor-pointer bg-gray-50 border border-gray-300 text-gray-900 text-sm ${rounded} focus:ring-2 focus:ring-blue-500 block w-full p-2.5 dark:bg-gray-800 dark:border-gray-700 dark:text-white text-left flex justify-between items-center"><span>Loading offices...</span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19 9-7 7-7-7"></path></svg></button><div id="${prefix}-register-office-dropdown-list" class="absolute left-0 right-0 z-[9999] mt-1 w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 ${rounded} shadow-2xl hidden"><div class="border-b border-gray-200 dark:border-gray-700 p-2"><input type="text" id="${prefix}-register-office-search" class="bg-gray-50 border border-gray-300 text-gray-900 rounded-md focus:ring-blue-500 focus:border-blue-500 block w-full p-2 dark:bg-gray-900 dark:border-gray-700 dark:text-white text-xs" placeholder="Search offices..." autocomplete="off"></div><div class="options-container max-h-48 overflow-y-auto p-1"></div></div></div>
-                    <div class="grid gap-4 sm:grid-cols-2"><div id="${prefix}-register-username-wrapper"><label class="block mb-1.5 text-xs font-bold text-blue-700 dark:text-blue-500 uppercase tracking-wide">Username</label><input id="${prefix}-register-username" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 ${rounded} focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-800 dark:border-gray-700 dark:text-white text-sm" placeholder="Choose a username" required></div><div id="${prefix}-register-email-wrapper"><label class="block mb-1.5 text-xs font-bold text-blue-700 dark:text-blue-500 uppercase tracking-wide">Email Address</label><input id="${prefix}-register-email" type="email" class="bg-gray-50 border border-gray-300 text-gray-900 ${rounded} focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-800 dark:border-gray-700 dark:text-white text-sm" placeholder="name@domain.com" required></div></div>
-                    <div id="${prefix}-register-phone-wrapper"><label class="block mb-1.5 text-xs font-bold text-blue-700 dark:text-blue-500 uppercase tracking-wide">Phone Number <span class="font-medium text-gray-400">(Optional)</span></label><input id="${prefix}-register-phone" type="tel" class="bg-gray-50 border border-gray-300 text-gray-900 ${rounded} focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-800 dark:border-gray-700 dark:text-white text-sm" placeholder="09123456789"></div>
+                <div id="${prefix}-register-step-0" data-register-step="0" class="space-y-2.5">
+                    <div id="${prefix}-register-name-wrapper"><label for="${prefix}-register-name" class="${labelClass}">Full Name</label><input id="${prefix}-register-name" type="text" class="${inputClass}" placeholder="Enter your full name" required></div>
+                    <div id="${prefix}-register-office-wrapper" class="relative z-30"><label class="${labelClass}">Office</label><input type="hidden" id="${prefix}-register-office"><button type="button" id="${prefix}-register-office-dropdown-btn" class="cursor-pointer bg-gray-50 border border-gray-300 text-gray-900 text-sm ${rounded} focus:ring-2 focus:ring-blue-500 block w-full px-3 py-2 dark:bg-gray-800 dark:border-gray-700 dark:text-white text-left flex justify-between items-center leading-snug"><span>Loading offices...</span><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19 9-7 7-7-7"></path></svg></button><div id="${prefix}-register-office-dropdown-list" class="absolute left-0 right-0 z-[9999] mt-1 w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 ${rounded} shadow-2xl hidden"><div class="border-b border-gray-200 dark:border-gray-700 p-2"><input type="text" id="${prefix}-register-office-search" class="bg-gray-50 border border-gray-300 text-gray-900 rounded-md focus:ring-blue-500 focus:border-blue-500 block w-full p-2 dark:bg-gray-900 dark:border-gray-700 dark:text-white text-xs" placeholder="Search offices..." autocomplete="off"></div><div class="options-container max-h-48 overflow-y-auto p-1"></div></div></div>
+                    <div class="grid gap-2.5 sm:grid-cols-2"><div id="${prefix}-register-username-wrapper"><label for="${prefix}-register-username" class="${labelClass}">Username</label><input id="${prefix}-register-username" type="text" class="${inputClass}" placeholder="Choose a username" required></div><div id="${prefix}-register-email-wrapper"><label for="${prefix}-register-email" class="${labelClass}">Email Address</label><input id="${prefix}-register-email" type="email" class="${inputClass}" placeholder="name@domain.com" required></div></div>
+                    <div id="${prefix}-register-phone-wrapper"><label for="${prefix}-register-phone" class="${labelClass}">Phone Number <span class="font-medium text-slate-500 normal-case">(Optional)</span></label><input id="${prefix}-register-phone" type="tel" class="${inputClass}" placeholder="09123456789"></div>
                 </div>
-                <div id="${prefix}-register-step-1" data-register-step="1" class="hidden space-y-4">
-                    <div class="border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-100 ${rounded}">After submitting, please wait for HR or a portal administrator to approve the account before logging in.</div>
-                    <div id="${prefix}-register-password-wrapper"><label class="block mb-1.5 text-xs font-bold text-blue-700 dark:text-blue-500 uppercase tracking-wide">Password</label><input id="${prefix}-register-password" type="password" class="bg-gray-50 border border-gray-300 text-gray-900 ${rounded} focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-800 dark:border-gray-700 dark:text-white text-sm" placeholder="Create a password" required></div>
-                    <div id="${prefix}-register-confirm-wrapper"><label class="block mb-1.5 text-xs font-bold text-blue-700 dark:text-blue-500 uppercase tracking-wide">Confirm Password</label><input id="${prefix}-register-confirm" type="password" class="bg-gray-50 border border-gray-300 text-gray-900 ${rounded} focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-800 dark:border-gray-700 dark:text-white text-sm" placeholder="Confirm your password" required></div>
+                <div id="${prefix}-register-step-1" data-register-step="1" class="hidden space-y-3">
+                    <div class="border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-100 ${rounded}">After submitting, please wait for HR or a portal administrator to approve the account before logging in.</div>
+                    <div id="${prefix}-register-password-wrapper"><label for="${prefix}-register-password" class="${labelClass}">Password</label><input id="${prefix}-register-password" type="password" class="${inputClass}" placeholder="Create a password" required></div>
+                    <div id="${prefix}-register-confirm-wrapper"><label for="${prefix}-register-confirm" class="${labelClass}">Confirm Password</label><input id="${prefix}-register-confirm" type="password" class="${inputClass}" placeholder="Confirm your password" required></div>
                 </div>
-                <div id="${prefix}-register-step-2" data-register-step="2" class="hidden space-y-4">
-                    <div class="border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900/50 ${rounded}"><div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div><h3 class="text-sm font-extrabold text-gray-900 dark:text-white">Optional GIP Implementors</h3><p class="mt-1 text-xs leading-5 text-gray-500 dark:text-gray-400">Add up to 2 linked GIP implementors only when needed.</p></div><button id="${prefix}-register-add-gip-btn" type="button" class="${registerButtonClass(prefix)} px-4 py-2.5">Add GIP</button></div><p id="${prefix}-register-gip-limit" class="mt-3 text-xs font-semibold text-gray-500 dark:text-gray-400">0 / 2 GIP implementors added.</p><div id="${prefix}-register-gips-form-container" class="mt-3 space-y-3"></div></div>
+                <div id="${prefix}-register-step-2" data-register-step="2" class="hidden space-y-3">
+                    <div class="border border-gray-200 bg-white p-3 dark:border-gray-800 dark:bg-gray-900/50 ${rounded}"><div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between"><div><h3 class="text-sm font-extrabold text-gray-900 dark:text-white">Optional GIP Implementors</h3><p class="mt-0.5 text-xs leading-5 text-gray-500 dark:text-gray-400">Add up to 2 linked GIP implementors only when needed.</p></div><button id="${prefix}-register-add-gip-btn" type="button" class="${registerButtonClass(prefix)} px-4 py-2">Add GIP</button></div><p id="${prefix}-register-gip-limit" class="mt-2.5 text-xs font-semibold text-gray-500 dark:text-gray-400">0 / 2 GIP implementors added.</p><div id="${prefix}-register-gips-form-container" class="mt-2.5 space-y-2.5"></div></div>
                 </div>
-                <div id="${prefix}-register-nav-container" class="grid grid-cols-1 gap-3 pt-1">
-                    <button id="${prefix}-register-back-btn" type="button" class="${registerButtonClass(prefix, 'rose')} w-full py-3 text-center hidden" hidden>Back</button>
+                <div id="${prefix}-register-nav-container" class="grid grid-cols-1 gap-2.5 pt-0.5">
+                    <button id="${prefix}-register-back-btn" type="button" class="${registerButtonClass(prefix, 'rose')} w-full py-2.5 text-center hidden" hidden>Back</button>
                     <div id="${prefix}-register-forward-container" class="w-full">
-                        <button id="${prefix}-register-next-btn" type="button" class="${registerButtonClass(prefix)} w-full py-3 text-center">Next</button>
-                        <button id="${prefix}-register-submit-btn" type="submit" class="${registerButtonClass(prefix)} w-full py-3 text-center hidden" hidden>Submit Registration</button>
+                        <button id="${prefix}-register-next-btn" type="button" class="${registerButtonClass(prefix)} w-full py-2.5 text-center">Next</button>
+                        <button id="${prefix}-register-submit-btn" type="submit" class="${registerButtonClass(prefix)} w-full py-2.5 text-center hidden" hidden>Submit Registration</button>
                     </div>
                 </div>
-                <div class="pt-1 text-center">
-                    <p class="text-[11px] text-gray-500 dark:text-gray-400 leading-normal">
+                <div class="pt-0.5 text-center">
+                    <p class="text-[11.5px] text-slate-600 dark:text-slate-400 leading-normal">
                         By requesting access, you agree to our 
-                        <a href="#" data-open-privacy-terms data-privacy-tab="privacy" class="cursor-pointer font-bold text-blue-700 hover:underline dark:text-blue-400">Data Privacy Policy</a> 
+                        <a href="#" data-open-privacy-terms data-privacy-tab="privacy" class="cursor-pointer font-semibold text-[#0b5ed7] hover:underline dark:text-blue-400">Data Privacy Policy</a> 
                         and 
-                        <a href="#" data-open-privacy-terms data-privacy-tab="terms" class="cursor-pointer font-bold text-blue-700 hover:underline dark:text-blue-400">Terms of Service</a>.
+                        <a href="#" data-open-privacy-terms data-privacy-tab="terms" class="cursor-pointer font-semibold text-[#0b5ed7] hover:underline dark:text-blue-400">Terms of Service</a>.
                     </p>
                 </div>
             </form>
