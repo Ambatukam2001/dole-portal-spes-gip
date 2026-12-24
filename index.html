@@ -168,7 +168,55 @@
       transition: transform 110ms var(--login-ease-out) !important;
     }
 
+    /* Brief glassmorphic copy-confirmation toast */
+    .login-copy-toast {
+      position: fixed;
+      left: 50%;
+      top: 1rem;
+      z-index: 80;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      max-width: calc(100vw - 2rem);
+      padding: 0.5rem 0.95rem 0.5rem 0.55rem;
+      border-radius: 9999px;
+      background: rgba(5, 22, 58, 0.88);
+      border: 1px solid rgba(125, 211, 252, 0.38);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -8px) scale(0.96);
+      transition: opacity 200ms var(--login-ease-out), transform 220ms var(--login-ease-out);
+    }
+
+    .login-copy-toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    @media (min-width: 1024px) {
+      .login-copy-toast {
+        top: auto;
+        bottom: 4.25rem;
+        transform: translate(-50%, 10px) scale(0.96);
+      }
+
+      .login-copy-toast.is-visible {
+        transform: translate(-50%, 0) scale(1);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
+      .login-copy-toast {
+        transition-duration: 0.01ms !important;
+      }
+
       .login-marquee-viewport {
         -webkit-mask-image: none;
         mask-image: none;
@@ -717,18 +765,18 @@
                 </span>
                 <span>dole.gov.ph</span>
               </a>
-              <a href="mailto:ro10_lanaodelnorte@dole.gov.ph" class="login-glass-pill">
-                <span class="login-glass-pill-icon" aria-hidden="true">
+              <button type="button" data-copy-value="ro10_lanaodelnorte@dole.gov.ph" data-copy-label="Email" aria-label="Copy email address ro10_lanaodelnorte@dole.gov.ph" class="login-glass-pill cursor-pointer">
+                <span class="login-glass-pill-icon" data-copy-icon aria-hidden="true">
                   <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect width="19" height="14" x="2.5" y="5" rx="2.5" /><path stroke-linecap="round" stroke-linejoin="round" d="m3.5 6.5 8.5 6.2 8.5-6.2" /></svg>
                 </span>
                 <span>ro10_lanaodelnorte@dole.gov.ph</span>
-              </a>
-              <a href="tel:+63632216014" class="login-glass-pill">
-                <span class="login-glass-pill-icon" aria-hidden="true">
+              </button>
+              <button type="button" data-copy-value="063-221-6014" data-copy-label="Phone number" aria-label="Copy phone number 063-221-6014" class="login-glass-pill cursor-pointer">
+                <span class="login-glass-pill-icon" data-copy-icon aria-hidden="true">
                   <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.75 5.75A2.25 2.25 0 0 1 5 3.5h2.25a1.5 1.5 0 0 1 1.48 1.25l.52 3.1a1.5 1.5 0 0 1-.82 1.6l-1.5.75a12.5 12.5 0 0 0 6.87 6.87l.75-1.5a1.5 1.5 0 0 1 1.6-.82l3.1.52a1.5 1.5 0 0 1 1.25 1.48V19a2.25 2.25 0 0 1-2.25 2.25h-.75C8.92 21.25 2.75 15.08 2.75 7.5v-1.75Z" /></svg>
                 </span>
                 <span class="tabular-nums">063-221-6014</span>
-              </a>
+              </button>
               <a href="https://facebook.com/DOLE10LDNPFO" target="_blank" rel="noopener noreferrer" class="login-glass-pill">
                 <span class="login-glass-pill-icon" aria-hidden="true">
                   <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.52l.38-2.92H13.5V8.72c0-.85.24-1.42 1.45-1.42h1.55V4.68A20.8 20.8 0 0 0 14.24 4.5c-2.24 0-3.77 1.37-3.77 3.88v2.2H7.94v2.92h2.53V21h3.03Z" /></svg>
@@ -755,18 +803,18 @@
                 </span>
                 <span>dole.gov.ph</span>
               </a>
-              <a href="mailto:ro10_lanaodelnorte@dole.gov.ph" tabindex="-1" class="login-glass-pill">
-                <span class="login-glass-pill-icon" aria-hidden="true">
+              <button type="button" data-copy-value="ro10_lanaodelnorte@dole.gov.ph" data-copy-label="Email" tabindex="-1" class="login-glass-pill cursor-pointer">
+                <span class="login-glass-pill-icon" data-copy-icon aria-hidden="true">
                   <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect width="19" height="14" x="2.5" y="5" rx="2.5" /><path stroke-linecap="round" stroke-linejoin="round" d="m3.5 6.5 8.5 6.2 8.5-6.2" /></svg>
                 </span>
                 <span>ro10_lanaodelnorte@dole.gov.ph</span>
-              </a>
-              <a href="tel:+63632216014" tabindex="-1" class="login-glass-pill">
-                <span class="login-glass-pill-icon" aria-hidden="true">
+              </button>
+              <button type="button" data-copy-value="063-221-6014" data-copy-label="Phone number" tabindex="-1" class="login-glass-pill cursor-pointer">
+                <span class="login-glass-pill-icon" data-copy-icon aria-hidden="true">
                   <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.75 5.75A2.25 2.25 0 0 1 5 3.5h2.25a1.5 1.5 0 0 1 1.48 1.25l.52 3.1a1.5 1.5 0 0 1-.82 1.6l-1.5.75a12.5 12.5 0 0 0 6.87 6.87l.75-1.5a1.5 1.5 0 0 1 1.6-.82l3.1.52a1.5 1.5 0 0 1 1.25 1.48V19a2.25 2.25 0 0 1-2.25 2.25h-.75C8.92 21.25 2.75 15.08 2.75 7.5v-1.75Z" /></svg>
                 </span>
                 <span class="tabular-nums">063-221-6014</span>
-              </a>
+              </button>
               <a href="https://facebook.com/DOLE10LDNPFO" target="_blank" rel="noopener noreferrer" tabindex="-1" class="login-glass-pill">
                 <span class="login-glass-pill-icon" aria-hidden="true">
                   <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.52l.38-2.92H13.5V8.72c0-.85.24-1.42 1.45-1.42h1.55V4.68A20.8 20.8 0 0 0 14.24 4.5c-2.24 0-3.77 1.37-3.77 3.88v2.2H7.94v2.92h2.53V21h3.03Z" /></svg>
@@ -1245,6 +1293,14 @@
 
   </div>
 
+  <!-- Brief copy confirmation toast for marquee email/phone pills -->
+  <div id="login-copy-toast" class="login-copy-toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400/20 text-emerald-300" aria-hidden="true">
+      <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+    </span>
+    <span id="login-copy-toast-text" class="truncate">Copied to clipboard</span>
+  </div>
+
   <!-- Backdrop for mobile drawer -->
   <div id="drawer-backdrop" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs hidden lg:hidden"></div>
 
@@ -1252,9 +1308,9 @@
   <script>
     // Silky-smooth WAAPI marquee with momentum deceleration on hover/focus (GPU compositor transform only)
     (() => {
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      document.querySelectorAll('[data-login-marquee]').forEach((viewport) => {
+      if (!reducedMotion) document.querySelectorAll('[data-login-marquee]').forEach((viewport) => {
         const track = viewport.querySelector('[data-marquee-track]');
         if (!track || typeof track.animate !== 'function') return;
 
@@ -1308,6 +1364,66 @@
         document.addEventListener('visibilitychange', () => {
           setTargetRate(document.hidden ? 0 : 1);
         });
+      });
+
+      // Click-to-copy for email & phone marquee pills with brief toast & icon confirmation
+      const toastEl = document.getElementById('login-copy-toast');
+      const toastTextEl = document.getElementById('login-copy-toast-text');
+      const checkSvg = '<svg class="h-3.5 w-3.5 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>';
+      let toastTimer = null;
+
+      const copyText = async (value) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(value);
+            return true;
+          } catch {}
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = value;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          ta.remove();
+          return ok;
+        } catch {
+          return false;
+        }
+      };
+
+      const showCopyToast = (msg) => {
+        if (!toastEl || !toastTextEl) return;
+        toastTextEl.textContent = msg;
+        toastEl.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2200);
+      };
+
+      document.addEventListener('click', async (event) => {
+        const btn = event.target.closest('[data-copy-value]');
+        if (!btn) return;
+        const value = btn.dataset.copyValue;
+        const label = btn.dataset.copyLabel || 'Value';
+        const ok = await copyText(value);
+        if (!ok) {
+          showCopyToast(`Could not copy ${value}`);
+          return;
+        }
+        showCopyToast(`${label} copied: ${value}`);
+
+        const iconEl = btn.querySelector('[data-copy-icon]');
+        if (iconEl && !iconEl.dataset.origSvg) {
+          iconEl.dataset.origSvg = iconEl.innerHTML;
+          iconEl.innerHTML = checkSvg;
+          setTimeout(() => {
+            iconEl.innerHTML = iconEl.dataset.origSvg;
+            delete iconEl.dataset.origSvg;
+          }, 1600);
+        }
       });
     })();
   </script>
