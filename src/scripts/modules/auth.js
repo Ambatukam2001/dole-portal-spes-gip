@@ -72,9 +72,9 @@ const switchMode = (prefix, mode, syncUrl = true) => {
 
 const restoreFormHeader = (prefix) => {
     const headingEl = document.querySelector(`#${prefix}-auth-content h2`) || document.querySelector(`#desktop-auth-content h2`) || document.querySelector(`#mobile-auth-content h2`);
-    const descEl = document.querySelector(`#desktop-auth-content p`) || document.querySelector(`#mobile-auth-content p`);
-    if (headingEl) headingEl.textContent = 'Welcome Back';
-    if (descEl) descEl.textContent = 'Sign in to access your DOLE Portal dashboard.';
+    const descEl = document.querySelector(`#${prefix}-auth-content p`) || document.querySelector(`#desktop-auth-content p`) || document.querySelector(`#mobile-auth-content p`);
+    if (headingEl) headingEl.textContent = 'Login to DOLE Portal';
+    if (descEl) descEl.textContent = 'Enter your credentials to continue';
 };
 
 const isProtectedPage = () => /\/src\/pages\/(user\/(admin|staff)|tools)\//.test(window.location.pathname);
@@ -259,21 +259,28 @@ const setupRouteGuard = async () => {
 /* END SETUP ROUTE GUARD */
 
 /* START SET LOADING - Updates login submit buttons while credentials are checked */
-const setLoading = (form, isLoading, loadingText = 'SIGNING IN...', defaultText = 'SIGN IN') => {
+const setLoading = (form, isLoading, loadingText = 'SIGNING IN...', defaultText = 'Login') => {
     const submitBtn = form?.querySelector('button[type="submit"]');
     if (!submitBtn) return;
+    if (!submitBtn.dataset.defaultHtml && submitBtn.innerHTML.trim()) {
+        submitBtn.dataset.defaultHtml = submitBtn.innerHTML;
+    }
     submitBtn.disabled = Boolean(isLoading);
-    submitBtn.classList.toggle('opacity-60', Boolean(isLoading));
+    submitBtn.classList.toggle('opacity-65', Boolean(isLoading));
     submitBtn.classList.toggle('cursor-not-allowed', Boolean(isLoading));
     submitBtn.classList.toggle('cursor-pointer', !isLoading);
     submitBtn.classList.toggle('pointer-events-none', Boolean(isLoading));
     if (isLoading) {
-        submitBtn.textContent = loadingText;
+        submitBtn.innerHTML = `<svg class="h-4 w-4 animate-spin shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4Z"></path></svg><span>${loadingText}</span>`;
     } else {
         submitBtn.disabled = false;
-        submitBtn.classList.remove('cursor-not-allowed', 'opacity-60', 'pointer-events-none');
+        submitBtn.classList.remove('cursor-not-allowed', 'opacity-65', 'pointer-events-none');
         submitBtn.classList.add('cursor-pointer');
-        submitBtn.textContent = defaultText;
+        if (defaultText === 'Login' && submitBtn.dataset.defaultHtml) {
+            submitBtn.innerHTML = submitBtn.dataset.defaultHtml;
+        } else {
+            submitBtn.textContent = defaultText;
+        }
     }
 };
 /* END SET LOADING */
@@ -357,8 +364,8 @@ const setupInputErrorReset = (prefix) => {
 
 /* START SETUP PASSWORD TOGGLE - Global event delegation for password visibility */
 const setupPasswordToggle = () => {
-    const openEyeSvg = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0Z" /></svg>`;
-    const slashedEyeSvg = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" /></svg>`;
+    const openEyeSvg = `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0Z" /></svg>`;
+    const slashedEyeSvg = `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" /></svg>`;
 
     if (!window.__AUTH_TOGGLE_GLOBAL_BOUND) {
         window.__AUTH_TOGGLE_GLOBAL_BOUND = true;
@@ -381,6 +388,8 @@ const setupPasswordToggle = () => {
                     const isHidden = inputEl.type === 'password';
                     inputEl.type = isHidden ? 'text' : 'password';
                     toggleBtn.innerHTML = isHidden ? openEyeSvg : slashedEyeSvg;
+                    toggleBtn.setAttribute('aria-pressed', String(isHidden));
+                    toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
                 }
             }
         });
@@ -640,10 +649,10 @@ const renderForgotPhoneStep = (prefix) => {
 
     if (usernameWrapper) {
         usernameWrapper.innerHTML = `
-            <label for="${prefix}-username" class="block mb-1.5 text-xs font-bold text-blue-700 dark:text-blue-500 uppercase tracking-wide">Mobile Number</label>
-            <div class="flex items-center">
-                <span class="bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 px-3 py-2.5 text-sm font-bold ${roundedLeftClass} border-r-0 select-none">+63</span>
-                <input type="tel" id="${prefix}-username" name="forgot_phone" class="bg-gray-50 border border-gray-300 text-gray-900 ${roundedRightClass} rounded-l-none focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-800 dark:border-gray-700 dark:placeholder-gray-400 dark:text-white text-sm transition-colors" placeholder="9123456789" required autofocus>
+            <label for="${prefix}-username" class="sr-only">Mobile Number</label>
+            <div class="login-field-group flex items-center h-[50px] rounded-full border border-[#cbd5e1] bg-white dark:bg-slate-800 dark:border-slate-700 overflow-hidden focus-within:border-[#0b5ed7] focus-within:ring-3 focus-within:ring-[#0b5ed7]/15 transition-all">
+                <span class="bg-[#f1f5f9] dark:bg-slate-700 border-r border-[#cbd5e1] dark:border-slate-600 text-[#0b1f44] dark:text-slate-200 h-full inline-flex items-center px-4 text-[14px] font-bold select-none">+63</span>
+                <input type="tel" id="${prefix}-username" name="forgot_phone" class="border-0 bg-transparent text-[#0f172a] placeholder:text-[#64748b] focus:ring-0 focus:outline-none block w-full h-full px-4 dark:text-white text-[14.5px] font-medium" placeholder="9123456789" required autofocus>
             </div>
         `;
 
@@ -870,9 +879,14 @@ const triggerResendOtp = async (prefix) => {
 };
 
 const setupAuthMethodSwitcher = () => {
-    const SVG_EMAIL = `<svg class="w-4 h-4 mr-2 text-blue-600 dark:text-blue-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path></svg>`;
-    const SVG_PHONE = `<svg class="w-4 h-4 mr-2 text-blue-600 dark:text-blue-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path></svg>`;
-    const SVG_USER = `<svg class="w-4 h-4 mr-2 text-blue-600 dark:text-blue-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg>`;
+    const SVG_EMAIL = `<svg class="h-[17px] w-[17px] text-[#0b5ed7] dark:text-blue-400 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path></svg>`;
+    const SVG_PHONE = `<svg class="h-[17px] w-[17px] text-[#0b5ed7] dark:text-blue-400 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path></svg>`;
+    const SVG_USER = `<svg class="h-[17px] w-[17px] text-[#0b5ed7] dark:text-blue-400 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg>`;
+
+    const originalUsernameHTML = {
+        desktop: document.getElementById('desktop-username-wrapper')?.innerHTML || '',
+        mobile: document.getElementById('mobile-username-wrapper')?.innerHTML || ''
+    };
 
     const originalPasswordHTML = {
         desktop: document.getElementById('desktop-password-wrapper')?.innerHTML || '',
@@ -884,20 +898,25 @@ const setupAuthMethodSwitcher = () => {
         mobile: document.getElementById('mobile-remember-wrapper')?.innerHTML || ''
     };
 
+    const originalSubmitHTML = {
+        desktop: getFormByPrefix('desktop')?.querySelector('button[type="submit"]')?.innerHTML || 'Login',
+        mobile: getFormByPrefix('mobile')?.querySelector('button[type="submit"]')?.innerHTML || 'Login'
+    };
+
     const originalHeaders = {
         desktop: {
-            title: document.querySelector('#desktop-auth-content h2')?.textContent || 'Welcome Back',
-            desc: document.querySelector('#desktop-auth-content p')?.textContent || ''
+            title: document.querySelector('#desktop-auth-content h2')?.textContent || 'Login to DOLE Portal',
+            desc: document.querySelector('#desktop-auth-content p')?.textContent || 'Enter your credentials to continue'
         },
         mobile: {
-            title: document.querySelector('#mobile-auth-content h2')?.textContent || 'Welcome Back',
-            desc: document.querySelector('#mobile-auth-content p')?.textContent || ''
+            title: document.querySelector('#mobile-auth-content h2')?.textContent || 'Login to DOLE Portal',
+            desc: document.querySelector('#mobile-auth-content p')?.textContent || 'Enter your credentials to continue'
         }
     };
 
     const restoreFormHeader = (prefix) => {
         const headingEl = document.querySelector(`#${prefix}-auth-content h2`) || document.querySelector(`#desktop-auth-content h2`) || document.querySelector(`#mobile-auth-content h2`);
-        const descEl = document.querySelector(`#desktop-auth-content p`) || document.querySelector(`#mobile-auth-content p`);
+        const descEl = document.querySelector(`#${prefix}-auth-content p`) || document.querySelector(`#desktop-auth-content p`) || document.querySelector(`#mobile-auth-content p`);
         if (headingEl && originalHeaders[prefix]?.title) headingEl.textContent = originalHeaders[prefix].title;
         if (descEl && originalHeaders[prefix]?.desc) descEl.textContent = originalHeaders[prefix].desc;
     };
@@ -951,7 +970,7 @@ const setupAuthMethodSwitcher = () => {
         const form = getFormByPrefix(prefix);
         const submitBtn = form?.querySelector('button[type="submit"]');
         if (submitBtn) {
-            submitBtn.textContent = 'SIGN IN';
+            submitBtn.innerHTML = originalSubmitHTML[prefix] || 'Login';
             submitBtn.dataset.btnId = '0';
         }
         delete passwordWrapper.dataset.otpSent;
@@ -1044,9 +1063,13 @@ const setupAuthMethodSwitcher = () => {
             restoreRememberSection(prefix);
         } else {
             restoreFormHeader(prefix);
-            usernameWrapper.innerHTML = `
-                <label for="${prefix}-username" class="block mb-1.5 text-xs font-bold text-blue-700 dark:text-blue-500 uppercase tracking-wide">Username</label>
-                <input type="text" id="${prefix}-username" name="username" class="bg-gray-50 border border-gray-300 text-gray-900 ${roundedClass} focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-800 dark:border-gray-700 dark:placeholder-gray-400 dark:text-white text-sm transition-colors" placeholder="Enter your username" required>`;
+            if (originalUsernameHTML[prefix]) {
+                usernameWrapper.innerHTML = originalUsernameHTML[prefix];
+            } else {
+                usernameWrapper.innerHTML = `
+                    <label for="${prefix}-username" class="sr-only">Username</label>
+                    <input type="text" id="${prefix}-username" name="username" autocomplete="username" class="login-pill-input block h-[50px] w-full rounded-full border border-[#cbd5e1] bg-white px-5 text-[14.5px] font-medium text-[#0f172a] placeholder:text-[#64748b] dark:border-slate-700 dark:bg-slate-800 dark:text-white" placeholder="Username" required>`;
+            }
             restorePasswordField(prefix);
             restoreRememberSection(prefix);
         }
@@ -1071,23 +1094,24 @@ const setupAuthMethodSwitcher = () => {
             if (divider) divider.classList.remove('hidden');
 
             if (mode === 'username') {
+                const altBtnSize = isMobile ? 'h-[44px] text-[13.5px]' : 'h-[40px] xl:h-[42px] text-[13px]';
                 methodsContainer.innerHTML = `
-                    <button id="${prefix}-email-btn" type="button" disabled data-tooltip-target="${prefix}-email-tooltip" data-tooltip-placement="${isMobile ? 'top' : 'bottom'}"
-                      class="cursor-not-allowed w-full text-gray-400 dark:text-gray-500 bg-gray-100 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 opacity-60 font-bold ${roundedClass} text-xs px-3 py-2.5 text-center inline-flex items-center justify-center select-none shadow-none transition-all">
+                    <button id="${prefix}-email-btn" type="button" disabled aria-disabled="true" data-tooltip-target="${prefix}-email-tooltip" data-tooltip-placement="${isMobile ? 'top' : 'bottom'}"
+                      class="cursor-not-allowed inline-flex ${altBtnSize} w-full items-center justify-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-4 font-semibold text-[#334155] select-none opacity-85 transition-colors dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
                       ${SVG_EMAIL}
-                      Email
+                      <span>Email</span>
                     </button>
-                    <div id="${prefix}-email-tooltip" role="tooltip" class="absolute z-50 invisible inline-block px-3 py-2 text-xs font-semibold text-white transition-opacity duration-300 bg-gray-900/95 dark:bg-gray-800/95 rounded-lg shadow-xl opacity-0 tooltip border border-gray-700/80 pointer-events-none">
+                    <div id="${prefix}-email-tooltip" role="tooltip" class="absolute z-50 invisible inline-block px-3 py-2 text-xs font-semibold text-white transition-opacity duration-200 bg-slate-900 rounded-lg shadow-lg opacity-0 tooltip pointer-events-none">
                       Email login is currently unavailable
                       <div class="tooltip-arrow" data-popper-arrow></div>
                     </div>
 
-                    <button id="${prefix}-phone-btn" type="button" disabled data-tooltip-target="${prefix}-phone-tooltip" data-tooltip-placement="${isMobile ? 'top' : 'bottom'}"
-                      class="cursor-not-allowed w-full text-gray-400 dark:text-gray-500 bg-gray-100 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 opacity-60 font-bold ${roundedClass} text-xs px-3 py-2.5 text-center inline-flex items-center justify-center select-none shadow-none transition-all">
+                    <button id="${prefix}-phone-btn" type="button" disabled aria-disabled="true" data-tooltip-target="${prefix}-phone-tooltip" data-tooltip-placement="${isMobile ? 'top' : 'bottom'}"
+                      class="cursor-not-allowed inline-flex ${altBtnSize} w-full items-center justify-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-4 font-semibold text-[#334155] select-none opacity-85 transition-colors dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
                       ${SVG_PHONE}
-                      Phone
+                      <span>Phone</span>
                     </button>
-                    <div id="${prefix}-phone-tooltip" role="tooltip" class="absolute z-50 invisible inline-block px-3 py-2 text-xs font-semibold text-white transition-opacity duration-300 bg-gray-900/95 dark:bg-gray-800/95 rounded-lg shadow-xl opacity-0 tooltip border border-gray-700/80 pointer-events-none">
+                    <div id="${prefix}-phone-tooltip" role="tooltip" class="absolute z-50 invisible inline-block px-3 py-2 text-xs font-semibold text-white transition-opacity duration-200 bg-slate-900 rounded-lg shadow-lg opacity-0 tooltip pointer-events-none">
                       Phone login is currently unavailable
                       <div class="tooltip-arrow" data-popper-arrow></div>
                     </div>
@@ -1174,12 +1198,11 @@ const setupForgotPasswordTourHighlight = () => {
 
 /* START REGISTRATION FLOW - Builds and controls the public registration panel without changing the original login design */
 const registerButtonClass = (prefix, variant = 'primary') => {
-    const rounded = prefix === 'mobile' ? 'rounded-xl' : 'rounded-lg';
-    const base = `cursor-pointer inline-flex shrink-0 items-center justify-center whitespace-nowrap ${rounded} px-5 py-3 text-xs font-bold uppercase tracking-wider transition-colors focus:outline-none focus:ring-4`;
-    if (variant === 'secondary') return `${base} border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 focus:ring-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700`;
-    if (variant === 'danger' || variant === 'rose' || variant === 'red') return `${base} bg-rose-600 text-white hover:bg-rose-700 focus:ring-rose-300 dark:bg-rose-600 dark:hover:bg-rose-700 shadow-md`;
-    if (variant === 'emerald' || variant === 'next') return `${base} bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-300 dark:bg-emerald-600 dark:hover:bg-emerald-700 shadow-md`;
-    return `${base} bg-blue-700 text-white hover:bg-blue-800 focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700`;
+    const base = `cursor-pointer inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full px-5 py-3 text-[13px] font-bold tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b5ed7]`;
+    if (variant === 'secondary') return `${base} border border-[#cbd5e1] bg-white text-[#334155] hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700`;
+    if (variant === 'danger' || variant === 'rose' || variant === 'red') return `${base} bg-rose-600 text-white hover:bg-rose-700`;
+    if (variant === 'emerald' || variant === 'next') return `${base} bg-emerald-600 text-white hover:bg-emerald-700`;
+    return `${base} login-primary-btn text-white`;
 };
 
 const buildRegisterGipBlock = (prefix, index) => {
@@ -1203,57 +1226,57 @@ const buildRegisterGipBlock = (prefix, index) => {
 
 const buildRegisterPanel = (prefix) => {
     const rounded = prefix === 'mobile' ? 'rounded-xl' : 'rounded-lg';
-    const headingClass = prefix === 'mobile' ? 'text-3xl text-center' : 'text-4xl';
     const isMobile = prefix === 'mobile';
+    const inputClass = `bg-gray-50 border border-gray-300 text-gray-900 ${rounded} focus:ring-blue-500 focus:border-blue-500 block w-full px-3 py-2 dark:bg-gray-800 dark:border-gray-700 dark:text-white text-sm leading-snug`;
+    const labelClass = 'block mb-1 text-[11px] font-bold text-blue-700 dark:text-blue-400 uppercase tracking-wide';
 
     return `
         <section id="${prefix}-register-panel" class="w-1/2 shrink-0">
-            <div class="mb-5 ${isMobile ? 'space-y-3 text-center' : 'flex items-start justify-between gap-3'}">
-                <div>
-                    <p class="text-[10px] font-bold uppercase tracking-widest text-blue-700 dark:text-blue-500">Registration Request</p>
-                    <h2 class="${headingClass} font-extrabold text-gray-900 dark:text-white mt-1">Request Portal Access</h2>
-                    <p class="text-gray-500 dark:text-gray-400 mt-2 text-sm leading-relaxed">Approval is required before a registered account can log in.</p>
+            <div class="mb-3 ${isMobile ? 'space-y-2.5 text-center' : 'flex items-start justify-between gap-2'}">
+                <div class="min-w-0">
+                    <h2 class="${isMobile ? 'text-2xl' : 'text-[22px] xl:text-[24px]'} font-extrabold text-[#0b1f44] dark:text-white tracking-[-0.02em] leading-tight">Request Portal Access</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-1 text-xs leading-snug">Approval is required before a registered account can log in.</p>
                 </div>
                 ${isMobile ? `
-                    <button id="${prefix}-register-login-btn" type="button" class="cursor-pointer w-full text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-bold ${rounded} text-xs uppercase tracking-wider py-3 px-5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 transition-colors shadow-md">
+                    <button id="${prefix}-register-login-btn" type="button" class="cursor-pointer w-full text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-bold rounded-full text-xs uppercase tracking-wider py-2.5 px-5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 transition-colors shadow-md">
                         Login
                     </button>
                 ` : `
                     <button id="${prefix}-register-login-btn" type="button" class="hidden">Login</button>
                 `}
             </div>
-            <form id="${prefix}-register-form" class="space-y-5 text-left">
-                <div class="border border-gray-200 bg-gray-50 p-3 dark:border-gray-800 dark:bg-gray-800/40 ${rounded}">
-                    <p class="text-[10px] font-bold uppercase tracking-widest text-blue-700 dark:text-blue-500">Step <span id="${prefix}-register-step-number">1</span> of 3</p>
-                    <p id="${prefix}-register-step-title" class="mt-1 text-sm font-bold text-gray-900 dark:text-white">Account Details</p>
+            <form id="${prefix}-register-form" class="space-y-3 text-left">
+                <div class="flex items-center justify-between gap-2 border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800/50 ${rounded}">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">Step <span id="${prefix}-register-step-number">1</span> of 3</p>
+                    <p id="${prefix}-register-step-title" class="text-xs font-bold text-[#0b1f44] dark:text-white">Account Details</p>
                 </div>
-                <div id="${prefix}-register-step-0" data-register-step="0" class="space-y-4">
-                    <div id="${prefix}-register-name-wrapper"><label class="block mb-1.5 text-xs font-bold text-blue-700 dark:text-blue-500 uppercase tracking-wide">Full Name</label><input id="${prefix}-register-name" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 ${rounded} focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-800 dark:border-gray-700 dark:text-white text-sm" placeholder="Enter your full name" required></div>
-                    <div id="${prefix}-register-office-wrapper" class="relative z-30"><label class="block mb-1.5 text-xs font-bold text-blue-700 dark:text-blue-500 uppercase tracking-wide">Office</label><input type="hidden" id="${prefix}-register-office"><button type="button" id="${prefix}-register-office-dropdown-btn" class="cursor-pointer bg-gray-50 border border-gray-300 text-gray-900 text-sm ${rounded} focus:ring-2 focus:ring-blue-500 block w-full p-2.5 dark:bg-gray-800 dark:border-gray-700 dark:text-white text-left flex justify-between items-center"><span>Loading offices...</span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19 9-7 7-7-7"></path></svg></button><div id="${prefix}-register-office-dropdown-list" class="absolute left-0 right-0 z-[9999] mt-1 w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 ${rounded} shadow-2xl hidden"><div class="border-b border-gray-200 dark:border-gray-700 p-2"><input type="text" id="${prefix}-register-office-search" class="bg-gray-50 border border-gray-300 text-gray-900 rounded-md focus:ring-blue-500 focus:border-blue-500 block w-full p-2 dark:bg-gray-900 dark:border-gray-700 dark:text-white text-xs" placeholder="Search offices..." autocomplete="off"></div><div class="options-container max-h-48 overflow-y-auto p-1"></div></div></div>
-                    <div class="grid gap-4 sm:grid-cols-2"><div id="${prefix}-register-username-wrapper"><label class="block mb-1.5 text-xs font-bold text-blue-700 dark:text-blue-500 uppercase tracking-wide">Username</label><input id="${prefix}-register-username" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 ${rounded} focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-800 dark:border-gray-700 dark:text-white text-sm" placeholder="Choose a username" required></div><div id="${prefix}-register-email-wrapper"><label class="block mb-1.5 text-xs font-bold text-blue-700 dark:text-blue-500 uppercase tracking-wide">Email Address</label><input id="${prefix}-register-email" type="email" class="bg-gray-50 border border-gray-300 text-gray-900 ${rounded} focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-800 dark:border-gray-700 dark:text-white text-sm" placeholder="name@domain.com" required></div></div>
-                    <div id="${prefix}-register-phone-wrapper"><label class="block mb-1.5 text-xs font-bold text-blue-700 dark:text-blue-500 uppercase tracking-wide">Phone Number <span class="font-medium text-gray-400">(Optional)</span></label><input id="${prefix}-register-phone" type="tel" class="bg-gray-50 border border-gray-300 text-gray-900 ${rounded} focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-800 dark:border-gray-700 dark:text-white text-sm" placeholder="09123456789"></div>
+                <div id="${prefix}-register-step-0" data-register-step="0" class="space-y-2.5">
+                    <div id="${prefix}-register-name-wrapper"><label for="${prefix}-register-name" class="${labelClass}">Full Name</label><input id="${prefix}-register-name" type="text" class="${inputClass}" placeholder="Enter your full name" required></div>
+                    <div id="${prefix}-register-office-wrapper" class="relative z-30"><label class="${labelClass}">Office</label><input type="hidden" id="${prefix}-register-office"><button type="button" id="${prefix}-register-office-dropdown-btn" class="cursor-pointer bg-gray-50 border border-gray-300 text-gray-900 text-sm ${rounded} focus:ring-2 focus:ring-blue-500 block w-full px-3 py-2 dark:bg-gray-800 dark:border-gray-700 dark:text-white text-left flex justify-between items-center leading-snug"><span>Loading offices...</span><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19 9-7 7-7-7"></path></svg></button><div id="${prefix}-register-office-dropdown-list" class="absolute left-0 right-0 z-[9999] mt-1 w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 ${rounded} shadow-2xl hidden"><div class="border-b border-gray-200 dark:border-gray-700 p-2"><input type="text" id="${prefix}-register-office-search" class="bg-gray-50 border border-gray-300 text-gray-900 rounded-md focus:ring-blue-500 focus:border-blue-500 block w-full p-2 dark:bg-gray-900 dark:border-gray-700 dark:text-white text-xs" placeholder="Search offices..." autocomplete="off"></div><div class="options-container max-h-48 overflow-y-auto p-1"></div></div></div>
+                    <div class="grid gap-2.5 sm:grid-cols-2"><div id="${prefix}-register-username-wrapper"><label for="${prefix}-register-username" class="${labelClass}">Username</label><input id="${prefix}-register-username" type="text" class="${inputClass}" placeholder="Choose a username" required></div><div id="${prefix}-register-email-wrapper"><label for="${prefix}-register-email" class="${labelClass}">Email Address</label><input id="${prefix}-register-email" type="email" class="${inputClass}" placeholder="name@domain.com" required></div></div>
+                    <div id="${prefix}-register-phone-wrapper"><label for="${prefix}-register-phone" class="${labelClass}">Phone Number <span class="font-medium text-slate-500 normal-case">(Optional)</span></label><input id="${prefix}-register-phone" type="tel" class="${inputClass}" placeholder="09123456789"></div>
                 </div>
-                <div id="${prefix}-register-step-1" data-register-step="1" class="hidden space-y-4">
-                    <div class="border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-100 ${rounded}">After submitting, please wait for HR or a portal administrator to approve the account before logging in.</div>
-                    <div id="${prefix}-register-password-wrapper"><label class="block mb-1.5 text-xs font-bold text-blue-700 dark:text-blue-500 uppercase tracking-wide">Password</label><input id="${prefix}-register-password" type="password" class="bg-gray-50 border border-gray-300 text-gray-900 ${rounded} focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-800 dark:border-gray-700 dark:text-white text-sm" placeholder="Create a password" required></div>
-                    <div id="${prefix}-register-confirm-wrapper"><label class="block mb-1.5 text-xs font-bold text-blue-700 dark:text-blue-500 uppercase tracking-wide">Confirm Password</label><input id="${prefix}-register-confirm" type="password" class="bg-gray-50 border border-gray-300 text-gray-900 ${rounded} focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-800 dark:border-gray-700 dark:text-white text-sm" placeholder="Confirm your password" required></div>
+                <div id="${prefix}-register-step-1" data-register-step="1" class="hidden space-y-3">
+                    <div class="border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-100 ${rounded}">After submitting, please wait for HR or a portal administrator to approve the account before logging in.</div>
+                    <div id="${prefix}-register-password-wrapper"><label for="${prefix}-register-password" class="${labelClass}">Password</label><input id="${prefix}-register-password" type="password" class="${inputClass}" placeholder="Create a password" required></div>
+                    <div id="${prefix}-register-confirm-wrapper"><label for="${prefix}-register-confirm" class="${labelClass}">Confirm Password</label><input id="${prefix}-register-confirm" type="password" class="${inputClass}" placeholder="Confirm your password" required></div>
                 </div>
-                <div id="${prefix}-register-step-2" data-register-step="2" class="hidden space-y-4">
-                    <div class="border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900/50 ${rounded}"><div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div><h3 class="text-sm font-extrabold text-gray-900 dark:text-white">Optional GIP Implementors</h3><p class="mt-1 text-xs leading-5 text-gray-500 dark:text-gray-400">Add up to 2 linked GIP implementors only when needed.</p></div><button id="${prefix}-register-add-gip-btn" type="button" class="${registerButtonClass(prefix)} px-4 py-2.5">Add GIP</button></div><p id="${prefix}-register-gip-limit" class="mt-3 text-xs font-semibold text-gray-500 dark:text-gray-400">0 / 2 GIP implementors added.</p><div id="${prefix}-register-gips-form-container" class="mt-3 space-y-3"></div></div>
+                <div id="${prefix}-register-step-2" data-register-step="2" class="hidden space-y-3">
+                    <div class="border border-gray-200 bg-white p-3 dark:border-gray-800 dark:bg-gray-900/50 ${rounded}"><div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between"><div><h3 class="text-sm font-extrabold text-gray-900 dark:text-white">Optional GIP Implementors</h3><p class="mt-0.5 text-xs leading-5 text-gray-500 dark:text-gray-400">Add up to 2 linked GIP implementors only when needed.</p></div><button id="${prefix}-register-add-gip-btn" type="button" class="${registerButtonClass(prefix)} px-4 py-2">Add GIP</button></div><p id="${prefix}-register-gip-limit" class="mt-2.5 text-xs font-semibold text-gray-500 dark:text-gray-400">0 / 2 GIP implementors added.</p><div id="${prefix}-register-gips-form-container" class="mt-2.5 space-y-2.5"></div></div>
                 </div>
-                <div id="${prefix}-register-nav-container" class="grid grid-cols-1 gap-3 pt-1">
-                    <button id="${prefix}-register-back-btn" type="button" class="${registerButtonClass(prefix, 'rose')} w-full py-3 text-center hidden" hidden>Back</button>
+                <div id="${prefix}-register-nav-container" class="grid grid-cols-1 gap-2.5 pt-0.5">
+                    <button id="${prefix}-register-back-btn" type="button" class="${registerButtonClass(prefix, 'rose')} w-full py-2.5 text-center hidden" hidden>Back</button>
                     <div id="${prefix}-register-forward-container" class="w-full">
-                        <button id="${prefix}-register-next-btn" type="button" class="${registerButtonClass(prefix)} w-full py-3 text-center">Next</button>
-                        <button id="${prefix}-register-submit-btn" type="submit" class="${registerButtonClass(prefix)} w-full py-3 text-center hidden" hidden>Submit Registration</button>
+                        <button id="${prefix}-register-next-btn" type="button" class="${registerButtonClass(prefix)} w-full py-2.5 text-center">Next</button>
+                        <button id="${prefix}-register-submit-btn" type="submit" class="${registerButtonClass(prefix)} w-full py-2.5 text-center hidden" hidden>Submit Registration</button>
                     </div>
                 </div>
-                <div class="pt-1 text-center">
-                    <p class="text-[11px] text-gray-500 dark:text-gray-400 leading-normal">
+                <div class="pt-0.5 text-center">
+                    <p class="text-[11.5px] text-slate-600 dark:text-slate-400 leading-normal">
                         By requesting access, you agree to our 
-                        <a href="#" data-open-privacy-terms data-privacy-tab="privacy" class="cursor-pointer font-bold text-blue-700 hover:underline dark:text-blue-400">Data Privacy Policy</a> 
+                        <a href="#" data-open-privacy-terms data-privacy-tab="privacy" class="cursor-pointer font-semibold text-[#0b5ed7] hover:underline dark:text-blue-400">Data Privacy Policy</a> 
                         and 
-                        <a href="#" data-open-privacy-terms data-privacy-tab="terms" class="cursor-pointer font-bold text-blue-700 hover:underline dark:text-blue-400">Terms of Service</a>.
+                        <a href="#" data-open-privacy-terms data-privacy-tab="terms" class="cursor-pointer font-semibold text-[#0b5ed7] hover:underline dark:text-blue-400">Terms of Service</a>.
                     </p>
                 </div>
             </form>
@@ -1264,16 +1287,15 @@ const renderRegistrationShell = () => {
     [['desktop', document.getElementById('desktop-auth-content')], ['mobile', document.getElementById('mobile-auth-content')]].forEach(([prefix, root]) => {
         if (!root || root.dataset.registerShellReady) return;
         const loginMarkup = root.innerHTML;
-        root.innerHTML = `<div class="overflow-hidden"><div id="${prefix}-auth-track" class="flex w-[200%] items-start" style="transition:transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);transform:translateX(0);"><section class="w-1/2 shrink-0">${loginMarkup}</section>${buildRegisterPanel(prefix)}</div></div>`;
+        root.innerHTML = `<div class="overflow-hidden"><div id="${prefix}-auth-track" class="flex w-[200%] items-start" style="transition:transform 380ms cubic-bezier(0.23, 1, 0.32, 1);transform:translateX(0);"><section class="w-1/2 shrink-0">${loginMarkup}</section>${buildRegisterPanel(prefix)}</div></div>`;
         root.dataset.registerShellReady = 'true';
     });
 };
 
 const getDesktopMotionPanels = () => {
-    const app = document.getElementById('app');
     return {
-        sliderPanel: app?.children?.[0] || null,
-        desktopPanel: app?.children?.[2] || null
+        sliderPanel: null,
+        desktopPanel: null
     };
 };
 
@@ -1303,14 +1325,24 @@ const setAuthViewMode = (mode) => {
 
     ['desktop', 'mobile'].forEach((prefix) => {
         const regPanel = document.getElementById(`${prefix}-register-panel`);
+        const loginSection = document.getElementById(`${prefix}-auth-track`)?.firstElementChild || null;
         const loginForm = document.getElementById(`${prefix}-username`)?.closest('form');
         if (regPanel) {
             if (authViewMode === 'register') {
                 regPanel.removeAttribute('inert');
                 regPanel.removeAttribute('aria-hidden');
+                regPanel.removeAttribute('data-panel-inactive');
             } else {
                 regPanel.setAttribute('inert', '');
                 regPanel.setAttribute('aria-hidden', 'true');
+                regPanel.setAttribute('data-panel-inactive', 'true');
+            }
+        }
+        if (loginSection) {
+            if (authViewMode === 'register') {
+                loginSection.setAttribute('data-panel-inactive', 'true');
+            } else {
+                loginSection.removeAttribute('data-panel-inactive');
             }
         }
         if (loginForm) {
@@ -1325,7 +1357,22 @@ const setAuthViewMode = (mode) => {
     });
 
     const heroBtn = document.getElementById('hero-register-btn');
-    if (heroBtn) heroBtn.textContent = authViewMode === 'register' ? 'Login' : 'Register';
+    if (heroBtn) {
+        const labelSpan = heroBtn.querySelector('[data-hero-register-label]');
+        if (labelSpan) {
+            labelSpan.textContent = authViewMode === 'register' ? 'Login' : 'Register';
+        } else {
+            heroBtn.textContent = authViewMode === 'register' ? 'Login' : 'Register';
+        }
+    }
+    const heroTitle = document.querySelector('[data-hero-register-title]');
+    const heroDesc = document.querySelector('[data-hero-register-desc]');
+    if (heroTitle) {
+        heroTitle.textContent = authViewMode === 'register' ? 'Already have an account?' : 'New to DOLE Portal?';
+    }
+    if (heroDesc) {
+        heroDesc.textContent = authViewMode === 'register' ? 'Sign in with your portal credentials' : 'Request an implementor account';
+    }
     syncDesktopPanelMotion();
 
     // Hide chatbot on desktop registration view mode if needed
@@ -1858,7 +1905,7 @@ const setupLoginForms = () => {
             }
             if (hasError) return;
 
-            setLoading(form, true, 'SIGNING IN...', mode === 'phone' ? 'SUBMIT' : 'SIGN IN');
+            setLoading(form, true, 'SIGNING IN...', mode === 'phone' ? 'SUBMIT' : 'Login');
             try {
                 const remember = Boolean(document.getElementById(`${prefix}-remember`)?.checked);
                 const result = mode === 'email'
@@ -1911,7 +1958,7 @@ const setupLoginForms = () => {
                 if (window.DEBUG) window.DEBUG.error('AUTH', 'Login request failed', error);
                 setFieldError(credentialWrapper, 'Login failed. Please check your connection and try again.');
             } finally {
-                setLoading(form, false, 'SIGNING IN...', mode === 'phone' ? 'SUBMIT' : 'SIGN IN');
+                setLoading(form, false, 'SIGNING IN...', mode === 'phone' ? 'SUBMIT' : 'Login');
             }
         });
     };

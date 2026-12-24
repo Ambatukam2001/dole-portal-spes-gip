@@ -5,351 +5,1428 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/x-icon" href="/dole-logo.ico" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1d4ed8" />
+  <meta name="theme-color" content="#0a46a8" />
   <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/style.css" />
-  <title>Portal</title>
+  <title>Login to DOLE Portal — Local Employment Portal</title>
   <script>
-    // On page load or when changing themes, best to add inline in `head` to avoid FOUC
     if (localStorage.getItem('color-theme') === 'dark') {
       document.documentElement.classList.add('dark');
     } else {
-      document.documentElement.classList.remove('dark')
+      document.documentElement.classList.remove('dark');
     }
   </script>
 </head>
 
-<body class="bg-gradient-to-br from-blue-800 via-blue-600 to-sky-400 dark:from-slate-950 dark:via-blue-950 dark:to-blue-900 text-gray-900 dark:text-white transition-colors duration-300">
+<body class="login-page min-h-screen overflow-x-hidden bg-[#062b6e] text-[#0f172a] antialiased selection:bg-[#dbeafe] selection:text-[#072a6b]">
   <style>
-    @keyframes authDissolveOut {
-      from { opacity: 1; filter: blur(0px); transform: scale(1); }
-      to { opacity: 0; filter: blur(8px); transform: scale(0.97); }
+    :root {
+      --login-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --login-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --login-blue-600: #0b5ed7;
+      --login-blue-700: #0644b8;
+      --login-blue-900: #062b6e;
+      --login-cyan: #3bc4ff;
     }
-    .auth-dissolving {
-      animation: authDissolveOut 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+
+    body.login-page {
+      font-family: "Lexend", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    /* Hide floating chatbot button on mobile login landing so it never overlaps Get Started */
+    @media (max-width: 1023px) {
+      body.login-page #dole-chatbot-fab {
+        display: none !important;
+      }
+    }
+
+    /* Quiet bottom dock gradient scrim on desktop so marquee pills & FAB feel grounded */
+    @media (min-width: 1024px) {
+      .login-bottom-dock-scrim {
+        background: linear-gradient(to top, rgba(4, 20, 52, 0.38) 0%, rgba(4, 20, 52, 0.14) 55%, rgba(4, 20, 52, 0) 100%);
+      }
+
+      /* Sleeker, quieter DOLE Virtual Assistant FAB seated inside the dedicated 60px bottom-right lane */
+      body.login-page #dole-chatbot-fab {
+        bottom: 7px !important;
+        right: 16px !important;
+        left: auto !important;
+        width: 46px !important;
+        height: 46px !important;
+        padding: 7px !important;
+        border-color: rgba(255, 255, 255, 0.85) !important;
+        box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.36) !important;
+        transition: transform 180ms var(--login-ease-out), box-shadow 180ms var(--login-ease-out) !important;
+      }
+
+      /* Tidy status dot proportional to the 46px FAB */
+      body.login-page #dole-chatbot-fab > span {
+        top: -1px !important;
+        right: -1px !important;
+        width: 11px !important;
+        height: 11px !important;
+      }
+
+      body.login-page #dole-chatbot-fab > span > span {
+        width: 11px !important;
+        height: 11px !important;
+      }
+    }
+
+    @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+      body.login-page #dole-chatbot-fab:hover {
+        transform: translateY(-2px) scale(1.04) !important;
+        box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.44) !important;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      body.login-page #dole-chatbot-fab:active {
+        transform: scale(0.95) !important;
+      }
+    }
+
+    /* Bottom Glassmorphic Marquee Pills */
+    .login-marquee-viewport {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 4%, #000000 94%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000000 4%, #000000 94%, transparent 100%);
+      overflow: hidden;
+      padding: 6px 0;
+      width: 100%;
+    }
+
+    .login-marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .login-marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding-right: 0.625rem;
+      flex-shrink: 0;
+    }
+
+    .login-glass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      height: 2.125rem;
+      padding: 0 0.875rem 0 0.375rem;
+      border-radius: 9999px;
+      background: rgba(5, 22, 58, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(14px) saturate(145%);
+      -webkit-backdrop-filter: blur(14px) saturate(145%);
+      box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.005em;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: transform 180ms var(--login-ease-out), background-color 180ms ease-out, border-color 180ms ease-out, box-shadow 200ms var(--login-ease-out);
+    }
+
+    .login-glass-pill-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 9999px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #bae6fd;
+    }
+
+    .login-glass-pill:focus-visible {
+      outline: 2px solid #7dd3fc;
+      outline-offset: 2px;
+      background: rgba(8, 36, 92, 0.82);
+      border-color: rgba(125, 211, 252, 0.72);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .login-glass-pill:hover {
+        background: rgba(8, 36, 92, 0.80);
+        border-color: rgba(125, 211, 252, 0.60);
+        box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        transform: translateY(-2px);
+      }
+    }
+
+    .login-glass-pill:active {
+      transform: scale(0.97) !important;
+      transition: transform 110ms var(--login-ease-out) !important;
+    }
+
+    /* Brief glassmorphic copy-confirmation toast */
+    .login-copy-toast {
+      position: fixed;
+      left: 50%;
+      top: 1rem;
+      z-index: 80;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      max-width: calc(100vw - 2rem);
+      padding: 0.5rem 0.95rem 0.5rem 0.55rem;
+      border-radius: 9999px;
+      background: rgba(5, 22, 58, 0.88);
+      border: 1px solid rgba(125, 211, 252, 0.38);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -8px) scale(0.96);
+      transition: opacity 200ms var(--login-ease-out), transform 220ms var(--login-ease-out);
+    }
+
+    .login-copy-toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    @media (min-width: 1024px) {
+      .login-copy-toast {
+        top: auto;
+        bottom: 4.25rem;
+        transform: translate(-50%, 10px) scale(0.96);
+      }
+
+      .login-copy-toast.is-visible {
+        transform: translate(-50%, 0) scale(1);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .login-copy-toast {
+        transition-duration: 0.01ms !important;
+      }
+
+      .login-marquee-viewport {
+        -webkit-mask-image: none;
+        mask-image: none;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      .login-marquee-group[aria-hidden="true"] {
+        display: none;
+      }
+
+      .login-marquee-track {
+        margin: 0 auto;
+        transform: none !important;
+      }
+    }
+
+    /* Collapse inactive slide panel so white card tightly hugs active content */
+    .login-page [data-panel-inactive="true"] {
+      max-height: 0 !important;
+      overflow: hidden !important;
+      opacity: 0 !important;
       pointer-events: none !important;
     }
-    #desktop-register-panel, #desktop-auth-track > section {
-      transition: opacity 0.4s ease;
+
+    .login-page input {
+      caret-color: var(--login-blue-600);
+    }
+
+    .login-page ::selection {
+      background-color: #dbeafe;
+      color: #072a6b;
+    }
+
+    /* Subtle authored entrance animations (GPU transform + opacity only) */
+    @keyframes loginBgSettle {
+      from {
+        transform: scale(1.035);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes loginRiseIn {
+      from {
+        opacity: 0.78;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes loginCardIn {
+      from {
+        opacity: 0.92;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes loginBarGrow {
+      from {
+        opacity: 0.7;
+        transform: scaleX(0.35);
+      }
+      to {
+        opacity: 1;
+        transform: scaleX(1);
+      }
+    }
+
+    @keyframes loginWaveGlide {
+      from {
+        opacity: 0.85;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes authDissolveOut {
+      from {
+        opacity: 1;
+        filter: blur(0px);
+        transform: scale(1);
+      }
+      to {
+        opacity: 0;
+        filter: blur(8px);
+        transform: scale(0.97);
+      }
+    }
+
+    .auth-dissolving {
+      animation: authDissolveOut 420ms var(--login-ease-out) forwards !important;
+      pointer-events: none !important;
+    }
+
+    .login-bg-photo {
+      animation: loginBgSettle 950ms var(--login-ease-out) both;
+      transform-origin: center center;
+    }
+
+    .login-wave-layer {
+      animation: loginWaveGlide 620ms var(--login-ease-out) both;
+    }
+
+    .login-stagger-1 { animation: loginRiseIn 340ms var(--login-ease-out) 0ms both; }
+    .login-stagger-2 { animation: loginRiseIn 360ms var(--login-ease-out) 35ms both; }
+    .login-stagger-bar { animation: loginBarGrow 340ms var(--login-ease-out) 70ms both; transform-origin: left center; }
+    .login-stagger-3 { animation: loginRiseIn 380ms var(--login-ease-out) 90ms both; }
+    .login-stagger-4 { animation: loginRiseIn 380ms var(--login-ease-out) 125ms both; }
+    .login-stagger-5 { animation: loginRiseIn 400ms var(--login-ease-out) 160ms both; }
+    .login-card-enter { animation: loginCardIn 380ms var(--login-ease-out) 0ms both; }
+
+    /* Tactile button & input polish */
+    .login-primary-btn {
+      color: #ffffff;
+      background: linear-gradient(180deg, #0d6efd 0%, #0544b8 100%);
+      box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 140ms var(--login-ease-out), box-shadow 180ms var(--login-ease-out), filter 180ms ease-out;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .login-primary-btn:hover:not(:disabled) {
+        filter: brightness(1.06);
+        box-shadow: 0 14px 26px -8px rgba(15, 23, 42, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        transform: translateY(-1px);
+      }
+
+      .hero-register-pill:hover .hero-register-arrow {
+        transform: translateX(3px);
+      }
+
+      .hero-register-pill:hover {
+        background-color: #eff6ff;
+        transform: translateY(-1px);
+      }
+
+      .login-pill-input:hover:not(:focus) {
+        border-color: #94a3b8;
+      }
+    }
+
+    .login-primary-btn:active:not(:disabled),
+    .hero-register-pill:active:not(:disabled) {
+      transform: scale(0.97) !important;
+      transition: transform 110ms var(--login-ease-out) !important;
+    }
+
+    .hero-register-pill {
+      transition: transform 140ms var(--login-ease-out), background-color 160ms ease-out, box-shadow 180ms ease-out;
+    }
+
+    .hero-register-arrow {
+      transition: transform 180ms var(--login-ease-out);
+    }
+
+    .login-pill-input {
+      transition: border-color 160ms ease-out, box-shadow 180ms ease-out, background-color 160ms ease-out;
+    }
+
+    .login-pill-input:focus {
+      border-color: #0b5ed7;
+      box-shadow: 0 0 0 3.5px rgba(11, 94, 215, 0.14);
+      outline: none;
+    }
+
+    .dark .login-pill-input:focus {
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 3.5px rgba(96, 165, 250, 0.2);
+    }
+
+    .login-field-group:focus-within .login-field-icon {
+      color: #0544b8;
+    }
+
+    .dark .login-field-group:focus-within .login-field-icon {
+      color: #60a5fa;
+    }
+
+    /* Prevent global active pulse from shrinking disabled controls */
+    .login-page button:disabled:active {
+      transform: none !important;
+    }
+
+    .login-hero-shadow {
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.30);
+    }
+
+    .login-card-surface {
+      box-shadow: 0 26px 64px -14px rgba(15, 23, 42, 0.36), 0 8px 22px -10px rgba(15, 23, 42, 0.18);
+    }
+
+    .dark .login-card-surface {
+      box-shadow: 0 26px 64px -14px rgba(0, 0, 0, 0.62), 0 8px 22px -10px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Keep register card cleanly scrollable without bulky bars */
+    .login-card-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(100, 116, 139, 0.28) transparent;
+    }
+
+    .login-card-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .login-card-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .login-card-scroll::-webkit-scrollbar-thumb {
+      background-color: rgba(100, 116, 139, 0.28);
+      border-radius: 9999px;
+    }
+
+    .login-card-lock-badge {
+      transition: opacity 220ms ease-out, transform 240ms var(--login-ease-out);
+    }
+
+    .login-card-lock-badge.is-compact {
+      opacity: 0;
+      transform: scale(0.9) translateY(-6px);
+      position: absolute;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .login-bg-photo,
+      .login-wave-layer,
+      .login-stagger-1,
+      .login-stagger-2,
+      .login-stagger-bar,
+      .login-stagger-3,
+      .login-stagger-4,
+      .login-stagger-5,
+      .login-card-enter {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .login-primary-btn,
+      .hero-register-pill,
+      .hero-register-arrow,
+      #desktop-auth-track,
+      #mobile-auth-track {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    #desktop-register-panel,
+    #desktop-auth-track > section {
+      transition: opacity 300ms ease-out;
+    }
+
+    /* Subtle eye-icon transition */
+    #desktop-password-toggle svg,
+    #mobile-password-toggle svg {
+      transition: transform 140ms var(--login-ease-out), opacity 140ms ease-out;
+    }
+
+    #desktop-password-toggle:active svg,
+    #mobile-password-toggle:active svg {
+      transform: scale(0.9);
+    }
+
+    /* Align dynamic tooltip text sharply */
+    .login-page [role="tooltip"] {
+      white-space: nowrap;
     }
   </style>
-  <div id="app" class="flex flex-col lg:flex-row h-screen w-full overflow-hidden">
 
-    <!-- Top/Left Side: Clean Gradient Hero (No background image) -->
-    <div
-      class="w-full flex-1 lg:h-full lg:w-[55%] lg:flex-none relative flex flex-col items-center lg:items-start justify-center overflow-hidden px-8 sm:px-14 lg:px-20">
+  <!-- Main Full-Viewport Shell (Desktop reserves a clean 60px bottom dock lane so card, marquee & FAB never collide) -->
+  <div id="app" class="relative flex min-h-screen lg:h-screen w-full flex-col lg:pb-[60px] overflow-x-hidden lg:overflow-hidden bg-[#062b6e]">
 
-      <!-- Subtle decorative glow orbs (pure CSS, no image) -->
-      <div class="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-white/10 blur-3xl"></div>
-      <div class="pointer-events-none absolute -bottom-24 right-10 h-72 w-72 rounded-full bg-sky-300/20 blur-3xl"></div>
+    <!-- FIXED / ABSOLUTE VISUAL BACKDROP LAYER -->
+    <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <!-- Exact DOLE-X Lanao del Norte Building Photo (Uploaded Image 3) -->
+      <img
+        src="/images/dole-office-bg.jpg"
+        alt=""
+        class="login-bg-photo h-full w-full object-cover object-[56%_38%] select-none"
+        fetchpriority="high"
+        decoding="async"
+      />
 
-      <!-- Hero Content -->
-      <div id="mobile-hero-content"
-        class="relative z-50 flex flex-col items-center lg:items-start text-center lg:text-left text-white max-w-lg pointer-events-none transition-opacity duration-300">
-        <div class="flex items-center gap-3 mb-6">
-          <div class="rounded-xl bg-white/95 p-1.5 shadow-md">
-            <img src="/src/assets/logos/dole_logo.png" alt="DOLE Logo" class="w-9 h-9">
+      <!-- Rich Left-Side Atmospheric Blue Scrim (bright sunlit center-right building!) -->
+      <div
+        class="absolute inset-0 hidden lg:block"
+        style="background: linear-gradient(100deg, rgba(5, 34, 88, 0.88) 0%, rgba(9, 53, 128, 0.68) 22%, rgba(14, 68, 156, 0.30) 42%, rgba(14, 68, 156, 0.04) 60%, rgba(6, 28, 72, 0.06) 100%);"
+      ></div>
+      <!-- Mobile Contrast Scrim (ensures crisp legibility on bright sky) -->
+      <div
+        class="absolute inset-0 lg:hidden"
+        style="background: linear-gradient(180deg, rgba(5, 34, 88, 0.82) 0%, rgba(8, 46, 114, 0.56) 48%, rgba(6, 28, 72, 0.34) 100%);"
+      ></div>
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(180deg, rgba(7, 41, 102, 0.36) 0%, rgba(7, 41, 102, 0.05) 20%, rgba(7, 41, 102, 0) 40%);"
+      ></div>
+      <!-- Dark-mode harmonious deepening scrim -->
+      <div class="absolute inset-0 hidden dark:block bg-[#03122b]/45"></div>
+
+      <!-- Top-Left Geometric Diagonal Ribbons (exact visual accent from reference) -->
+      <svg
+        class="absolute top-0 left-0 w-[340px] sm:w-[440px] lg:w-[500px] h-auto"
+        viewBox="0 0 500 320"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <polygon points="0,0 192,0 0,218" fill="#063d93" fill-opacity="0.72" />
+        <polygon points="150,0 236,0 0,270 0,174" fill="#218be0" fill-opacity="0.30" />
+        <polygon points="236,0 250,0 0,286 0,270" fill="#67d2ff" fill-opacity="0.26" />
+        <line x1="0" y1="218" x2="192" y2="0" stroke="#7dd3fc" stroke-opacity="0.22" stroke-width="1.5" />
+      </svg>
+
+      <!-- Top-Right Geometric Diagonal Ribbons (smoothly faded into sky above building facade) -->
+      <svg
+        class="hidden sm:block absolute top-0 right-0 w-[480px] lg:w-[680px] h-auto"
+        viewBox="0 0 680 460"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <linearGradient id="topRightRibbonFadeY" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+            <stop offset="28%" stop-color="#ffffff" stop-opacity="0.88" />
+            <stop offset="50%" stop-color="#ffffff" stop-opacity="0.46" />
+            <stop offset="68%" stop-color="#ffffff" stop-opacity="0.14" />
+            <stop offset="82%" stop-color="#ffffff" stop-opacity="0" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="topRightRibbonFadeX" x1="100%" y1="0%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+            <stop offset="45%" stop-color="#ffffff" stop-opacity="0.95" />
+            <stop offset="72%" stop-color="#ffffff" stop-opacity="0.45" />
+            <stop offset="92%" stop-color="#ffffff" stop-opacity="0" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+          <mask id="topRightFadeMaskY">
+            <rect x="0" y="0" width="680" height="460" fill="url(#topRightRibbonFadeY)" />
+          </mask>
+          <mask id="topRightFadeMaskX">
+            <rect x="0" y="0" width="680" height="460" fill="url(#topRightRibbonFadeX)" />
+          </mask>
+        </defs>
+        <g mask="url(#topRightFadeMaskY)">
+          <g mask="url(#topRightFadeMaskX)">
+            <polygon points="195,0 385,0 -30,460 -155,460" fill="#e0f2fe" fill-opacity="0.26" />
+            <polygon points="385,0 485,0 70,460 -30,460" fill="#2580e0" fill-opacity="0.26" />
+            <polygon points="485,0 560,0 145,460 70,460" fill="#93d5fc" fill-opacity="0.24" />
+            <polygon points="575,0 645,0 230,460 160,460" fill="#f0f9ff" fill-opacity="0.22" />
+          </g>
+        </g>
+      </svg>
+
+      <!-- Bottom Full-Width Triple Layered Sweeping S-Waves (temporarily hidden) -->
+      <!--
+      <svg
+        class="login-wave-layer absolute bottom-0 inset-x-0 w-full h-[112px] sm:h-[148px] lg:h-[205px] xl:h-[228px]"
+        viewBox="0 0 1440 240"
+        preserveAspectRatio="none"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <linearGradient id="doleWaveCyan" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="#0ea5e9" />
+            <stop offset="32%" stop-color="#22c1f6" />
+            <stop offset="68%" stop-color="#1cb5f2" />
+            <stop offset="100%" stop-color="#38c5ff" />
+          </linearGradient>
+          <linearGradient id="doleWaveRoyal" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="#0a54c9" />
+            <stop offset="48%" stop-color="#065ad8" />
+            <stop offset="100%" stop-color="#074ab8" />
+          </linearGradient>
+          <linearGradient id="doleWaveNavy" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="#043280" />
+            <stop offset="52%" stop-color="#0541a3" />
+            <stop offset="100%" stop-color="#032b6e" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M0,48 C220,148 480,192 775,152 C1045,116 1250,48 1440,18 L1440,240 L0,240 Z"
+          fill="url(#doleWaveCyan)"
+        />
+        <path
+          d="M0,70 C245,162 505,198 795,158 C1060,122 1265,58 1440,32 L1440,54 C1265,80 1060,144 795,178 C505,214 245,178 0,88 Z"
+          fill="#7be2ff"
+          fill-opacity="0.46"
+        />
+        <path
+          d="M0,84 C230,168 500,210 815,172 C1095,138 1280,82 1440,56 L1440,240 L0,240 Z"
+          fill="url(#doleWaveRoyal)"
+        />
+        <path
+          d="M0,124 C260,192 545,222 885,192 C1135,170 1315,122 1440,98 L1440,240 L0,240 Z"
+          fill="url(#doleWaveNavy)"
+        />
+      </svg>
+      -->
+      <!-- Soft bottom dock scrim strictly beneath the marquee/FAB lane on desktop -->
+      <div class="login-bottom-dock-scrim hidden lg:block absolute bottom-0 inset-x-0 h-[96px]"></div>
+    </div>
+
+    <!-- CONTENT FOREGROUND LAYER -->
+    <div class="relative z-10 flex w-full flex-1 min-h-0 flex-col lg:flex-row max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
+
+      <!-- TOP / LEFT SIDE: Brand & Hero Narrative -->
+      <div class="w-full flex-1 lg:w-[57%] xl:w-[58%] lg:flex-none flex flex-col justify-between lg:justify-center pt-6 pb-5 sm:pt-9 lg:py-6">
+
+        <!-- Hero Content -->
+        <div
+          id="mobile-hero-content"
+          class="flex flex-col items-start text-left text-white max-w-[34rem] transition-opacity duration-300"
+        >
+          <!-- Top Micro Identity Strip (matches reference image 1) -->
+          <div class="login-stagger-1 flex items-center gap-2.5 mb-6 sm:mb-7 lg:mb-10">
+            <div class="h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-white p-[2px] shadow-[0_2px_8px_rgba(3,22,61,0.28)] overflow-hidden shrink-0">
+              <img
+                src="/src/assets/logos/dole_logo.png"
+                alt="DOLE official seal"
+                class="h-full w-full rounded-full object-cover"
+              />
+            </div>
+            <span class="login-hero-shadow text-[11px] sm:text-[12.5px] xl:text-[13.5px] font-bold uppercase tracking-[0.06em] text-white/95 leading-tight">
+              Local Employment Portal <span class="mx-1 text-white/75">&bull;</span> Admin Access
+            </span>
           </div>
-          <span class="text-xl font-extrabold tracking-tight text-white">DOLE Portal</span>
-        </div>
-        <h1 class="text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 text-white">Hey, Hello!</h1>
-        <p class="text-base lg:text-lg font-bold text-white/95 mb-3">
-          DOLE Region X — Iligan Implementors Portal
-        </p>
-        <p class="text-sm text-white/75 leading-relaxed mb-6">
-          Sign in to manage employment records, monitor SPES &amp; GIP sub-systems, and export official reports seamlessly.
-        </p>
-        <button id="hero-register-btn" type="button"
-          class="pointer-events-auto cursor-pointer inline-flex min-w-[9.5rem] items-center justify-center rounded-full border border-white/40 bg-white/15 backdrop-blur-sm px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-md transition-all hover:bg-white hover:text-indigo-700 focus:outline-none focus:ring-4 focus:ring-white/30">
-          Register
-        </button>
-      </div>
 
-      <!-- Mobile Drawer Top Text (Active only when Drawer is opened) -->
-      <div id="mobile-drawer-hero-text"
-        class="absolute top-[15%] left-6 right-6 z-[55] text-left pointer-events-none hidden px-4 transition-opacity duration-300">
-        <h4 class="text-xl font-extrabold text-white leading-tight drop-shadow-lg">
-          Log in to manage employment records and export reports easily.
-        </h4>
-      </div>
-    </div>
+          <!-- Primary DOLE Brand Lockup (exact official DOLE triangle emblem from dole_logo.png) -->
+          <div class="login-stagger-2 flex items-center gap-4 sm:gap-5 mb-5 sm:mb-6 lg:mb-7">
+            <div class="shrink-0 drop-shadow-[0_8px_18px_rgba(0,0,0,0.28)]" aria-hidden="true">
+              <svg class="w-[70px] h-[62px] sm:w-[84px] sm:h-[74px] lg:w-[98px] lg:h-[87px]" viewBox="-14 -16 262 232" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Crisp white outer backing outline (exact triangle silhouette) -->
+                <polygon points="117,0 234,204 0,204" fill="#ffffff" stroke="#ffffff" stroke-width="18" stroke-linejoin="round" />
+                <!-- Official DOLE left blue diagonal chevron -->
+                <polygon points="117,0 151.4,60 68.8,204 0,204" fill="#0138a7" />
+                <!-- Official DOLE right red diagonal leg (parallel gap offset) -->
+                <polygon points="160,75 234,204 86,204" fill="#ce1127" />
+                <!-- Center white circular core -->
+                <circle cx="117" cy="138" r="47" fill="#ffffff" />
+                <!-- Three official 5-pointed gold stars (exact triangle layout) -->
+                <g fill="#f1d333">
+                  <!-- Top star -->
+                  <polygon points="117.0,107.1 119.4,114.1 126.9,114.3 120.9,118.8 123.1,125.9 117.0,121.7 110.9,125.9 113.1,118.8 107.1,114.3 114.6,114.1" />
+                  <!-- Bottom-left star -->
+                  <polygon points="96.0,140.6 98.4,147.6 105.9,147.8 99.9,152.3 102.1,159.4 96.0,155.2 89.9,159.4 92.1,152.3 86.1,147.8 93.6,147.6" />
+                  <!-- Bottom-right star -->
+                  <polygon points="138.0,140.6 140.4,147.6 147.9,147.8 141.9,152.3 144.1,159.4 138.0,155.2 131.9,159.4 134.1,152.3 128.1,147.8 135.6,147.6" />
+                </g>
+              </svg>
+            </div>
+            <div>
+              <p class="login-hero-shadow text-[28px] sm:text-[34px] lg:text-[40px] xl:text-[44px] font-extrabold leading-[1.06] tracking-[-0.025em] text-white">
+                DOLE Portal
+              </p>
+              <p class="login-hero-shadow text-[14px] sm:text-[17px] lg:text-[19px] font-medium text-white/90 leading-snug mt-0.5">
+                Local Employment Portal
+              </p>
+            </div>
+          </div>
 
-    <!-- Bottom Side: Mobile "Get Started" Card -->
-    <div
-      class="w-full lg:hidden bg-white dark:bg-gray-900 rounded-t-[2rem] border-t border-gray-100 dark:border-gray-800 p-6 pb-10 flex flex-col items-center text-center shadow-2xl z-50 shrink-0 mt-[-2rem] relative">
+          <!-- Short Horizontal Cyan Accent Bar -->
+          <div class="login-stagger-bar h-[3.5px] w-16 rounded-full bg-[#4ec7f8] mb-5 lg:mb-6" aria-hidden="true"></div>
 
-      <!-- Logo and Brand -->
-      <div class="flex flex-col items-center mb-3">
-        <img src="/src/assets/logos/dole_logo.png" alt="DOLE" class="w-9 h-9 mb-1 drop-shadow-sm">
-        <span class="text-indigo-600 dark:text-blue-400 font-bold text-[10px] tracking-widest uppercase">DOLE REGION X</span>
-      </div>
+          <!-- Display Heading -->
+          <h1 class="login-stagger-3 login-hero-shadow text-[42px] sm:text-[52px] lg:text-[62px] xl:text-[68px] font-extrabold leading-[1.04] tracking-[-0.03em] text-white text-balance">
+            Welcome <span class="text-[#3ac3ff]">Back!</span>
+          </h1>
 
-      <!-- Call to Action -->
-      <div class="flex flex-col items-center mb-4">
-        <h2 class="text-lg font-extrabold text-gray-900 dark:text-white">Welcome Back</h2>
-        <p class="text-gray-500 dark:text-gray-400 text-[11px] mt-1 max-w-xs leading-relaxed">
-          Access the DOLE implementation systems to easily manage records, generate exports, and print reports.
-        </p>
-      </div>
-
-      <!-- Get Started Button -->
-      <button id="show-login-drawer"
-        class="cursor-pointer w-full text-white bg-indigo-600 hover:bg-indigo-700 font-bold rounded-full text-sm py-3 text-center transition-colors shadow-md"
-        type="button">
-        Get Started
-      </button>
-    </div>
-
-    <!-- Desktop Right Side: Floating Rounded White Login Card -->
-    <div
-      class="hidden lg:flex lg:w-[45%] flex-col p-8 xl:p-12 z-50 h-full overflow-y-auto relative justify-center items-center">
-
-      <!-- Login Card Container -->
-      <div id="desktop-auth-content"
-        class="w-full max-w-[27rem] rounded-[2rem] bg-white dark:bg-gray-900 p-8 sm:p-10 shadow-2xl border border-white/20 dark:border-gray-800 flex flex-col justify-center">
-
-        <!-- Centered Login Header -->
-        <div class="text-center mb-7">
-          <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-2">Welcome Back</h2>
-          <p class="text-gray-500 dark:text-gray-400 text-xs sm:text-sm leading-relaxed">
+          <!-- Subtitle Description -->
+          <p class="login-stagger-4 login-hero-shadow mt-3.5 sm:mt-4 max-w-[29rem] text-[15px] sm:text-[17px] lg:text-[19px] font-normal leading-[1.52] text-white/95">
             Sign in to access your administrative dashboard and employment services.
           </p>
-        </div>
 
-        <!-- Form -->
-        <form class="space-y-4" novalidate>
-          <div id="desktop-username-wrapper">
-            <label for="desktop-username" class="sr-only">Username</label>
-            <input type="text" id="desktop-username"
-              class="bg-white border border-gray-300 text-gray-900 rounded-full focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 block w-full px-5 py-3 dark:bg-gray-800 dark:border-gray-700 dark:placeholder-gray-400 dark:text-white text-sm transition-colors outline-none"
-              placeholder="Username" required>
-          </div>
-
-          <div id="desktop-password-wrapper">
-            <label for="desktop-password" class="sr-only">Password</label>
-            <div class="relative">
-              <input type="password" id="desktop-password"
-                class="bg-white border border-gray-300 text-gray-900 rounded-full focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 block w-full px-5 pr-12 py-3 dark:bg-gray-800 dark:border-gray-700 dark:placeholder-gray-400 dark:text-white text-sm transition-colors outline-none"
-                placeholder="Password" required>
-              <button id="desktop-password-toggle" type="button" tabindex="-1"
-                class="absolute inset-y-0 right-0 flex items-center pr-4 cursor-pointer text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none">
-                <!-- Slashed Eye (closed) by default -->
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+          <!-- REGISTER GLASS BAR (Replaces "Secure Access | Efficient Service | Better Public Service") -->
+          <div
+            id="hero-register-cta"
+            class="login-stagger-5 mt-6 sm:mt-8 w-full max-w-[30rem] rounded-2xl border border-white/22 bg-[#0a2346]/70 px-3.5 py-3 sm:px-5 sm:py-4 backdrop-blur-md shadow-[0_14px_34px_-12px_rgba(3,18,46,0.48)] flex items-center justify-between gap-2.5 sm:gap-4"
+          >
+            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+              <div class="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-[#38bdf8]/18 border border-[#38bdf8]/35 text-[#4fd1ff]" aria-hidden="true">
+                <svg class="h-[18px] w-[18px] sm:h-5 sm:w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM4 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 10.374 21c-2.331 0-4.512-.645-6.374-1.766Z" />
                 </svg>
-              </button>
-            </div>
-            <div class="flex items-center justify-between mt-2.5 px-2">
-              <div id="desktop-remember-wrapper" class="flex items-center">
-                <input id="desktop-remember" type="checkbox" value=""
-                  class="size-4 shrink-0 rounded border border-gray-300 bg-gray-50 text-indigo-600 focus:ring-2 focus:ring-indigo-300 dark:bg-gray-700 dark:border-gray-600 cursor-pointer">
-                <label for="desktop-remember"
-                  class="ml-2 text-xs font-semibold text-gray-600 dark:text-gray-300 cursor-pointer">Remember me</label>
               </div>
-              <a href="#" id="desktop-forgot-password-link" tabindex="-1"
-                class="text-xs font-bold text-indigo-600 hover:underline dark:text-blue-400 cursor-pointer transition-colors">Forgot Password?</a>
+              <div class="min-w-0">
+                <span data-hero-register-title class="block text-[13px] sm:text-[14.5px] font-bold text-white leading-tight">
+                  New to DOLE Portal?
+                </span>
+                <span data-hero-register-desc class="block text-[11px] sm:text-[12.5px] text-blue-100/90 leading-snug mt-0.5">
+                  Request an implementor account
+                </span>
+              </div>
             </div>
-          </div>
 
-          <button type="submit" data-btn-id="0"
-            class="cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none w-full text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-bold rounded-full text-sm px-5 py-3 text-center transition-colors shadow-md shadow-blue-700/25 tracking-wide mt-2">
-            Login
-          </button>
-
-          <!-- Divider -->
-          <div class="flex items-center justify-center space-x-3 my-4">
-            <span class="h-px bg-gray-200 dark:bg-gray-700 flex-1"></span>
-            <span class="text-[11px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">OR</span>
-            <span class="h-px bg-gray-200 dark:bg-gray-700 flex-1"></span>
-          </div>
-
-          <!-- Social / Alt Method Buttons -->
-          <div id="desktop-methods-container" class="grid grid-cols-2 gap-3">
-            <button id="desktop-email-btn" type="button" disabled data-tooltip-target="desktop-email-tooltip" data-tooltip-placement="bottom"
-              class="cursor-not-allowed w-full text-gray-600 dark:text-gray-400 bg-indigo-50/80 dark:bg-gray-800/70 border border-indigo-100 dark:border-gray-700 opacity-75 font-bold rounded-full text-xs px-3 py-2.5 text-center inline-flex items-center justify-center select-none shadow-none transition-all">
-              <svg class="w-4 h-4 mr-2 text-indigo-500 dark:text-gray-400" fill="currentColor" viewBox="0 0 20 20"
-                xmlns="http://www.w3.org/2000/svg">
-                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
-                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+            <button
+              id="hero-register-btn"
+              type="button"
+              class="hero-register-pill pointer-events-auto shrink-0 cursor-pointer inline-flex items-center justify-center gap-1.5 rounded-full bg-white px-3.5 sm:px-5 py-2 sm:py-2.5 text-[12px] sm:text-[13px] font-bold text-[#063c9e] shadow-[0_6px_16px_-4px_rgba(2,18,52,0.38)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white whitespace-nowrap"
+            >
+              <span data-hero-register-label>Register</span>
+              <svg class="hero-register-arrow h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
               </svg>
-              Email
             </button>
-            <div id="desktop-email-tooltip" role="tooltip" class="absolute z-50 invisible inline-block px-3 py-2 text-xs font-semibold text-white transition-opacity duration-300 bg-gray-900/95 dark:bg-gray-800/95 rounded-lg shadow-xl opacity-0 tooltip border border-gray-700/80 pointer-events-none">
-              Email login is currently unavailable
-              <div class="tooltip-arrow" data-popper-arrow></div>
-            </div>
-
-            <button id="desktop-phone-btn" type="button" disabled data-tooltip-target="desktop-phone-tooltip" data-tooltip-placement="bottom"
-              class="cursor-not-allowed w-full text-gray-600 dark:text-gray-400 bg-indigo-50/80 dark:bg-gray-800/70 border border-indigo-100 dark:border-gray-700 opacity-75 font-bold rounded-full text-xs px-3 py-2.5 text-center inline-flex items-center justify-center select-none shadow-none transition-all">
-              <svg class="w-4 h-4 mr-2 text-indigo-500 dark:text-gray-400" fill="currentColor" viewBox="0 0 20 20"
-                xmlns="http://www.w3.org/2000/svg">
-                <path
-                  d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z">
-                </path>
-              </svg>
-              Phone
-            </button>
-            <div id="desktop-phone-tooltip" role="tooltip" class="absolute z-50 invisible inline-block px-3 py-2 text-xs font-semibold text-white transition-opacity duration-300 bg-gray-900/95 dark:bg-gray-800/95 rounded-lg shadow-xl opacity-0 tooltip border border-gray-700/80 pointer-events-none">
-              Phone login is currently unavailable
-              <div class="tooltip-arrow" data-popper-arrow></div>
-            </div>
           </div>
-
-        </form>
-
-        <div class="mt-6 pt-3 border-t border-gray-100 dark:border-gray-800 text-center relative">
-          <p class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">
-            <button type="button" data-open-privacy-terms data-privacy-tab="privacy" class="cursor-pointer font-semibold text-indigo-600 hover:underline dark:text-blue-400">Data Privacy Act (RA 10173)</button>
-            <span class="mx-1 text-gray-300 dark:text-gray-600">&bull;</span>
-            <button type="button" data-open-privacy-terms data-privacy-tab="terms" class="cursor-pointer font-semibold text-indigo-600 hover:underline dark:text-blue-400">Terms &amp; Conditions</button>
-          </p>
-          <p class="text-center text-[10px] font-semibold text-gray-400 dark:text-gray-500">
-            DOLE ILIGAN Portal &copy; <span class="copyright-year"></span>
-          </p>
         </div>
 
+        <!-- Mobile Drawer Top Text (Active only when Mobile Login Drawer is opened) -->
+        <div
+          id="mobile-drawer-hero-text"
+          class="absolute top-[11%] left-6 right-6 z-[55] text-left pointer-events-none hidden px-2 transition-opacity duration-300"
+        >
+          <p class="login-hero-shadow text-xl font-extrabold text-white leading-snug">
+            Log in to manage employment records and export reports easily.
+          </p>
+        </div>
       </div>
+
+      <!-- FLOATING GLASS MARQUEE PILLS (above Get Started on mobile, dedicated 60px bottom lane beside FAB on desktop) -->
+      <div
+        class="relative z-30 -mx-5 sm:-mx-8 mb-3 w-[calc(100%+2.5rem)] sm:w-[calc(100%+4rem)] lg:fixed lg:bottom-0 lg:inset-x-0 lg:mx-0 lg:mb-0 lg:h-[60px] lg:w-full lg:flex lg:items-center lg:pl-4 lg:pr-[4.75rem] lg:z-20"
+        aria-label="DOLE contacts and portal credits"
+      >
+        <div class="login-marquee-viewport" data-login-marquee>
+          <div class="login-marquee-track" data-marquee-track>
+            <div class="login-marquee-group">
+              <a href="https://dole.gov.ph" target="_blank" rel="noopener noreferrer" class="login-glass-pill">
+                <span class="login-glass-pill-icon" aria-hidden="true">
+                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19" /></svg>
+                </span>
+                <span>dole.gov.ph</span>
+              </a>
+              <button type="button" data-copy-value="ro10_lanaodelnorte@dole.gov.ph" data-copy-label="Email" aria-label="Copy email address ro10_lanaodelnorte@dole.gov.ph" class="login-glass-pill cursor-pointer">
+                <span class="login-glass-pill-icon" data-copy-icon aria-hidden="true">
+                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect width="19" height="14" x="2.5" y="5" rx="2.5" /><path stroke-linecap="round" stroke-linejoin="round" d="m3.5 6.5 8.5 6.2 8.5-6.2" /></svg>
+                </span>
+                <span>ro10_lanaodelnorte@dole.gov.ph</span>
+              </button>
+              <button type="button" data-copy-value="063-221-6014" data-copy-label="Phone number" aria-label="Copy phone number 063-221-6014" class="login-glass-pill cursor-pointer">
+                <span class="login-glass-pill-icon" data-copy-icon aria-hidden="true">
+                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.75 5.75A2.25 2.25 0 0 1 5 3.5h2.25a1.5 1.5 0 0 1 1.48 1.25l.52 3.1a1.5 1.5 0 0 1-.82 1.6l-1.5.75a12.5 12.5 0 0 0 6.87 6.87l.75-1.5a1.5 1.5 0 0 1 1.6-.82l3.1.52a1.5 1.5 0 0 1 1.25 1.48V19a2.25 2.25 0 0 1-2.25 2.25h-.75C8.92 21.25 2.75 15.08 2.75 7.5v-1.75Z" /></svg>
+                </span>
+                <span class="tabular-nums">063-221-6014</span>
+              </button>
+              <a href="https://facebook.com/DOLE10LDNPFO" target="_blank" rel="noopener noreferrer" class="login-glass-pill">
+                <span class="login-glass-pill-icon" aria-hidden="true">
+                  <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.52l.38-2.92H13.5V8.72c0-.85.24-1.42 1.45-1.42h1.55V4.68A20.8 20.8 0 0 0 14.24 4.5c-2.24 0-3.77 1.37-3.77 3.88v2.2H7.94v2.92h2.53V21h3.03Z" /></svg>
+                </span>
+                <span>DOLE - X Lanao del Norte Provincial Field Office</span>
+              </a>
+              <a href="https://creadevstudio.vercel.app/" target="_blank" rel="noopener noreferrer" class="login-glass-pill">
+                <span class="login-glass-pill-icon" aria-hidden="true">
+                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m8 9-3.5 3L8 15m8-6 3.5 3L16 15m-2.5-9-3 12" /></svg>
+                </span>
+                <span>Developer: Adel Yassin Gumama</span>
+              </a>
+              <a href="https://karlcabasagan.is-a.dev/" target="_blank" rel="noopener noreferrer" class="login-glass-pill">
+                <span class="login-glass-pill-icon" aria-hidden="true">
+                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm0 6v6m10-6V8a2 2 0 0 0-2-2h-5" /></svg>
+                </span>
+                <span>Contributor: Karl Cabasagan</span>
+              </a>
+            </div>
+            <div class="login-marquee-group" aria-hidden="true">
+              <a href="https://dole.gov.ph" target="_blank" rel="noopener noreferrer" tabindex="-1" class="login-glass-pill">
+                <span class="login-glass-pill-icon" aria-hidden="true">
+                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19" /></svg>
+                </span>
+                <span>dole.gov.ph</span>
+              </a>
+              <button type="button" data-copy-value="ro10_lanaodelnorte@dole.gov.ph" data-copy-label="Email" tabindex="-1" class="login-glass-pill cursor-pointer">
+                <span class="login-glass-pill-icon" data-copy-icon aria-hidden="true">
+                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect width="19" height="14" x="2.5" y="5" rx="2.5" /><path stroke-linecap="round" stroke-linejoin="round" d="m3.5 6.5 8.5 6.2 8.5-6.2" /></svg>
+                </span>
+                <span>ro10_lanaodelnorte@dole.gov.ph</span>
+              </button>
+              <button type="button" data-copy-value="063-221-6014" data-copy-label="Phone number" tabindex="-1" class="login-glass-pill cursor-pointer">
+                <span class="login-glass-pill-icon" data-copy-icon aria-hidden="true">
+                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.75 5.75A2.25 2.25 0 0 1 5 3.5h2.25a1.5 1.5 0 0 1 1.48 1.25l.52 3.1a1.5 1.5 0 0 1-.82 1.6l-1.5.75a12.5 12.5 0 0 0 6.87 6.87l.75-1.5a1.5 1.5 0 0 1 1.6-.82l3.1.52a1.5 1.5 0 0 1 1.25 1.48V19a2.25 2.25 0 0 1-2.25 2.25h-.75C8.92 21.25 2.75 15.08 2.75 7.5v-1.75Z" /></svg>
+                </span>
+                <span class="tabular-nums">063-221-6014</span>
+              </button>
+              <a href="https://facebook.com/DOLE10LDNPFO" target="_blank" rel="noopener noreferrer" tabindex="-1" class="login-glass-pill">
+                <span class="login-glass-pill-icon" aria-hidden="true">
+                  <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.52l.38-2.92H13.5V8.72c0-.85.24-1.42 1.45-1.42h1.55V4.68A20.8 20.8 0 0 0 14.24 4.5c-2.24 0-3.77 1.37-3.77 3.88v2.2H7.94v2.92h2.53V21h3.03Z" /></svg>
+                </span>
+                <span>DOLE - X Lanao del Norte Provincial Field Office</span>
+              </a>
+              <a href="https://creadevstudio.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" class="login-glass-pill">
+                <span class="login-glass-pill-icon" aria-hidden="true">
+                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m8 9-3.5 3L8 15m8-6 3.5 3L16 15m-2.5-9-3 12" /></svg>
+                </span>
+                <span>Developer: Adel Yassin Gumama</span>
+              </a>
+              <a href="https://karlcabasagan.is-a.dev/" target="_blank" rel="noopener noreferrer" tabindex="-1" class="login-glass-pill">
+                <span class="login-glass-pill-icon" aria-hidden="true">
+                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm0 6v6m10-6V8a2 2 0 0 0-2-2h-5" /></svg>
+                </span>
+                <span>Contributor: Karl Cabasagan</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE BOTTOM "GET STARTED" SHEET (Visible < lg) -->
+      <div class="w-full lg:hidden relative z-40 shrink-0 -mx-5 sm:-mx-8 px-0 mt-auto">
+        <div class="w-[calc(100%+2.5rem)] sm:w-[calc(100%+4rem)] rounded-t-[28px] bg-white dark:bg-slate-900 px-6 pt-6 pb-8 shadow-[0_-14px_38px_-10px_rgba(3,22,61,0.36)] border-t border-white/60 dark:border-slate-800 flex flex-col items-center text-center">
+          <div class="mb-3 flex flex-col items-center">
+            <img src="/src/assets/logos/dole_logo.png" alt="DOLE Logo" class="mb-1.5 h-10 w-10 rounded-full object-cover shadow-xs" />
+            <span class="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#0b5ed7] dark:text-blue-400">
+              DOLE Region X &bull; Iligan City
+            </span>
+          </div>
+
+          <h2 class="text-[20px] font-extrabold text-[#0b1f44] dark:text-white tracking-[-0.02em]">
+            Login to DOLE Portal
+          </h2>
+          <p class="mt-1 mb-5 max-w-xs text-[12.5px] leading-relaxed text-[#475569] dark:text-slate-400">
+            Access employment records, SPES &amp; GIP sub-systems, and official report exports.
+          </p>
+
+          <button
+            id="show-login-drawer"
+            type="button"
+            class="login-primary-btn cursor-pointer w-full rounded-full py-3.5 text-[14.5px] font-bold text-white flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b5ed7]"
+          >
+            <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
+            </svg>
+            <span>Get Started</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- DESKTOP RIGHT SIDE: Floating Rounded White Login Card (centered cleanly inside the clear row above the 60px bottom lane) -->
+      <div class="hidden lg:flex lg:w-[43%] xl:w-[42%] flex-col items-center lg:items-end justify-center h-full py-4 xl:py-6 relative z-30">
+
+        <div class="login-card-enter login-card-surface relative w-full max-w-[412px] xl:max-w-[428px] max-h-[calc(100vh-5.5rem)] rounded-[24px] bg-white dark:bg-slate-900">
+
+          <!-- Clipped Inner Top-Right Corner Geometric Ribbon Accent (sleek 2-band sweep matching reference) -->
+          <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-[24px] z-0" aria-hidden="true">
+            <svg
+              class="absolute top-0 right-0 w-[136px] h-[116px]"
+              viewBox="0 0 148 126"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <!-- Light sky-blue sweeping ribbon -->
+              <polygon points="36,0 148,0 148,108" fill="#dbeafe" fill-opacity="0.82" />
+              <!-- Solid royal-blue corner wedge -->
+              <polygon points="82,0 148,0 148,68" fill="#0d5bd8" />
+            </svg>
+          </div>
+
+          <!-- Interactive Card Body (block scroll container so tall content never clips top/bottom) -->
+          <div
+            id="desktop-auth-content"
+            class="login-card-scroll relative z-10 max-h-[calc(100vh-5.5rem)] overflow-y-auto px-7 sm:px-8 pt-6 pb-5 xl:pt-7 xl:pb-6"
+          >
+            <!-- Top Centered Circular Padlock Badge -->
+            <div
+              id="desktop-card-lock-badge"
+              class="login-card-lock-badge mx-auto mb-3 xl:mb-3.5 flex h-12 w-12 xl:h-[54px] xl:w-[54px] items-center justify-center rounded-full bg-[#e8f0fc] dark:bg-blue-950/60 text-[#074ec9] dark:text-blue-400"
+              aria-hidden="true"
+            >
+              <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3A5.25 5.25 0 0 0 12 1.5Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5ZM12 14.25a1.5 1.5 0 0 0-.75 2.799V18.75a.75.75 0 0 0 1.5 0v-1.701A1.5 1.5 0 0 0 12 14.25Z" clip-rule="evenodd" />
+              </svg>
+            </div>
+
+            <!-- Centered Login Heading -->
+            <div class="text-center mb-4 xl:mb-5">
+              <h2 class="text-[24px] xl:text-[26px] font-extrabold text-[#0b1f44] dark:text-white tracking-[-0.025em] leading-[1.16]">
+                Login to DOLE Portal
+              </h2>
+              <p class="mt-1 text-[13px] xl:text-[13.5px] font-medium text-[#475569] dark:text-slate-400 leading-normal">
+                Enter your credentials to continue
+              </p>
+            </div>
+
+            <!-- Login Form -->
+            <form class="space-y-2.5 xl:space-y-3" novalidate>
+              <!-- Username Pill Input -->
+              <div id="desktop-username-wrapper">
+                <label for="desktop-username" class="sr-only">Username</label>
+                <div class="login-field-group relative flex items-center">
+                  <span class="login-field-icon pointer-events-none absolute left-[18px] flex items-center text-[#0b5ed7] dark:text-blue-400 transition-colors" aria-hidden="true">
+                    <svg class="h-[18px] w-[18px]" fill="currentColor" viewBox="0 0 24 24">
+                      <path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z" clip-rule="evenodd" />
+                    </svg>
+                  </span>
+                  <input
+                    type="text"
+                    id="desktop-username"
+                    name="username"
+                    autocomplete="username"
+                    class="login-pill-input block h-[46px] xl:h-[48px] w-full rounded-full border border-[#cbd5e1] bg-white pl-12 pr-5 text-[14px] font-medium text-[#0f172a] placeholder:text-[#64748b] dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400"
+                    placeholder="Username"
+                    required
+                  />
+                </div>
+              </div>
+
+              <!-- Password Pill Input -->
+              <div id="desktop-password-wrapper">
+                <label for="desktop-password" class="sr-only">Password</label>
+                <div class="login-field-group relative flex items-center">
+                  <span class="login-field-icon pointer-events-none absolute left-[18px] flex items-center text-[#0b5ed7] dark:text-blue-400 transition-colors" aria-hidden="true">
+                    <svg class="h-[18px] w-[18px]" fill="currentColor" viewBox="0 0 24 24">
+                      <path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3A5.25 5.25 0 0 0 12 1.5Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z" clip-rule="evenodd" />
+                    </svg>
+                  </span>
+                  <input
+                    type="password"
+                    id="desktop-password"
+                    name="password"
+                    autocomplete="current-password"
+                    class="login-pill-input block h-[46px] xl:h-[48px] w-full rounded-full border border-[#cbd5e1] bg-white pl-12 pr-12 text-[14px] font-medium text-[#0f172a] placeholder:text-[#64748b] dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400"
+                    placeholder="Password"
+                    required
+                  />
+                  <button
+                    id="desktop-password-toggle"
+                    type="button"
+                    aria-label="Show password"
+                    aria-pressed="false"
+                    class="absolute right-1.5 flex h-9 w-9 items-center justify-center rounded-full cursor-pointer text-[#475569] hover:text-[#0b5ed7] dark:text-slate-400 dark:hover:text-blue-400 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#0b5ed7] transition-colors"
+                  >
+                    <!-- Slashed Eye (closed) by default -->
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Remember Me & Forgot Password Row (sibling outside password-wrapper so forgot mode never removes it!) -->
+              <div id="desktop-remember-wrapper" class="flex items-center justify-between px-1.5 pt-0.5">
+                <div class="flex items-center">
+                  <input
+                    id="desktop-remember"
+                    type="checkbox"
+                    value=""
+                    class="h-4 w-4 shrink-0 rounded border border-[#cbd5e1] bg-white text-[#0b5ed7] accent-[#0b5ed7] focus:ring-2 focus:ring-[#0b5ed7]/25 dark:border-slate-600 dark:bg-slate-800 cursor-pointer"
+                  />
+                  <label
+                    for="desktop-remember"
+                    class="ml-2 text-[12.5px] font-medium text-[#1e293b] dark:text-slate-300 cursor-pointer select-none"
+                  >
+                    Remember me
+                  </label>
+                </div>
+                <a
+                  href="#forgot-password"
+                  id="desktop-forgot-password-link"
+                  class="text-[12.5px] font-semibold text-[#0b5ed7] hover:text-[#0644b8] hover:underline dark:text-blue-400 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b5ed7] rounded"
+                >
+                  Forgot Password?
+                </a>
+              </div>
+
+              <!-- Primary Royal Gradient Pill Submit Button -->
+              <button
+                type="submit"
+                data-btn-id="0"
+                class="login-primary-btn cursor-pointer disabled:cursor-not-allowed disabled:opacity-65 disabled:shadow-none mt-1.5 flex h-[46px] xl:h-[48px] w-full items-center justify-center gap-2 rounded-full px-5 text-[14.5px] font-bold text-white tracking-[0.01em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b5ed7]"
+              >
+                <svg class="h-[18px] w-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
+                </svg>
+                <span>Login</span>
+              </button>
+
+              <!-- OR Divider (kept immediately before methods container for auth.js) -->
+              <div class="flex items-center justify-center gap-3 py-0.5">
+                <span class="h-px flex-1 bg-[#e2e8f0] dark:bg-slate-700"></span>
+                <span class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#64748b] dark:text-slate-400">OR</span>
+                <span class="h-px flex-1 bg-[#e2e8f0] dark:bg-slate-700"></span>
+              </div>
+
+              <!-- Secondary Pill Method Buttons (Email & Phone — honestly disabled with tooltips) -->
+              <div id="desktop-methods-container" class="grid grid-cols-2 gap-3">
+                <button
+                  id="desktop-email-btn"
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  data-tooltip-target="desktop-email-tooltip"
+                  data-tooltip-placement="bottom"
+                  class="cursor-not-allowed inline-flex h-[40px] xl:h-[42px] w-full items-center justify-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-4 text-[13px] font-semibold text-[#334155] select-none opacity-85 transition-colors dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                >
+                  <svg class="h-4 w-4 text-[#0b5ed7] dark:text-blue-400 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                  </svg>
+                  <span>Email</span>
+                </button>
+                <div
+                  id="desktop-email-tooltip"
+                  role="tooltip"
+                  class="absolute z-50 invisible inline-block px-3 py-2 text-xs font-semibold text-white transition-opacity duration-200 bg-slate-900 rounded-lg shadow-lg opacity-0 tooltip pointer-events-none"
+                >
+                  Email login is currently unavailable
+                  <div class="tooltip-arrow" data-popper-arrow></div>
+                </div>
+
+                <button
+                  id="desktop-phone-btn"
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  data-tooltip-target="desktop-phone-tooltip"
+                  data-tooltip-placement="bottom"
+                  class="cursor-not-allowed inline-flex h-[40px] xl:h-[42px] w-full items-center justify-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-4 text-[13px] font-semibold text-[#334155] select-none opacity-85 transition-colors dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                >
+                  <svg class="h-4 w-4 text-[#0b5ed7] dark:text-blue-400 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                  </svg>
+                  <span>Phone</span>
+                </button>
+                <div
+                  id="desktop-phone-tooltip"
+                  role="tooltip"
+                  class="absolute z-50 invisible inline-block px-3 py-2 text-xs font-semibold text-white transition-opacity duration-200 bg-slate-900 rounded-lg shadow-lg opacity-0 tooltip pointer-events-none"
+                >
+                  Phone login is currently unavailable
+                  <div class="tooltip-arrow" data-popper-arrow></div>
+                </div>
+              </div>
+            </form>
+
+            <!-- Statutory Links & Copyright Footer -->
+            <div class="mt-4 xl:mt-5 text-center">
+              <p class="text-[12px] text-[#475569] dark:text-slate-400">
+                <button
+                  type="button"
+                  data-open-privacy-terms
+                  data-privacy-tab="privacy"
+                  class="cursor-pointer font-semibold text-[#0b5ed7] hover:underline dark:text-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b5ed7] rounded"
+                >
+                  Data Privacy Act (RA 10173)
+                </button>
+                <span class="mx-1.5 text-[#94a3b8]" aria-hidden="true">&bull;</span>
+                <button
+                  type="button"
+                  data-open-privacy-terms
+                  data-privacy-tab="terms"
+                  class="cursor-pointer font-semibold text-[#0b5ed7] hover:underline dark:text-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b5ed7] rounded"
+                >
+                  Terms &amp; Conditions
+                </button>
+              </p>
+              <p class="mt-1 text-[12px] font-medium text-[#64748b] dark:text-slate-400">
+                DOLE ILIGAN Portal &copy; <span class="copyright-year">2026</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
 
   </div>
 
-  <!-- Mobile Login Bottom Drawer (Manual Flowbite trigger, rounded-t-[1.5rem]) -->
-  <div id="login-drawer"
-    class="fixed bottom-0 left-0 right-0 z-[60] w-full bg-white dark:bg-gray-900 rounded-t-[1.5rem] border-t border-gray-200 dark:border-gray-800 transition-transform translate-y-full p-5 pb-5 overflow-y-auto max-h-[80vh] lg:hidden shadow-2xl"
-    tabindex="-1" aria-labelledby="drawer-label">
-
-    <!-- Drawer Header with Logo positioned at the Top Left, Close on Right -->
-    <div class="flex items-center justify-between w-full mb-3 border-b border-gray-100 dark:border-gray-800 pb-2">
-      <div class="flex items-center gap-2">
-        <img src="/src/assets/logos/dole_logo.png" alt="DOLE" class="w-8 h-8 drop-shadow-sm">
-        <span id="drawer-label"
-          class="text-blue-700 dark:text-blue-500 font-bold text-xs tracking-widest uppercase">DOLE REGION X</span>
+  <!-- MOBILE LOGIN BOTTOM DRAWER (Cohesive pill inputs + royal blue gradient + corner accent) -->
+  <div
+    id="login-drawer"
+    class="fixed bottom-0 left-0 right-0 z-[60] w-full max-h-[88vh] overflow-y-auto rounded-t-[28px] bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 px-5 pt-3 pb-5 shadow-[0_-16px_42px_-10px_rgba(3,22,61,0.38)] transition-transform duration-300 translate-y-full lg:hidden"
+    style="transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);"
+    tabindex="-1"
+    aria-labelledby="drawer-label"
+  >
+    <!-- Drawer Handle + Header -->
+    <div class="mx-auto mb-2.5 h-1 w-10 rounded-full bg-slate-200 dark:bg-slate-700" aria-hidden="true"></div>
+    <div class="mb-3 flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
+      <div class="flex items-center gap-2.5">
+        <img src="/src/assets/logos/dole_logo.png" alt="DOLE Logo" class="h-8 w-8 rounded-full object-cover" />
+        <span id="drawer-label" class="text-[11px] font-bold uppercase tracking-[0.1em] text-[#0b5ed7] dark:text-blue-400">
+          DOLE Region X
+        </span>
       </div>
 
-      <button id="hide-login-drawer" type="button" aria-controls="login-drawer"
-        class="cursor-pointer text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 focus:outline-none transition-colors">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+      <button
+        id="hide-login-drawer"
+        type="button"
+        aria-controls="login-drawer"
+        aria-label="Close login drawer"
+        class="flex h-9 w-9 items-center justify-center rounded-full cursor-pointer text-slate-500 hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200 transition-colors"
+      >
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"></path>
         </svg>
-        <span class="sr-only">Close menu</span>
       </button>
     </div>
 
-    <!-- Drawer Content: RESTORED ORIGINAL LOGIN DESIGN (Centered title, removed description) -->
-    <div id="mobile-auth-content" class="w-full max-w-sm mx-auto">
+    <div id="mobile-auth-content" class="mx-auto w-full max-w-sm">
+      <!-- Top Lock Badge -->
+      <div class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-[#e8f0fc] dark:bg-blue-950/60 text-[#074ec9] dark:text-blue-400" aria-hidden="true">
+        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+          <path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3A5.25 5.25 0 0 0 12 1.5Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5ZM12 14.25a1.5 1.5 0 0 0-.75 2.799V18.75a.75.75 0 0 0 1.5 0v-1.701A1.5 1.5 0 0 0 12 14.25Z" clip-rule="evenodd" />
+        </svg>
+      </div>
 
-      <!-- Centered Welcome Back title, with no long description context -->
-      <h2 class="text-2xl font-extrabold text-gray-900 dark:text-white mb-4 text-center">Welcome Back</h2>
+      <h2 class="text-center text-[21px] font-extrabold text-[#0b1f44] dark:text-white tracking-[-0.02em]">
+        Login to DOLE Portal
+      </h2>
+      <p class="mt-0.5 mb-4 text-center text-[12.5px] font-medium text-[#475569] dark:text-slate-400">
+        Enter your credentials to continue
+      </p>
 
-      <!-- Form inside Drawer (Matching original style rules) -->
       <form class="space-y-3 text-left" novalidate>
         <div id="mobile-username-wrapper">
-          <label for="mobile-username"
-            class="block mb-1 text-xs font-bold text-blue-700 dark:text-blue-500 uppercase tracking-wide">Username</label>
-          <input type="text" id="mobile-username"
-            class="bg-gray-50 border border-gray-300 text-gray-900 rounded-xl focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-800 dark:border-gray-700 dark:placeholder-gray-400 dark:text-white text-sm transition-colors"
-            placeholder="Enter your username" required>
+          <label for="mobile-username" class="sr-only">Username</label>
+          <div class="login-field-group relative flex items-center">
+            <span class="login-field-icon pointer-events-none absolute left-[16px] flex items-center text-[#0b5ed7] dark:text-blue-400 transition-colors" aria-hidden="true">
+              <svg class="h-[18px] w-[18px]" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z" clip-rule="evenodd" />
+              </svg>
+            </span>
+            <input
+              type="text"
+              id="mobile-username"
+              name="username"
+              autocomplete="username"
+              class="login-pill-input block h-[48px] w-full rounded-full border border-[#cbd5e1] bg-white pl-11 pr-4 text-[14px] font-medium text-[#0f172a] placeholder:text-[#64748b] dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400"
+              placeholder="Username"
+              required
+            />
+          </div>
         </div>
 
         <div id="mobile-password-wrapper">
-          <div class="flex justify-between items-center mb-1">
-            <label for="mobile-password"
-              class="block text-xs font-bold text-blue-700 dark:text-blue-500 uppercase tracking-wide">Password</label>
-            <a href="#" id="mobile-forgot-password-link" tabindex="-1"
-              class="text-xs font-bold text-blue-700 hover:underline dark:text-blue-500 cursor-pointer transition-colors">Forgot
-              password?</a>
-          </div>
-          <div class="relative">
-            <input type="password" id="mobile-password"
-              class="bg-gray-50 border border-gray-300 text-gray-900 rounded-xl focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-800 dark:border-gray-700 dark:placeholder-gray-400 dark:text-white text-sm transition-colors"
-              placeholder="Enter your password" required>
-            <button id="mobile-password-toggle" type="button" tabindex="-1"
-              class="absolute inset-y-0 right-0 flex items-center pr-3 cursor-pointer text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none">
-              <!-- Slashed Eye (closed) by default -->
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+          <label for="mobile-password" class="sr-only">Password</label>
+          <div class="login-field-group relative flex items-center">
+            <span class="login-field-icon pointer-events-none absolute left-[16px] flex items-center text-[#0b5ed7] dark:text-blue-400 transition-colors" aria-hidden="true">
+              <svg class="h-[18px] w-[18px]" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3A5.25 5.25 0 0 0 12 1.5Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z" clip-rule="evenodd" />
+              </svg>
+            </span>
+            <input
+              type="password"
+              id="mobile-password"
+              name="password"
+              autocomplete="current-password"
+              class="login-pill-input block h-[48px] w-full rounded-full border border-[#cbd5e1] bg-white pl-11 pr-12 text-[14px] font-medium text-[#0f172a] placeholder:text-[#64748b] dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400"
+              placeholder="Password"
+              required
+            />
+            <button
+              id="mobile-password-toggle"
+              type="button"
+              aria-label="Show password"
+              aria-pressed="false"
+              class="absolute right-1.5 flex h-10 w-10 items-center justify-center rounded-full cursor-pointer text-[#475569] hover:text-[#0b5ed7] dark:text-slate-400 dark:hover:text-blue-400 transition-colors"
+            >
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
               </svg>
             </button>
           </div>
         </div>
 
-        <div id="mobile-remember-wrapper" class="flex items-center pt-0.5 pl-1">
-          <input id="mobile-remember" type="checkbox" value=""
-            class="size-[18px] shrink-0 rounded-md border border-gray-300 bg-gray-50 text-blue-700 focus:ring-2 focus:ring-blue-300 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-blue-600 cursor-pointer">
-          <label for="mobile-remember"
-            class="ml-2 text-xs font-semibold text-gray-900 dark:text-gray-300 cursor-pointer">Remember me</label>
+        <!-- Remember Me & Forgot Password Row (sibling outside password-wrapper so forgot mode never removes it!) -->
+        <div id="mobile-remember-wrapper" class="flex items-center justify-between px-1 pt-0.5">
+          <div class="flex items-center">
+            <input
+              id="mobile-remember"
+              type="checkbox"
+              value=""
+              class="h-[18px] w-[18px] shrink-0 rounded border border-[#cbd5e1] bg-white text-[#0b5ed7] accent-[#0b5ed7] focus:ring-2 focus:ring-[#0b5ed7]/25 dark:border-slate-600 dark:bg-slate-800 cursor-pointer"
+            />
+            <label for="mobile-remember" class="ml-2 text-[13px] font-medium text-[#1e293b] dark:text-slate-300 cursor-pointer">
+              Remember me
+            </label>
+          </div>
+          <a
+            href="#forgot-password"
+            id="mobile-forgot-password-link"
+            class="text-[13px] font-semibold text-[#0b5ed7] hover:underline dark:text-blue-400 cursor-pointer"
+          >
+            Forgot Password?
+          </a>
         </div>
 
-        <!-- SIGN IN Button (Rectangle, blue) -->
-        <button type="submit" data-btn-id="0"
-          class="cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none w-full text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-bold rounded-xl text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 transition-colors shadow-md tracking-wide mt-1">
-          SIGN IN
+        <button
+          type="submit"
+          data-btn-id="0"
+          class="login-primary-btn cursor-pointer disabled:cursor-not-allowed disabled:opacity-65 disabled:shadow-none mt-1 flex h-[48px] w-full items-center justify-center gap-2 rounded-full px-5 text-[14.5px] font-bold text-white"
+        >
+          <svg class="h-[18px] w-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
+          </svg>
+          <span>Login</span>
         </button>
 
-        <!-- Divider -->
-        <div class="flex items-center justify-between space-x-2 my-2.5">
-          <span class="h-px bg-gray-200 dark:bg-gray-700 flex-1"></span>
-          <span class="text-[10px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Or continue
-            with</span>
-          <span class="h-px bg-gray-200 dark:bg-gray-700 flex-1"></span>
+        <!-- OR Divider -->
+        <div class="flex items-center justify-center gap-3 py-1">
+          <span class="h-px flex-1 bg-[#e2e8f0] dark:bg-slate-700"></span>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#64748b] dark:text-slate-400">OR</span>
+          <span class="h-px flex-1 bg-[#e2e8f0] dark:bg-slate-700"></span>
         </div>
 
-        <!-- Social Buttons (Facebook & Google, rectangle style) -->
+        <!-- Secondary Method Buttons -->
         <div id="mobile-methods-container" class="grid grid-cols-2 gap-3">
-          <button id="mobile-email-btn" type="button" disabled data-tooltip-target="mobile-email-tooltip" data-tooltip-placement="top"
-            class="cursor-not-allowed w-full text-gray-400 dark:text-gray-500 bg-gray-100 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 opacity-60 font-bold rounded-xl text-xs px-3 py-2.5 text-center inline-flex items-center justify-center select-none shadow-none transition-all">
-            <svg class="w-4 h-4 mr-2 text-gray-400 dark:text-gray-500" fill="currentColor" viewBox="0 0 20 20"
-              xmlns="http://www.w3.org/2000/svg">
+          <button
+            id="mobile-email-btn"
+            type="button"
+            disabled
+            aria-disabled="true"
+            data-tooltip-target="mobile-email-tooltip"
+            data-tooltip-placement="top"
+            class="cursor-not-allowed inline-flex h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-3 text-[13px] font-semibold text-[#334155] select-none opacity-85 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+          >
+            <svg class="h-4 w-4 text-[#0b5ed7] dark:text-blue-400 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
               <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
               <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
             </svg>
-            Email
+            <span>Email</span>
           </button>
-          <div id="mobile-email-tooltip" role="tooltip" class="absolute z-50 invisible inline-block px-3 py-2 text-xs font-semibold text-white transition-opacity duration-300 bg-gray-900/95 dark:bg-gray-800/95 rounded-lg shadow-xl opacity-0 tooltip border border-gray-700/80 pointer-events-none">
+          <div id="mobile-email-tooltip" role="tooltip" class="absolute z-50 invisible inline-block px-3 py-2 text-xs font-semibold text-white transition-opacity duration-200 bg-slate-900 rounded-lg shadow-lg opacity-0 tooltip pointer-events-none">
             Email login is currently unavailable
             <div class="tooltip-arrow" data-popper-arrow></div>
           </div>
 
-          <button id="mobile-phone-btn" type="button" disabled data-tooltip-target="mobile-phone-tooltip" data-tooltip-placement="top"
-            class="cursor-not-allowed w-full text-gray-400 dark:text-gray-500 bg-gray-100 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 opacity-60 font-bold rounded-xl text-xs px-3 py-2.5 text-center inline-flex items-center justify-center select-none shadow-none transition-all">
-            <svg class="w-4 h-4 mr-2 text-gray-400 dark:text-gray-500" fill="currentColor" viewBox="0 0 20 20"
-              xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z">
-              </path>
+          <button
+            id="mobile-phone-btn"
+            type="button"
+            disabled
+            aria-disabled="true"
+            data-tooltip-target="mobile-phone-tooltip"
+            data-tooltip-placement="top"
+            class="cursor-not-allowed inline-flex h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-3 text-[13px] font-semibold text-[#334155] select-none opacity-85 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+          >
+            <svg class="h-4 w-4 text-[#0b5ed7] dark:text-blue-400 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
             </svg>
-            Phone
+            <span>Phone</span>
           </button>
-          <div id="mobile-phone-tooltip" role="tooltip" class="absolute z-50 invisible inline-block px-3 py-2 text-xs font-semibold text-white transition-opacity duration-300 bg-gray-900/95 dark:bg-gray-800/95 rounded-lg shadow-xl opacity-0 tooltip border border-gray-700/80 pointer-events-none">
+          <div id="mobile-phone-tooltip" role="tooltip" class="absolute z-50 invisible inline-block px-3 py-2 text-xs font-semibold text-white transition-opacity duration-200 bg-slate-900 rounded-lg shadow-lg opacity-0 tooltip pointer-events-none">
             Phone login is currently unavailable
             <div class="tooltip-arrow" data-popper-arrow></div>
           </div>
         </div>
-
       </form>
 
-      <div class="mt-3 border-t border-gray-200 dark:border-gray-800 pt-2 text-center">
-        <p class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">
-          <button type="button" data-open-privacy-terms data-privacy-tab="privacy" class="cursor-pointer font-semibold text-blue-700 hover:underline dark:text-blue-400">Data Privacy Policy</button>
-          <span class="mx-1 text-gray-300 dark:text-gray-600">&bull;</span>
-          <button type="button" data-open-privacy-terms data-privacy-tab="terms" class="cursor-pointer font-semibold text-blue-700 hover:underline dark:text-blue-400">Terms of Use</button>
+      <div class="mt-4 border-t border-slate-100 dark:border-slate-800 pt-3 text-center">
+        <p class="text-[12px] text-[#475569] dark:text-slate-400">
+          <button type="button" data-open-privacy-terms data-privacy-tab="privacy" class="cursor-pointer font-semibold text-[#0b5ed7] hover:underline dark:text-blue-400">Data Privacy Act (RA 10173)</button>
+          <span class="mx-1 text-[#94a3b8]" aria-hidden="true">&bull;</span>
+          <button type="button" data-open-privacy-terms data-privacy-tab="terms" class="cursor-pointer font-semibold text-[#0b5ed7] hover:underline dark:text-blue-400">Terms &amp; Conditions</button>
         </p>
-        <p class="text-[10px] font-medium text-gray-400">
-          DOLE ILIGAN Portal &copy; <span class="copyright-year"></span>
+        <p class="mt-1 text-[12px] font-medium text-[#64748b] dark:text-slate-400">
+          DOLE ILIGAN Portal &copy; <span class="copyright-year">2026</span>
         </p>
       </div>
     </div>
 
   </div>
 
-  <!-- Backdrop for manual drawer triggers to handle click-away correctly -->
-  <div id="drawer-backdrop" class="fixed inset-0 z-50 bg-gray-900/50 dark:bg-gray-900/80 hidden lg:hidden"></div>
+  <!-- Brief copy confirmation toast for marquee email/phone pills -->
+  <div id="login-copy-toast" class="login-copy-toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400/20 text-emerald-300" aria-hidden="true">
+      <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+    </span>
+    <span id="login-copy-toast-text" class="truncate">Copied to clipboard</span>
+  </div>
+
+  <!-- Backdrop for mobile drawer -->
+  <div id="drawer-backdrop" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs hidden lg:hidden"></div>
 
   <script type="module" src="/src/main.js"></script>
+  <script>
+    // Silky-smooth WAAPI marquee with momentum deceleration on hover/focus (GPU compositor transform only)
+    (() => {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!reducedMotion) document.querySelectorAll('[data-login-marquee]').forEach((viewport) => {
+        const track = viewport.querySelector('[data-marquee-track]');
+        if (!track || typeof track.animate !== 'function') return;
+
+        // Constant linear motion (per emil-design-eng: linear for marquee)
+        const anim = track.animate(
+          [
+            { transform: 'translate3d(0, 0, 0)' },
+            { transform: 'translate3d(-50%, 0, 0)' }
+          ],
+          {
+            duration: 38000,
+            iterations: Infinity,
+            easing: 'linear'
+          }
+        );
+
+        let currentRate = 1;
+        let targetRate = 1;
+        let rafId = null;
+
+        const easePlayback = () => {
+          const diff = targetRate - currentRate;
+          if (Math.abs(diff) < 0.015) {
+            currentRate = targetRate;
+            anim.playbackRate = currentRate;
+            rafId = null;
+            return;
+          }
+          // Smooth velvet coast-to-stop (decel) & gentle resume (accel)
+          const factor = targetRate < currentRate ? 0.10 : 0.08;
+          currentRate += diff * factor;
+          anim.playbackRate = Math.max(0, currentRate);
+          rafId = requestAnimationFrame(easePlayback);
+        };
+
+        const setTargetRate = (next) => {
+          targetRate = next;
+          if (rafId === null) rafId = requestAnimationFrame(easePlayback);
+        };
+
+        viewport.addEventListener('pointerenter', (e) => {
+          if (e.pointerType === 'mouse' || e.pointerType === 'pen') setTargetRate(0);
+        });
+        viewport.addEventListener('pointerleave', () => setTargetRate(1));
+        viewport.addEventListener('focusin', () => setTargetRate(0));
+        viewport.addEventListener('focusout', (e) => {
+          if (!viewport.contains(e.relatedTarget)) setTargetRate(1);
+        });
+
+        // Pause when tab is hidden to save battery (Sonner principle)
+        document.addEventListener('visibilitychange', () => {
+          setTargetRate(document.hidden ? 0 : 1);
+        });
+      });
+
+      // Click-to-copy for email & phone marquee pills with brief toast & icon confirmation
+      const toastEl = document.getElementById('login-copy-toast');
+      const toastTextEl = document.getElementById('login-copy-toast-text');
+      const checkSvg = '<svg class="h-3.5 w-3.5 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>';
+      let toastTimer = null;
+
+      const copyText = async (value) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(value);
+            return true;
+          } catch {}
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = value;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          ta.remove();
+          return ok;
+        } catch {
+          return false;
+        }
+      };
+
+      const showCopyToast = (msg) => {
+        if (!toastEl || !toastTextEl) return;
+        toastTextEl.textContent = msg;
+        toastEl.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2200);
+      };
+
+      document.addEventListener('click', async (event) => {
+        const btn = event.target.closest('[data-copy-value]');
+        if (!btn) return;
+        const value = btn.dataset.copyValue;
+        const label = btn.dataset.copyLabel || 'Value';
+        const ok = await copyText(value);
+        if (!ok) {
+          showCopyToast(`Could not copy ${value}`);
+          return;
+        }
+        showCopyToast(`${label} copied: ${value}`);
+
+        const iconEl = btn.querySelector('[data-copy-icon]');
+        if (iconEl && !iconEl.dataset.origSvg) {
+          iconEl.dataset.origSvg = iconEl.innerHTML;
+          iconEl.innerHTML = checkSvg;
+          setTimeout(() => {
+            iconEl.innerHTML = iconEl.dataset.origSvg;
+            delete iconEl.dataset.origSvg;
+          }, 1600);
+        }
+      });
+    })();
+  </script>
 </body>
 
 </html>
