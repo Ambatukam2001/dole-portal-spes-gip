@@ -352,17 +352,44 @@
         <line x1="0" y1="218" x2="192" y2="0" stroke="#7dd3fc" stroke-opacity="0.22" stroke-width="1.5" />
       </svg>
 
-      <!-- Top-Right Geometric Diagonal Ribbons (softer sunlit sky sweeps matching reference) -->
+      <!-- Top-Right Geometric Diagonal Ribbons (smoothly faded into sky above building facade) -->
       <svg
         class="hidden sm:block absolute top-0 right-0 w-[480px] lg:w-[680px] h-auto"
-        viewBox="0 0 680 390"
+        viewBox="0 0 680 460"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <polygon points="195,0 385,0 35,390 -90,390" fill="#e0f2fe" fill-opacity="0.24" />
-        <polygon points="385,0 485,0 135,390 35,390" fill="#2580e0" fill-opacity="0.24" />
-        <polygon points="485,0 560,0 210,390 135,390" fill="#93d5fc" fill-opacity="0.22" />
-        <polygon points="575,0 645,0 295,390 225,390" fill="#f0f9ff" fill-opacity="0.20" />
+        <defs>
+          <linearGradient id="topRightRibbonFadeY" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+            <stop offset="28%" stop-color="#ffffff" stop-opacity="0.88" />
+            <stop offset="50%" stop-color="#ffffff" stop-opacity="0.46" />
+            <stop offset="68%" stop-color="#ffffff" stop-opacity="0.14" />
+            <stop offset="82%" stop-color="#ffffff" stop-opacity="0" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="topRightRibbonFadeX" x1="100%" y1="0%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+            <stop offset="45%" stop-color="#ffffff" stop-opacity="0.95" />
+            <stop offset="72%" stop-color="#ffffff" stop-opacity="0.45" />
+            <stop offset="92%" stop-color="#ffffff" stop-opacity="0" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+          <mask id="topRightFadeMaskY">
+            <rect x="0" y="0" width="680" height="460" fill="url(#topRightRibbonFadeY)" />
+          </mask>
+          <mask id="topRightFadeMaskX">
+            <rect x="0" y="0" width="680" height="460" fill="url(#topRightRibbonFadeX)" />
+          </mask>
+        </defs>
+        <g mask="url(#topRightFadeMaskY)">
+          <g mask="url(#topRightFadeMaskX)">
+            <polygon points="195,0 385,0 -30,460 -155,460" fill="#e0f2fe" fill-opacity="0.26" />
+            <polygon points="385,0 485,0 70,460 -30,460" fill="#2580e0" fill-opacity="0.26" />
+            <polygon points="485,0 560,0 145,460 70,460" fill="#93d5fc" fill-opacity="0.24" />
+            <polygon points="575,0 645,0 230,460 160,460" fill="#f0f9ff" fill-opacity="0.22" />
+          </g>
+        </g>
       </svg>
 
       <!-- Bottom Full-Width Triple Layered Sweeping S-Waves (steep upward right curve matching reference) -->
