@@ -1094,9 +1094,10 @@ const setupAuthMethodSwitcher = () => {
             if (divider) divider.classList.remove('hidden');
 
             if (mode === 'username') {
+                const altBtnSize = isMobile ? 'h-[44px] text-[13.5px]' : 'h-[40px] xl:h-[42px] text-[13px]';
                 methodsContainer.innerHTML = `
                     <button id="${prefix}-email-btn" type="button" disabled aria-disabled="true" data-tooltip-target="${prefix}-email-tooltip" data-tooltip-placement="${isMobile ? 'top' : 'bottom'}"
-                      class="cursor-not-allowed inline-flex h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-4 text-[13.5px] font-semibold text-[#334155] select-none opacity-85 transition-colors dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                      class="cursor-not-allowed inline-flex ${altBtnSize} w-full items-center justify-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-4 font-semibold text-[#334155] select-none opacity-85 transition-colors dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
                       ${SVG_EMAIL}
                       <span>Email</span>
                     </button>
@@ -1106,7 +1107,7 @@ const setupAuthMethodSwitcher = () => {
                     </div>
 
                     <button id="${prefix}-phone-btn" type="button" disabled aria-disabled="true" data-tooltip-target="${prefix}-phone-tooltip" data-tooltip-placement="${isMobile ? 'top' : 'bottom'}"
-                      class="cursor-not-allowed inline-flex h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-4 text-[13.5px] font-semibold text-[#334155] select-none opacity-85 transition-colors dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                      class="cursor-not-allowed inline-flex ${altBtnSize} w-full items-center justify-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-4 font-semibold text-[#334155] select-none opacity-85 transition-colors dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
                       ${SVG_PHONE}
                       <span>Phone</span>
                     </button>
