@@ -216,24 +216,6 @@
       .login-copy-toast {
         transition-duration: 0.01ms !important;
       }
-
-      .login-marquee-viewport {
-        -webkit-mask-image: none;
-        mask-image: none;
-        overflow-x: auto;
-        scrollbar-width: thin;
-        padding-left: 1rem;
-        padding-right: 1rem;
-      }
-
-      .login-marquee-group[aria-hidden="true"] {
-        display: none;
-      }
-
-      .login-marquee-track {
-        margin: 0 auto;
-        transform: none !important;
-      }
     }
 
     /* Collapse inactive slide panel so white card tightly hugs active content */
@@ -1306,11 +1288,9 @@
 
   <script type="module" src="/src/main.js"></script>
   <script>
-    // Silky-smooth WAAPI marquee with momentum deceleration on hover/focus (GPU compositor transform only)
+    // Silky-smooth WAAPI marquee with momentum deceleration on hover/focus (always active on all PCs)
     (() => {
-      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      if (!reducedMotion) document.querySelectorAll('[data-login-marquee]').forEach((viewport) => {
+      document.querySelectorAll('[data-login-marquee]').forEach((viewport) => {
         const track = viewport.querySelector('[data-marquee-track]');
         if (!track || typeof track.animate !== 'function') return;
 
